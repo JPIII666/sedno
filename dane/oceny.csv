@@ -1,12 +1,12 @@
 id,nazwa,wynik,ocena_tymczasowa,grupa_niezaleznosci,link_do_dowodow,data_oceny
-PL001,Polska Agencja Prasowa (PAP),,tak,,,
+PL001,Polska Agencja Prasowa (PAP),77.5,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL002,ISBnews,,tak,,,
 PL003,Newseria,,tak,,,
-PL004,TVP Info,,tak,,,
+PL004,TVP Info,57.5,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL005,Polskie Radio 24,,tak,,,
 PL006,Polskie Radio (portal),,tak,,,
-PL007,TVN24,,tak,,,
-PL008,Polsat News,,tak,,,
+PL007,TVN24,70,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
+PL008,Polsat News,55,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL009,Telewizja Republika,,tak,,,
 PL010,wPolsce24,,tak,,,
 PL011,TV Trwam,,tak,,,
@@ -17,15 +17,15 @@ PL015,TOK FM,,tak,,,
 PL016,Radio Maryja,,tak,,,
 PL017,Radio 357,,tak,,,
 PL018,Radio Nowy Świat,,tak,,,
-PL019,Onet,,tak,,,
+PL019,Onet,75,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL020,Wirtualna Polska,,tak,,,
 PL021,Interia,,tak,,,
 PL022,Gazeta.pl,,tak,,,
 PL023,o2.pl,,tak,,,
 PL024,naTemat,,tak,,,
 PL025,Dziennik.pl,,tak,,,
-PL026,Gazeta Wyborcza,,tak,,,
-PL027,Rzeczpospolita,,tak,,,
+PL026,Gazeta Wyborcza,70,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
+PL027,Rzeczpospolita,75,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL028,Dziennik Gazeta Prawna,,tak,,,
 PL029,Puls Biznesu,,tak,,,
 PL030,Fakt,,tak,,,
@@ -35,7 +35,7 @@ PL033,Gazeta Polska Codziennie / Niezależna,,tak,,,
 PL034,Polityka,,tak,,,
 PL035,Newsweek Polska,,tak,,,
 PL036,Wprost,,tak,,,
-PL037,Tygodnik Sieci / wPolityce,,tak,,,
+PL037,Tygodnik Sieci / wPolityce,52.5,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL038,Do Rzeczy,,tak,,,
 PL039,Tygodnik Powszechny,,tak,,,
 PL040,Gość Niedzielny,,tak,,,
@@ -50,7 +50,7 @@ PL048,Bankier.pl,,tak,,,
 PL049,Forbes Polska,,tak,,,
 PL050,Parkiet,,tak,,,
 PL051,Obserwator Finansowy,,tak,,,
-PL052,OKO.press,,tak,,,
+PL052,OKO.press,72.5,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL053,Frontstory.pl,,tak,,,
 PL054,Krytyka Polityczna,,tak,,,
 PL055,Klub Jagielloński,,tak,,,
@@ -63,7 +63,7 @@ PL061,Demagog,,tak,,,
 PL062,Konkret24,,tak,,,
 PL063,AFP Sprawdzam,,tak,,,
 PL064,FakeNews.pl,,tak,,,
-PL065,Dziennik Bałtycki,,tak,,,
+PL065,Dziennik Bałtycki,60,tak,,https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w,2026-11-28
 PL066,Gazeta Krakowska,,tak,,,
 PL067,Dziennik Polski,,tak,,,
 PL068,Głos Wielkopolski,,tak,,,
