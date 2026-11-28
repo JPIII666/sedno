@@ -9,6 +9,7 @@ import os
 from zoneinfo import ZoneInfo
 
 import strona_rada
+import strona_zrodlo
 import ustawienia as U
 
 PL = ZoneInfo("Europe/Warsaw")
@@ -116,7 +117,10 @@ a{color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12px;color:var(--ink-2);background:var(--surface-2);
   border-radius:8px;padding:3px 4px 3px 6px;max-width:100%}
-.chip:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.chip a.art{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;min-width:0}
+.chip a.art:hover{color:var(--ink);text-decoration:underline}
+a.score,a.big-score{text-decoration:none}a.score:hover,a.big-score:hover{border-color:var(--accent);color:var(--accent)}
+td small.crit{display:block;color:var(--ink-3);font-size:12px;margin-top:3px}
 .chip img{width:14px;height:14px;border-radius:3px;flex:none}
 .chip span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .score{font:600 10.5px/1 var(--f-mono);padding:3px 5px;border-radius:5px;background:var(--surface);color:var(--ink-3);border:1px solid var(--line)}
@@ -254,12 +258,14 @@ def _czas(ts):
 
 
 def _score(z, klasa="score"):
+    """Ocena źródła jako odnośnik do jego podstrony."""
+    href = strona_zrodlo.plik(z["id"])
     if z["wynik"] is None:
-        return f'<span class="{klasa}" title="Źródło nie ma jeszcze oceny rzetelności">?</span>'
+        return f'<a class="{klasa}" href="{href}" title="Źródło nie ma jeszcze oceny rzetelności">?</a>'
     w = z["wynik"]
     poziom = "hi" if w >= U.PROG_WYSOKI else "mid" if w >= U.PROG_UMIARKOWANY else "lo"
-    t = " (tymczasowa)" if z["tymczasowa"] else ""
-    return f'<span class="{klasa} {poziom}" title="Wynik rzetelności{t}">{w:.0f}</span>'
+    t = " (próbna)" if z["tymczasowa"] else ""
+    return f'<a class="{klasa} {poziom}" href="{href}" title="Ocena rzetelności{t}: zobacz szczegóły">{w:.0f}</a>'
 
 
 def _chips(nry, hist, zrodla):
@@ -268,8 +274,8 @@ def _chips(nry, hist, zrodla):
         a = hist["artykuly"][nr - 1]
         z = zrodla[a["zrodlo_id"]]
         ag = f' · za {e(a["agencja"])}' if a["agencja"] else ""
-        out.append(f'<a class="chip" href="{e(a["link"])}" target="_blank" rel="noopener" title="{e(a["tytul"])}">'
-                   f'<img src="{_fav(z["domena"])}" alt="" loading="lazy" onerror="this.remove()"><span class="n">{e(z["nazwa"])}{ag}</span>{_score(z)}</a>')
+        out.append(f'<span class="chip"><a class="art" href="{e(a["link"])}" target="_blank" rel="noopener" title="{e(a["tytul"])}">'
+                   f'<img src="{_fav(z["domena"])}" alt="" loading="lazy" onerror="this.remove()"><span class="n">{e(z["nazwa"])}{ag}</span></a>{_score(z)}</span>')
     return '<div class="chips">' + "".join(out) + "</div>"
 
 
@@ -376,9 +382,9 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
 
     wiersze = []
     for z in sorted(zrodla.values(), key=lambda z: (z["wynik"] is None, -(z["wynik"] or 0), z["nazwa"])):
-        dowody = f' <a href="{e(z["link_do_dowodow"])}">dowody</a>' if z["link_do_dowodow"] else ""
+        dowody = ""
         wiersze.append(
-            f'<tr><td><div class="src"><span class="hf">{e(z["nazwa"][:1])}<img src="{_fav(z["domena"])}" alt="" loading="lazy" onerror="this.remove()"></span><div>{e(z["nazwa"])}'
+            f'<tr><td><div class="src"><span class="hf">{e(z["nazwa"][:1])}<img src="{_fav(z["domena"])}" alt="" loading="lazy" onerror="this.remove()"></span><div><a href="{strona_zrodlo.plik(z["id"])}">{e(z["nazwa"])}</a>'
             f'<small>{e(z["domena"])}</small></div></div></td><td>{_score(z, "big-score")}{dowody}</td>'
             f'<td>{e(z["wlasciciel"])}</td><td>{e(z["forma_wlasnosci"])}</td>'
             f'<td><span class="rss{" on" if z["rss_url"] else ""}" title="{"RSS działa" if z["rss_url"] else "brak RSS"}"></span></td></tr>')
@@ -398,3 +404,15 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
         tresc = f.read()
     with open(os.path.join(U.KATALOG_STRONY, "metodologia.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"{NAZWA} – metodologia", "metodologia.html", tresc, teraz))
+
+    # Podstrona każdego źródła (ocena kryterium po kryterium)
+    import csv
+    with open(U.PLIK_ZRODLA, encoding="utf-8") as f:
+        surowe = {r["id"]: r for r in csv.DictReader(f)}
+    oceny_k = strona_zrodlo.wczytaj_kryteria()
+    for z in zrodla.values():
+        w = dict(surowe.get(z["id"], {}))
+        w["data_oceny"] = z.get("data_oceny", "")
+        tresc = f'<style>{strona_rada.CSS}</style>' + strona_zrodlo.tresc(z, zrodla, oceny_k, historie, _fav, w)
+        with open(os.path.join(U.KATALOG_STRONY, strona_zrodlo.plik(z["id"])), "w", encoding="utf-8") as f:
+            f.write(_strona(f"{z['nazwa']} – {NAZWA}", "zrodla.html", tresc, teraz))

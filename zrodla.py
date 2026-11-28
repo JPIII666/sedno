@@ -44,6 +44,7 @@ def wczytaj():
                 "wynik": wynik,  # None = brak oceny
                 "tymczasowa": wynik is None or (o.get("ocena_tymczasowa", "tak").strip().lower() != "nie"),
                 "link_do_dowodow": (o.get("link_do_dowodow") or "").strip(),
+                "data_oceny": (o.get("data_oceny") or "").strip(),
             }
     return zrodla
 
