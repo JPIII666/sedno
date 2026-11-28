@@ -1,0 +1,38 @@
+"""Wszystkie ustawienia prototypu w jednym miejscu. Zmieniaj śmiało."""
+import os
+
+# --- Model AI -------------------------------------------------------------
+# Domyślnie najnowszy Claude Opus. Tańsza opcja: ustaw zmienną MODEL=claude-haiku-5-5
+MODEL = os.environ.get("MODEL", "claude-opus-5-5")
+WYSILEK = os.environ.get("WYSILEK", "low")  # low / medium / high – im wyżej, tym drożej i dokładniej
+
+# --- Pobieranie ------------------------------------------------------------
+GODZIN_WSTECZ = 36          # bierzemy artykuły z ostatnich N godzin
+POBIERAJ_TRESC = True       # próbuj pobrać pierwsze akapity artykułu (lepsze fakty niż sam lead z RSS)
+MAX_ZNAKOW_TRESCI = 3000    # ile znaków treści artykułu wysyłamy do AI
+
+# --- Grupowanie artykułów w historie --------------------------------------
+PROG_PODOBIENSTWA = 0.22    # 0–1; wyżej = ostrzejsze grupowanie (mniej, ale pewniejszych historii)
+MIN_ARTYKULOW = 3           # historia musi mieć co najmniej tyle artykułów...
+MIN_NIEZALEZNYCH = 2        # ...z co najmniej tylu niezależnych właścicieli
+MAX_HISTORII = 12           # ile historii wysyłamy do AI w jednym przebiegu (koszt!)
+MAX_ARTYKULOW_W_HISTORII = 10
+
+# --- Progi z metodologii ----------------------------------------------------
+PROG_WYSOKI = 80            # potwierdzenie: jedno źródło 80+ ...
+PROG_UMIARKOWANY = 60       # ... i drugie, niezależne, 60+
+# Dopóki źródło nie ma prawdziwej oceny, przy liczeniu statusu traktujemy je tak,
+# jakby miało ten wynik. 80 oznacza: "na razie wystarczą 2 niezależne źródła".
+# Na stronie takie źródło jest pokazane jako "brak oceny", nie jako 80.
+WYNIK_ZASTEPCZY = 80
+
+# --- Pliki ------------------------------------------------------------------
+KATALOG = os.path.dirname(os.path.abspath(__file__))
+PLIK_ZRODLA = os.path.join(KATALOG, "dane", "zrodla.csv")
+PLIK_OCENY = os.path.join(KATALOG, "dane", "oceny.csv")
+PLIK_ARTYKULY = os.path.join(KATALOG, "dane", "artykuly.json")
+PLIK_CACHE = os.path.join(KATALOG, "dane", "cache_fakty.json")
+PLIK_HISTORIE = os.path.join(KATALOG, "dane", "historie.json")
+PLIK_DEMO = os.path.join(KATALOG, "dane", "demo_historie.json")
+KATALOG_STRONY = os.path.join(KATALOG, "site")
+LINK_METODOLOGII = "https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w"

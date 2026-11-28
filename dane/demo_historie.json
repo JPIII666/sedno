@@ -1,0 +1,359 @@
+[
+ {
+  "tytul": "Sąd Apelacyjny oddalił zażalenie prezydenta Warszawy. Zgromadzenie przed TK może trwać",
+  "czas": 1795884745,
+  "artykuly": [
+   {
+    "id": "9bb9f4cd9a94",
+    "zrodlo_id": "PL052",
+    "tytul": "Miasteczko pod Trybunałem zostaje. PiS i Republika mają kłopot",
+    "lead": "Sąd Apelacyjny oddalił zażalenie warszawskiego ratusza i zezwolił na protest pod Trybunałem Konstytucyjnym do 5 stycznia. PiS i Telewizja Republika będą się musieli męczyć z miasteczkiem jeszcze przez miesiąc. Nie jest to im na rękę. Bo pod TK Republika pomaga Donaldowi Tuskowi Artykuł Miasteczko pod Trybunałem zostaje. PiS i Republika mają kłopot pochodzi z serwisu oko.press .",
+    "link": "https://oko.press/miasteczko-pod-trybunalem-zostaje-pis-i-republika-maja-klopot",
+    "czas": 1795884745,
+    "nr": 1,
+    "dotyczy": true,
+    "agencja": ""
+   },
+   {
+    "id": "c58212d6d476",
+    "zrodlo_id": "PL032",
+    "tytul": "Sąd oddalił zażalenie ratusza ws. przedłużenia zgromadzenia przed TK",
+    "lead": "Sąd Apelacyjny w Warszawie oddalił zażalenie Prezydenta m. st. Warszawy Rafała Trzaskowskiego na decyzję sądu okręgowego uchylającą odmowę przedłużenia zgromadzenia przed Trybunałem Konstytucyjnym – poinformowała w sobotę rzecznik prasowa ds. cywilnych Sądu Apelacyjnego w Warszawie sędzia Alicja Fronczyk.",
+    "link": "http://naszdziennik.pl/polska/349394,sad-oddalil-zazalenie-ratusza-ws-przedluzenia-zgromadzenia-przed-tk.html",
+    "czas": 1795876469,
+    "nr": 2,
+    "dotyczy": true,
+    "agencja": ""
+   },
+   {
+    "id": "832e23fd2f30",
+    "zrodlo_id": "PL026",
+    "tytul": "Sąd Apelacyjny w Warszawie oddalił zażalenie prezydenta Warszawy. Protest przed TK może trwać",
+    "lead": "- Sąd Apelacyjny uznał, że decyzja sądu pierwszej instancji była uzasadniona. Prewencyjny zakaz nadmiernie ingerował w wolność zgromadzeń - przekazała w TVN24 rzeczniczka sądu sędzia Alicja Fronczyk.",
+    "link": "https://wyborcza.pl/7,75398,33155092,sad-apelacyjny-w-warszawie-oddalil-zazalenie-prezydenta-warszawy.html",
+    "czas": 1795875960,
+    "nr": 3,
+    "dotyczy": true,
+    "agencja": ""
+   },
+   {
+    "id": "7471363b51cc",
+    "zrodlo_id": "PL033",
+    "tytul": "Miasteczko namiotowe pod Trybunałem Konstytucyjnym zostaje. Sąd oddalił zażalenie Trzaskowskiego",
+    "lead": "- Sąd Apelacyjny w Warszawie oddalił zażalenie Prezydenta m. st. Warszawy i stwierdził, że każdy z uczestników ponosi koszty postępowania związane ze swoim udziałem w sprawie - poinformowano w komunikacie sądu. Oznacza to, że miasteczko namiotowe pozostanie pod Trybunałem Konstytucyjnym, a polscy patrioci dalej będą mogli manifestować swoje niezadowolenie z siłowego przejęcia tej instytucji.",
+    "link": "https://niezalezna.pl/polska/miasteczko-namiotowe-pod-trybunalem-konstytucyjnym-zostaje-sad-oddalil-zazalenie-trzaskowskiego/585181",
+    "czas": 1795875600,
+    "nr": 4,
+    "dotyczy": true,
+    "agencja": ""
+   }
+  ],
+  "twierdzenia": [
+   {
+    "tresc": "Sąd Apelacyjny w Warszawie oddalił zażalenie prezydenta Warszawy Rafała Trzaskowskiego dotyczące zgromadzenia przed Trybunałem Konstytucyjnym.",
+    "artykuly": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 4
+   },
+   {
+    "tresc": "Informację przekazała rzeczniczka Sądu Apelacyjnego ds. cywilnych, sędzia Alicja Fronczyk.",
+    "artykuly": [
+     2,
+     3,
+     4
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 3
+   },
+   {
+    "tresc": "Sąd uznał, że każdy z uczestników ponosi koszty postępowania związane ze swoim udziałem w sprawie.",
+    "artykuly": [
+     2,
+     4
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 2
+   },
+   {
+    "tresc": "Według rzeczniczki sąd uznał, że prewencyjny zakaz nadmiernie ingerował w wolność zgromadzeń.",
+    "artykuly": [
+     3
+    ],
+    "status": "zgłaszane",
+    "niezaleznych": 1
+   },
+   {
+    "tresc": "Zgromadzenie przed TK może trwać do 5 stycznia.",
+    "artykuly": [
+     1
+    ],
+    "status": "zgłaszane",
+    "niezaleznych": 1
+   },
+   {
+    "tresc": "25 listopada prezydent Warszawy wydał decyzję o usunięciu protestujących, a 26 listopada Sąd Okręgowy w Warszawie ją uchylił.",
+    "artykuly": [
+     4
+    ],
+    "status": "zgłaszane",
+    "niezaleznych": 1
+   }
+  ],
+  "sprzecznosci": [],
+  "opinie": [
+   {
+    "tresc": "PiS i Telewizja Republika będą się musieli męczyć z miasteczkiem jeszcze przez miesiąc",
+    "artykul": 1
+   },
+   {
+    "tresc": "polscy patrioci dalej będą mogli manifestować swoje niezadowolenie z siłowego przejęcia tej instytucji",
+    "artykul": 4
+   }
+  ]
+ },
+ {
+  "tytul": "IMGW ostrzega przed silnym mrozem na południu Polski",
+  "czas": 1795884601,
+  "artykuly": [
+   {
+    "id": "c121a2f7af3d",
+    "zrodlo_id": "PL024",
+    "tytul": "Lodowata noc, IMGW włącza alerty. Na termometrze nawet -17 stopni Celsjusza",
+    "lead": "Grudzień za pasem, a to oznacza, że słupki zaczną wskazywać coraz to niższe temperatury. Instytut Meteorologii i Gospodarki Wodnej wydał ostrzeżenia pierwszego stopnia dla południa kraju. Mieszkańcy tych powiatów powinni przygotować się na silny mróz, a nawet i zamiecie.",
+    "link": "https://natemat.pl/677284,lodowata-noc-imgw-wlacza-alerty-na-termometrze-nawet-17-stopni-celsjusza",
+    "czas": 1795884601,
+    "nr": 1,
+    "dotyczy": true,
+    "agencja": ""
+   },
+   {
+    "id": "1d681f721aa5",
+    "zrodlo_id": "PL033",
+    "tytul": "Arktyczne mrozy w Polsce. Nawet 17 stopni na minusie, IMGW ostrzega",
+    "lead": "Do Polski nadciąga silny mróz. Instytut Meteorologii i Gospodarki Wodnej wydał ostrzeżenia pierwszego stopnia dla czterech województw na południu kraju. W nocy temperatura miejscami spadnie nawet do minus 17 stopni. Na Podkarpaciu mogą też wystąpić zamiecie śnieżne, a wiatr w porywach osiągnie 55 km/h.",
+    "link": "https://niezalezna.pl/polska/arktyczne-mrozy-w-polsce-nawet-17-stopni-na-minusie-imgw-ostrzega/585175",
+    "czas": 1795867111,
+    "nr": 2,
+    "dotyczy": true,
+    "agencja": ""
+   },
+   {
+    "id": "eef1e4814e1f",
+    "zrodlo_id": "PL007",
+    "tytul": "Mróz do nawet -17 stopni. Są ostrzeżenia IMGW",
+    "lead": "Tej nocy temperatura miejscami może mocno spaść. Instytut Meteorologii i Gospodarki Wodnej wydał ostrzeżenia meteorologiczne. Mogą też pojawić się zawieje śnieżne. Sprawdź, gdzie należy być przygotowanym na trudną, zimową pogodę.",
+    "link": "https://tvn24.pl/tvnmeteo/prognoza/tu-w-weekend-ma-scisnac-najwiekszy-mroz-mozliwe-sa-ostrzezenia-imgw-st9362006?source=rss",
+    "czas": 1795844314,
+    "nr": 3,
+    "dotyczy": true,
+    "agencja": ""
+   }
+  ],
+  "twierdzenia": [
+   {
+    "tresc": "IMGW wydał ostrzeżenia pierwszego stopnia przed silnym mrozem.",
+    "artykuly": [
+     1,
+     2,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 3
+   },
+   {
+    "tresc": "IMGW prognozuje temperaturę minimalną w nocy miejscami od -17 do -15 stopni Celsjusza.",
+    "artykuly": [
+     1,
+     2,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 3
+   },
+   {
+    "tresc": "Temperatura maksymalna w dzień ma wynieść od -6 do -2 stopni.",
+    "artykuly": [
+     1,
+     2,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 3
+   },
+   {
+    "tresc": "Na południu Podkarpacia obowiązują też ostrzeżenia przed zawiejami i zamieciami śnieżnymi, z wiatrem w porywach do 55 km/h.",
+    "artykuly": [
+     1,
+     2,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 3
+   },
+   {
+    "tresc": "Ostrzeżenia obejmują południową część województw dolnośląskiego, śląskiego, małopolskiego i podkarpackiego.",
+    "artykuly": [
+     1,
+     2
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 2
+   }
+  ],
+  "sprzecznosci": [
+   {
+    "czego_dotyczy": "Do kiedy obowiązują ostrzeżenia przed mrozem",
+    "wersje": [
+     {
+      "tresc": "Do niedzieli 29 listopada, godz. 8",
+      "artykuly": [
+       1
+      ]
+     },
+     {
+      "tresc": "Do poniedziałku, godz. 8",
+      "artykuly": [
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "opinie": [
+   {
+    "tresc": "Arktyczne mrozy w Polsce",
+    "artykul": 2
+   }
+  ]
+ },
+ {
+  "tytul": "MON podpisało umowę z Palantir Technologies na system Maven Smart System",
+  "czas": 1795799397,
+  "artykuly": [
+   {
+    "id": "b6a603bef6af",
+    "zrodlo_id": "PL052",
+    "tytul": "MON podpisał umowę z Palantirem",
+    "lead": "Władysław Kosiniak-Kamysz nazwał umowę „momentem przełomowym dla zdolności operacyjnych Sił Zbrojnych RP” i jednym z najważniejszych momentów w historii Wojska Polskiego. Zapewniał, że wszystkie dane, serwery i klucze szyfrujące pozostaną pod wyłączną kontrolą polskiej armii. Artykuł MON podpisał umowę z Palantirem pochodzi z serwisu oko.press .",
+    "link": "https://oko.press/na-zywo/na-zywo-relacja/mon-podpisal-umowe-z-palantirem",
+    "czas": 1795799397,
+    "nr": 1,
+    "dotyczy": true,
+    "agencja": ""
+   },
+   {
+    "id": "97b7bbaaf460",
+    "zrodlo_id": "PL026",
+    "tytul": "Umowa z Palantirem. Czy Polska podpisuje pakt z diabłem?",
+    "lead": "Umowa pomiędzy Ministerstwem Obrony Narodowej i firmą Palantir to ryzykowny krok w nieznane - ale te ryzyka da się ograniczać.",
+    "link": "https://wyborcza.pl/7,75968,33154374,umowa-z-palantirem-czy-polska-podpisuje-pakt-z-diablem.html",
+    "czas": 1795793400,
+    "nr": 2,
+    "dotyczy": true,
+    "agencja": ""
+   },
+   {
+    "id": "c4030e0c0d61",
+    "zrodlo_id": "PL056",
+    "tytul": "Palantir wchodzi do Wojska Polskiego. Armia chce połączyć rozproszone dane",
+    "lead": "Ministerstwo Obrony Narodowej sfinalizowało z amerykańską firmą Palantir Technologies umowę na dostawę oprogramowania Maven Smart System do wspomagania procesów decyzyjnych z wykorzystaniem sztucznej inteligencji.",
+    "link": "https://defence24.pl/sily-zbrojne/palantir-wchodzi-do-wojska-polskiego-armia-chce-polaczyc-rozproszone-dane",
+    "czas": 1795791758,
+    "nr": 3,
+    "dotyczy": true,
+    "agencja": ""
+   }
+  ],
+  "twierdzenia": [
+   {
+    "tresc": "Ministerstwo Obrony Narodowej podpisało umowę z amerykańską firmą Palantir Technologies.",
+    "artykuly": [
+     1,
+     2,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 3
+   },
+   {
+    "tresc": "Umowa dotyczy oprogramowania Maven Smart System, wykorzystującego sztuczną inteligencję do wspomagania decyzji.",
+    "artykuly": [
+     1,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 2
+   },
+   {
+    "tresc": "Umowa jest warta około 300 mln dolarów i obowiązuje przez pięć lat.",
+    "artykuly": [
+     1,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 2
+   },
+   {
+    "tresc": "Władysław Kosiniak-Kamysz powiedział, że dane, serwery i klucze szyfrujące pozostaną pod wyłączną kontrolą Wojska Polskiego.",
+    "artykuly": [
+     1,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 2
+   },
+   {
+    "tresc": "Dokument podpisano w Departamencie Wojskowych Spraw Zagranicznych MON.",
+    "artykuly": [
+     1,
+     3
+    ],
+    "status": "potwierdzone",
+    "niezaleznych": 2
+   },
+   {
+    "tresc": "W Polsce system będzie działał pod nazwą Saturn.",
+    "artykuly": [
+     1
+    ],
+    "status": "zgłaszane",
+    "niezaleznych": 1
+   }
+  ],
+  "sprzecznosci": [
+   {
+    "czego_dotyczy": "Gdzie odbyła się uroczystość",
+    "wersje": [
+     {
+      "tresc": "Uroczystość odbyła się w Muzeum Wojska Polskiego w Warszawie",
+      "artykuly": [
+       1
+      ]
+     },
+     {
+      "tresc": "Podpisanie przeniesiono z Muzeum Wojska Polskiego do DWSZ MON z powodu zapowiedzi protestów",
+      "artykuly": [
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "opinie": [
+   {
+    "tresc": "Czy Polska podpisuje pakt z diabłem?",
+    "artykul": 2
+   },
+   {
+    "tresc": "ryzykowny krok w nieznane",
+    "artykul": 2
+   }
+  ]
+ }
+]

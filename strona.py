@@ -1,0 +1,346 @@
+"""Krok 4: generuje statyczną stronę HTML (folder site/).
+
+Wygląd jest w CSS poniżej (zmienne kolorów na górze). Strona działa bez
+żadnych bibliotek; jedyne zewnętrzne zasoby to fonty Google i ikonki serwisów.
+"""
+import datetime as dt
+import html
+import os
+from zoneinfo import ZoneInfo
+
+import ustawienia as U
+
+PL = ZoneInfo("Europe/Warsaw")
+e = html.escape
+NAZWA = "Sedno"  # robocza nazwa serwisu – zmień, gdy wybierzesz własną
+
+FONTY = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800'
+         '&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">')
+
+CSS = """
+/* Układ: górny pasek, wyróżniona historia na całą szerokość, reszta w siatce 2 kolumn. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#eef1f6; --ink:#0f1729; --ink-2:#465169; --ink-3:#7a849a;
+  --line:#e1e6ee; --accent:#2346d8; --accent-soft:#e6ebff;
+  --ok:#0f8a5f; --ok-soft:#ddf4ea; --rep:#b7791f; --rep-soft:#fbf0dc; --dis:#c2413b; --dis-soft:#fbe5e3;
+  --shadow:0 1px 2px rgba(15,23,41,.05),0 6px 24px rgba(15,23,41,.06);
+  --f-head:"Schibsted Grotesk","Inter",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b0f17; --surface:#131925; --surface-2:#1a2231; --ink:#eef1f7; --ink-2:#aab3c5; --ink-3:#7d879b;
+  --line:#242d3d; --accent:#7f9bff; --accent-soft:#1c2647;
+  --ok:#3ccf91; --ok-soft:#10301f; --rep:#e9b45a; --rep-soft:#342812; --dis:#f07a72; --dis-soft:#3a1a18;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b0f17; --surface:#131925; --surface-2:#1a2231; --ink:#eef1f7; --ink-2:#aab3c5; --ink-3:#7d879b;
+  --line:#242d3d; --accent:#7f9bff; --accent-soft:#1c2647;
+  --ok:#3ccf91; --ok-soft:#10301f; --rep:#e9b45a; --rep-soft:#342812; --dis:#f07a72; --dis-soft:#3a1a18;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Górny pasek */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--f-head);letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:14px;padding:7px 12px;border-radius:999px}
+.tabs a:hover{background:var(--surface-2);color:var(--ink)}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+
+/* Nagłówek strony */
+.intro{padding-block:36px 20px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.intro h1{margin:0;font:800 clamp(28px,4.2vw,44px)/1.05 var(--f-head);letter-spacing:-.03em;text-wrap:balance;max-width:18ch}
+.intro p{margin:10px 0 0;color:var(--ink-2);max-width:56ch}
+.date{font:600 12px/1 var(--f-mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.notice{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;font-size:13.5px;color:var(--ink-2);margin-bottom:12px}
+.notices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-bottom:12px}
+.notices .notice{margin:0}
+.notice b{color:var(--ink)}
+.notice .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--rep);margin-top:7px}
+
+/* Etykiety statusu */
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--f-body);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.pill svg{width:13px;height:13px}
+.p-ok{background:var(--ok-soft);color:var(--ok)} .p-rep{background:var(--rep-soft);color:var(--rep)} .p-dis{background:var(--dis-soft);color:var(--dis)}
+
+/* Siatka historii */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-block:12px 56px}
+.story{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px;
+  display:flex;flex-direction:column;gap:18px;min-width:0}
+.story.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 36px;padding:30px}
+.story.lead .side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.story.lead h2{font-size:clamp(24px,2.8vw,32px)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--ink-3)}
+.meta .ago{font:600 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.story h2{margin:0;font:700 21px/1.22 var(--f-head);letter-spacing:-.015em;text-wrap:balance}
+
+/* Pasek zgodności źródeł */
+.meter{display:flex;flex-direction:column;gap:8px}
+.meter-top{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3)}
+.meter-top strong{color:var(--ink);font-weight:600}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-2);gap:2px}
+.bar i{display:block;height:100%}
+.bar .b-ok{background:var(--ok)} .bar .b-rep{background:var(--rep)} .bar .b-dis{background:var(--dis)}
+
+/* Ikonki źródeł */
+.faces{display:flex;align-items:center}
+.face{width:28px;height:28px;border-radius:50%;background:var(--surface);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);
+  margin-left:-7px;display:grid;place-items:center;overflow:hidden;font:700 11px/1 var(--f-head);color:var(--ink-2)}
+.face:first-child{margin-left:0}
+.face{position:relative}.face img,.hf img{position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:3px;background:var(--surface)}
+.hf{position:relative;width:20px;height:20px;border-radius:6px;background:var(--surface-2);display:grid;place-items:center;font:700 10px/1 var(--f-head);color:var(--ink-2);flex:none}
+.hf img{width:16px;height:16px}
+
+/* Fakty */
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fact{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.fact:first-child{border-top:0;padding-top:0}
+.ico{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;margin-top:1px}
+.ico svg{width:13px;height:13px}
+.i-ok{background:var(--ok-soft);color:var(--ok)} .i-rep{background:var(--rep-soft);color:var(--rep)} .i-dis{background:var(--dis-soft);color:var(--dis)}
+.fact p{margin:0;font-size:15px;line-height:1.5}
+.fact.rep p{color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12px;color:var(--ink-2);background:var(--surface-2);
+  border-radius:8px;padding:3px 4px 3px 6px;max-width:100%}
+.chip:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.chip img{width:14px;height:14px;border-radius:3px;flex:none}
+.chip span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{font:600 10.5px/1 var(--f-mono);padding:3px 5px;border-radius:5px;background:var(--surface);color:var(--ink-3);border:1px solid var(--line)}
+.score.hi{color:var(--ok)} .score.mid{color:var(--rep)} .score.lo{color:var(--dis)}
+.versions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.version{background:var(--surface-2);border-radius:10px;padding:9px 11px;font-size:14px}
+.version .chips{margin-top:6px}
+
+/* Rozwijane sekcje */
+details.more{border-top:1px solid var(--line);padding-top:12px}
+details.more+details.more{border-top:0;padding-top:0}
+details.more summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:var(--accent)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+details.more[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+.quotes{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
+.quotes li{font-size:14px;color:var(--ink-2);padding:8px 12px;border-radius:10px;background:var(--surface-2)}
+.quotes q{font-style:italic;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--dis) 60%,transparent);text-decoration-thickness:1.5px}
+.quotes small{display:block;color:var(--ink-3);margin-top:2px;font-size:12px}
+.heads{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-direction:column}
+.heads li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.heads li:first-child{border-top:0}
+.heads .hf{margin-top:1px}
+.heads a{text-decoration:none;font-weight:500;font-size:14px;line-height:1.4}
+.heads a:hover{text-decoration:underline}
+.heads small{display:flex;gap:8px;align-items:center;color:var(--ink-3);font-size:12px;margin-top:3px}
+
+/* Tabela źródeł */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;font:inherit;font-size:14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow-x:auto;box-shadow:var(--shadow);margin-bottom:56px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font:600 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);background:var(--surface-2)}
+td .src{display:flex;gap:10px;align-items:center}
+
+td .src small{display:block;color:var(--ink-3);font-size:12px}
+.big-score{font:600 13px/1 var(--f-mono);padding:5px 8px;border-radius:7px;background:var(--surface-2);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rss{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.rss.on{background:var(--ok)}
+
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--ink-3);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .story.lead{grid-template-columns:minmax(0,1fr);padding:22px}
+  .story{padding:20px}
+}
+@media (max-width:520px){
+  .top .wrap{gap:12px}.tabs a{padding:6px 8px;font-size:13px}.logo{font-size:18px}.logo svg{width:24px;height:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+"""
+
+IKONY = {
+    "ok": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+    "rep": '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3.2"/></svg>',
+    "dis": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 3v10M11 3v10"/></svg>',
+}
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--ink)"/>'
+        '<path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+JS = """<script>
+(function(){
+  var now=Date.now()/1000;
+  document.querySelectorAll('[data-ts]').forEach(function(el){
+    var d=Math.max(0,now-+el.dataset.ts),m=Math.round(d/60),h=Math.round(d/3600);
+    el.textContent=m<60?(m<=1?'przed chwilą':m+' min temu'):h<24?h+' godz. temu':(Math.round(h/24)==1?'wczoraj':Math.round(h/24)+' dni temu');
+  });
+  var q=document.getElementById('szukaj');
+  if(q)q.addEventListener('input',function(){
+    var v=q.value.toLowerCase();
+    document.querySelectorAll('tbody tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0});
+  });
+})();
+</script>"""
+
+
+def _fav(domena):
+    return f"https://www.google.com/s2/favicons?domain={e(domena)}&sz=64"
+
+
+def _czas(ts):
+    return dt.datetime.fromtimestamp(ts, PL).strftime("%d.%m, %H:%M")
+
+
+def _score(z, klasa="score"):
+    if z["wynik"] is None:
+        return f'<span class="{klasa}" title="Źródło nie ma jeszcze oceny rzetelności">?</span>'
+    w = z["wynik"]
+    poziom = "hi" if w >= U.PROG_WYSOKI else "mid" if w >= U.PROG_UMIARKOWANY else "lo"
+    t = " (tymczasowa)" if z["tymczasowa"] else ""
+    return f'<span class="{klasa} {poziom}" title="Wynik rzetelności{t}">{w:.0f}</span>'
+
+
+def _chips(nry, hist, zrodla):
+    out = []
+    for nr in nry:
+        a = hist["artykuly"][nr - 1]
+        z = zrodla[a["zrodlo_id"]]
+        ag = f' · za {e(a["agencja"])}' if a["agencja"] else ""
+        out.append(f'<a class="chip" href="{e(a["link"])}" target="_blank" rel="noopener" title="{e(a["tytul"])}">'
+                   f'<img src="{_fav(z["domena"])}" alt="" loading="lazy" onerror="this.remove()"><span class="n">{e(z["nazwa"])}{ag}</span>{_score(z)}</a>')
+    return '<div class="chips">' + "".join(out) + "</div>"
+
+
+def _historia(h, zrodla, wyrozniona):
+    uzyte = [a for a in h["artykuly"] if a["dotyczy"]]
+    wlasciciele = {zrodla[a["zrodlo_id"]]["grupa"] for a in uzyte}
+    n_ok = sum(t["status"] == "potwierdzone" for t in h["twierdzenia"])
+    n_rep = len(h["twierdzenia"]) - n_ok
+    n_dis = len(h["sprzecznosci"])
+    razem = max(1, n_ok + n_rep + n_dis)
+
+    fakty = []
+    for t in h["twierdzenia"]:
+        k = "ok" if t["status"] == "potwierdzone" else "rep"
+        tytul = "Potwierdzone przez niezależne źródła" if k == "ok" else "Podaje tylko jedno niezależne źródło"
+        fakty.append(f'<li class="fact {k}"><span class="ico i-{k}" title="{tytul}">{IKONY[k]}</span>'
+                     f'<div><p>{e(t["tresc"])}</p>{_chips(t["artykuly"], h, zrodla)}</div></li>')
+    for s in h["sprzecznosci"]:
+        wersje = "".join(f'<div class="version">{e(w["tresc"])}{_chips(w["artykuly"], h, zrodla)}</div>'
+                         for w in s["wersje"] if w["artykuly"])
+        fakty.append(f'<li class="fact dis"><span class="ico i-dis" title="Źródła podają różne wersje">{IKONY["dis"]}</span>'
+                     f'<div><p><strong>Sporne:</strong> {e(s["czego_dotyczy"])}</p><div class="versions">{wersje}</div></div></li>')
+
+    twarze = "".join(f'<span class="face" title="{e(zrodla[a["zrodlo_id"]]["nazwa"])}">'
+                     f'{e(zrodla[a["zrodlo_id"]]["nazwa"][:1])}<img src="{_fav(zrodla[a["zrodlo_id"]]["domena"])}" alt="" loading="lazy" onerror="this.remove()"></span>' for a in uzyte[:7])
+    licznik = f'<strong>{n_ok}</strong> potwierdzone · {n_rep} zgłaszane' + (f' · {n_dis} sporne' if n_dis else "")
+    meter = (f'<div class="meter"><div class="meter-top"><span>{licznik}</span><span>{len(wlasciciele)} niezależnych właścicieli</span></div>'
+             f'<div class="bar" role="img" aria-label="{n_ok} potwierdzonych, {n_rep} zgłaszanych, {n_dis} spornych faktów">'
+             f'<i class="b-ok" style="width:{100*n_ok/razem:.1f}%"></i><i class="b-rep" style="width:{100*n_rep/razem:.1f}%"></i>'
+             f'<i class="b-dis" style="width:{100*n_dis/razem:.1f}%"></i></div></div>')
+
+    opinie = ""
+    if h["opinie"]:
+        lis = "".join(f'<li><q>{e(o["tresc"])}</q><small>{e(zrodla[h["artykuly"][o["artykul"] - 1]["zrodlo_id"]]["nazwa"])}</small></li>'
+                      for o in h["opinie"] if 1 <= o["artykul"] <= len(h["artykuly"]))
+        opinie = (f'<details class="more"{" open" if wyrozniona else ""}><summary>Odfiltrowane opinie i oceny ({len(h["opinie"])})</summary>'
+                  f'<ul class="quotes">{lis}</ul></details>')
+    naglowki = "".join(
+        f'<li><span class="hf">{e(zrodla[a["zrodlo_id"]]["nazwa"][:1])}<img src="{_fav(zrodla[a["zrodlo_id"]]["domena"])}" alt="" loading="lazy" onerror="this.remove()"></span><div>'
+        f'<a href="{e(a["link"])}" target="_blank" rel="noopener">{e(a["tytul"])}</a>'
+        f'<small>{e(zrodla[a["zrodlo_id"]]["nazwa"])} {_score(zrodla[a["zrodlo_id"]])}</small></div></li>' for a in uzyte)
+    otwarte = " open" if wyrozniona else ""
+    media = (f'<details class="more"{otwarte}><summary>Tytuły w mediach ({len(uzyte)})</summary>'
+             f'<ul class="heads">{naglowki}</ul></details>')
+
+    glowa = (f'<div class="meta"><span class="ago" data-ts="{int(h["czas"])}">{_czas(h["czas"])}</span>'
+             f'<span class="faces">{twarze}</span><span>{len(uzyte)} artykułów</span></div>'
+             f'<h2>{e(h["tytul"])}</h2>{meter}')
+    lista = f'<ul class="facts">{"".join(fakty)}</ul>'
+    if wyrozniona:
+        return (f'<article class="story lead"><div class="side">{glowa}{lista}</div>'
+                f'<div class="side">{media}{opinie}</div></article>')
+    return f'<article class="story">{glowa}{lista}{opinie}{media}</article>'
+
+
+def _strona(tytul, aktywna, tresc, wygenerowano):
+    zakladki = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == aktywna else ""}>{n}</a>'
+                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), (U.LINK_METODOLOGII, "Metodologia")))
+    return f"""<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(tytul)}</title>
+{FONTY}<style>{CSS}</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">{LOGO}<span>{NAZWA}</span></a><nav class="tabs">{zakladki}</nav></div></header>
+<main class="wrap">{tresc}</main>
+<footer><div class="wrap"><span>Zaktualizowano {wygenerowano}. Prototyp.</span>
+<span>Fakty wyciąga model AI ({e(U.MODEL)}). O statusie decyduje jawna reguła, nie AI.</span></div></footer>
+{JS}</body></html>"""
+
+
+def _uwagi(tymczasowe, demo):
+    out = ""
+    if tymczasowe:
+        out += ('<div class="notice"><span class="dot"></span><div><b>Oceny źródeł są w przygotowaniu.</b> '
+                f'Źródło bez oceny ma znak „?” i przy liczeniu statusu jest traktowane jak {U.WYNIK_ZASTEPCZY} pkt. '
+                'Dziś „potwierdzone” znaczy więc „podane przez co najmniej dwóch niezależnych właścicieli mediów”.</div></div>')
+    if demo:
+        out += ('<div class="notice"><span class="dot"></span><div><b>Dane demonstracyjne.</b> Prawdziwe artykuły z RSS '
+                'z 28.11.2026, fakty wyciągnięte jednorazowo dla pokazu.</div></div>')
+    if out:
+        out = '<div class="notices">' + out + '</div>'
+
+    return out
+
+
+def generuj(historie, zrodla, tymczasowe, demo=False):
+    os.makedirs(U.KATALOG_STRONY, exist_ok=True)
+    teraz = dt.datetime.now(PL).strftime("%d.%m.%Y, %H:%M")
+    dzis = dt.datetime.now(PL)
+    miesiace = "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia".split()
+    data = f"{dzis.day} {miesiace[dzis.month - 1]} {dzis.year}"
+
+    legenda = (f'<div class="legend"><span class="pill p-ok">{IKONY["ok"]}Potwierdzone</span>'
+               f'<span class="pill p-rep">{IKONY["rep"]}Zgłaszane</span><span class="pill p-dis">{IKONY["dis"]}Sporne</span></div>')
+    intro = (f'<section class="intro"><div><div class="date">{data}</div><h1>Fakty, na które zgadzają się niezależne źródła</h1>'
+             '<p>Łączymy artykuły o tym samym wydarzeniu i pokazujemy, co potwierdzają media różnych właścicieli. '
+             'Opinie i oceny odkładamy na bok, ale możesz je zobaczyć.</p></div>' + legenda + "</section>")
+
+    posortowane = sorted(historie, key=lambda h: (-len(h["twierdzenia"]) - 2 * len(h["sprzecznosci"]), -h["czas"]))
+    karty = [_historia(h, zrodla, i == 0) for i, h in enumerate(posortowane)]
+    if not karty:
+        karty = ['<div class="notice">Brak historii opisanych przez kilka niezależnych źródeł w tym przebiegu.</div>']
+    tresc = intro + _uwagi(tymczasowe, demo) + f'<div class="grid">{"".join(karty)}</div>'
+    with open(os.path.join(U.KATALOG_STRONY, "index.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"{NAZWA} – fakty dnia", "index.html", tresc, teraz))
+
+    wiersze = []
+    for z in sorted(zrodla.values(), key=lambda z: (z["wynik"] is None, -(z["wynik"] or 0), z["nazwa"])):
+        dowody = f' <a href="{e(z["link_do_dowodow"])}">dowody</a>' if z["link_do_dowodow"] else ""
+        wiersze.append(
+            f'<tr><td><div class="src"><span class="hf">{e(z["nazwa"][:1])}<img src="{_fav(z["domena"])}" alt="" loading="lazy" onerror="this.remove()"></span><div>{e(z["nazwa"])}'
+            f'<small>{e(z["domena"])}</small></div></div></td><td>{_score(z, "big-score")}{dowody}</td>'
+            f'<td>{e(z["wlasciciel"])}</td><td>{e(z["forma_wlasnosci"])}</td>'
+            f'<td><span class="rss{" on" if z["rss_url"] else ""}" title="{"RSS działa" if z["rss_url"] else "brak RSS"}"></span></td></tr>')
+    tresc = ('<section class="intro"><div><div class="date">Baza źródeł</div><h1>Kto pisze i jak rzetelnie</h1>'
+             '<p>Wynik 0–100 mierzy pracę z faktami, nie poglądy. Media jednego właściciela liczą się przy potwierdzaniu jako jedno źródło.</p>'
+             '</div></section>' + _uwagi(tymczasowe, False) +
+             '<div class="toolbar"><input id="szukaj" class="search" type="search" placeholder="Szukaj źródła lub właściciela" '
+             'aria-label="Szukaj źródła"></div><div class="tablewrap"><table><thead><tr><th>Źródło</th><th>Ocena</th>'
+             '<th>Właściciel</th><th>Forma własności</th><th>RSS</th></tr></thead><tbody>' + "".join(wiersze) + "</tbody></table></div>")
+    with open(os.path.join(U.KATALOG_STRONY, "zrodla.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"{NAZWA} – źródła", "zrodla.html", tresc, teraz))
