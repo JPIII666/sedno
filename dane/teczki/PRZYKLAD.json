@@ -1,0 +1,28 @@
+{
+ "zrodlo_id": "PRZYKLAD",
+ "nazwa": "Gazeta Przykładowa (fikcyjna)",
+ "zebrano": "2026-11-28",
+ "uwagi": "Fikcyjne medium i fikcyjne dowody. Służy do testów i jako wzór teczki. Pole kryteria to tylko podpowiedź dla trybu na sucho; AI ocenia po treści opisu.",
+ "dowody": [
+  {"id": "D1", "typ": "stopka", "data": "2026-11-28", "url": "https://example.org/stopka", "kryteria": ["wlasciciel", "redakcja"],
+   "opis": "Stopka: wydawca Przykład Media sp. z o.o., KRS 0000000000. Redaktor naczelna: Anna Nowak. Adres e-mail redakcji i telefon. Mail testowy wysłany 20.11, odpowiedź 21.11."},
+  {"id": "D2", "typ": "KRS", "data": "2026-11-28", "url": "https://example.org/krs", "kryteria": ["wlasciciel"],
+   "opis": "Odpis KRS: 100% udziałów Przykład Media sp. z o.o. należy do Fundacji Przykład. Zgodne ze stopką."},
+  {"id": "D3", "typ": "strona", "data": "2026-11-28", "url": "https://example.org/o-nas", "kryteria": ["finansowanie"],
+   "opis": "Strona O nas: przychody z reklam i prenumerat. Brak kwot, brak sprawozdania finansowego i listy największych reklamodawców."},
+  {"id": "D4", "typ": "próbka", "data": "2026-11-28", "url": "", "kryteria": ["autorzy", "sponsorowane"],
+   "opis": "Próbka 20 artykułów z 21–27.11: 19 podpisanych imieniem i nazwiskiem, 1 jako PAP. 2 teksty oznaczone „Materiał partnera” na górze strony."},
+  {"id": "D5", "typ": "artykuł", "data": "2026-11-25", "url": "https://example.org/a/zdrowe-odzywianie", "kryteria": [],
+   "opis": "Tekst o suplementach diety z linkami do sklepu producenta, bez oznaczenia jako reklama. Autor: redakcja."},
+  {"id": "D6", "typ": "strona", "data": "2026-11-28", "url": "https://example.org/korekty", "kryteria": ["korekty"],
+   "opis": "Strona „Poprawiamy błędy”: zasady korekt i lista 6 sprostowań z datami (ostatnie 14.11.2026)."},
+  {"id": "D7", "typ": "próbka", "data": "2026-11-28", "url": "", "kryteria": ["opinie", "tytuly"],
+   "opis": "Z 20 tekstów 4 są opiniami z etykietą „Komentarz”. W 3 tekstach informacyjnych są oceny („kompromitujący”, „żenujący”). 2 tytuły obiecują więcej niż tekst (np. „Rząd ukrywa raport” przy tekście, który mówi, że raport nie został jeszcze opublikowany)."},
+  {"id": "D8", "typ": "próbka", "data": "2026-11-28", "url": "", "kryteria": ["zrodla_pierwotne"],
+   "opis": "Z 20 tekstów 14 podaje link lub nazwane źródło kluczowego twierdzenia, 6 powołuje się na „nieoficjalne informacje” bez szczegółów."},
+  {"id": "D9", "typ": "fact-check", "data": "2026-11-28", "url": "https://example.org/demagog-wyszukiwanie", "kryteria": ["fact_checki"],
+   "opis": "Demagog, 24 miesiące: 1 twierdzenie redakcji ocenione jako fałsz (zdjęcie z innego wydarzenia, 03.2026), redakcja dodała korektę po 2 dniach."},
+  {"id": "D10", "typ": "fact-check", "data": "2026-11-28", "url": "https://example.org/fakenews-wyszukiwanie", "kryteria": ["fact_checki"],
+   "opis": "FakeNews.pl, 24 miesiące: brak analiz twierdzeń redakcji."}
+ ]
+}

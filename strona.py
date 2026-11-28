@@ -8,6 +8,7 @@ import html
 import os
 from zoneinfo import ZoneInfo
 
+import strona_rada
 import ustawienia as U
 
 PL = ZoneInfo("Europe/Warsaw")
@@ -326,7 +327,7 @@ def _historia(h, zrodla, wyrozniona):
 
 def _strona(tytul, aktywna, tresc, wygenerowano):
     zakladki = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == aktywna else ""}>{n}</a>'
-                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("metodologia.html", "Metodologia")))
+                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"), ("metodologia.html", "Metodologia")))
     return f"""<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(tytul)}</title>
 {FONTY}<style>{CSS}</style></head><body>
@@ -389,6 +390,9 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
              '<th>Właściciel</th><th>Forma własności</th><th>RSS</th></tr></thead><tbody>' + "".join(wiersze) + "</tbody></table></div>")
     with open(os.path.join(U.KATALOG_STRONY, "zrodla.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"{NAZWA} – źródła", "zrodla.html", tresc, teraz))
+
+    with open(os.path.join(U.KATALOG_STRONY, "rada.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"{NAZWA} – rada nadzorcza", "rada.html", strona_rada.tresc(), teraz))
 
     with open(os.path.join(U.KATALOG, "tresci", "metodologia.html"), encoding="utf-8") as f:
         tresc = f.read()

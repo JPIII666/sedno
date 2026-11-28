@@ -6,6 +6,12 @@ import os
 MODEL = os.environ.get("MODEL", "claude-opus-5-5")
 WYSILEK = os.environ.get("WYSILEK", "low")  # low / medium / high – im wyżej, tym drożej i dokładniej
 
+# --- Rada nadzorcza (rada.py) ----------------------------------------------
+# Domyślnie najtańszy model: ok. 0,01 USD za ocenę jednego źródła (10 wywołań).
+# Dokładniejsza ocena: RADA_MODEL=claude-opus-5-5 (ok. 40 razy drożej).
+RADA_MODEL = os.environ.get("RADA_MODEL", "claude-haiku-5-5")
+RADA_WYSILEK = os.environ.get("RADA_WYSILEK", "low")
+
 # --- Pobieranie ------------------------------------------------------------
 GODZIN_WSTECZ = 36          # bierzemy artykuły z ostatnich N godzin
 POBIERAJ_TRESC = True       # próbuj pobrać pierwsze akapity artykułu (lepsze fakty niż sam lead z RSS)

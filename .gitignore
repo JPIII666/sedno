@@ -2,3 +2,4 @@ __pycache__/
 .env
 site/
 dane/artykuly.json
+dane/rada/*.na_sucho.json
