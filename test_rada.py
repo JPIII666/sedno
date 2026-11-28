@@ -103,6 +103,15 @@ class TestRady(unittest.TestCase):
         self.assertEqual(w["ocena"], "brak")
         self.assertEqual(len(p["zdania_odrebne"]), 2)  # autor oceny i Strażnik
 
+    def test_sympatie_rownowaza_sie(self):
+        sympatie = sorted(c["sympatie"] for c in rada.SKLAD if c["sympatie"])
+        self.assertEqual(sympatie, ["lewicowe", "prawicowe"])
+        # osoby o przeciwnych sympatiach mają różne temperamenty
+        self.assertEqual(len({c["temperament"] for c in rada.SKLAD if c["sympatie"]}), 2)
+        for c in rada.SKLAD:
+            self.assertIn("Twoja rola", rada._profil(c))
+        self.assertIn("prawicowe", rada._profil(next(c for c in rada.SKLAD if c["id"] == "symetria")))
+
     def test_bez_sporow_bez_przewodniczacego(self):
         p = self.obrady(Scenariusz({}, {}, []))
         self.assertTrue(all(w["ocena"] == "brak" for w in p["kryteria"]))

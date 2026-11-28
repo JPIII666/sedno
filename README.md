@@ -25,6 +25,9 @@ Kolumna `grupa_niezaleznosci` pozwala ręcznie poprawić, które źródła mają
 2. **Przegląd.** Każdy czyta cudze oceny i może zgłosić sprzeciw. Strażnik symetrii pilnuje, żeby oceniać pracę z faktami, a nie poglądy.
 3. **Decyzja.** Przewodniczący rozstrzyga tylko spory. Przegrany głos trafia na stronę jako zdanie odrębne (zakładka „Rada”).
 
+Członkowie mają jawne temperamenty (logiczny albo emocjonalny), a dwóch z nich lekkie, przeciwne sympatie
+polityczne (lewicowe i prawicowe), żeby ich skrzywienia się równoważyły. Skład zmienisz w `SKLAD` na górze `rada.py`.
+
 Agenci widzą tylko **teczkę dowodów** (`dane/teczki/<id>.json`, wzór: `PRZYKLAD.json`) i muszą podać numery dowodów.
 Kod zamienia ocenę bez dowodu na „brak danych” i odrzuca sprzeciw bez dowodu, więc modele nie mogą się po prostu przegadać.
 Wynik liczy kod według wzoru z metodologii. Ocena rady to propozycja: do `dane/oceny.csv` wpisujesz ją sam.

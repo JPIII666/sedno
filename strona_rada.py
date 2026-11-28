@@ -17,6 +17,9 @@ CSS = """
 /* Rada nadzorcza */
 .council{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .council .card h3{font-size:15px}.council .card small{display:block;font:600 11px/1.4 var(--f-mono);color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.tags{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle;margin:2px 0 8px}
+.voice .tags,.dissent .tags{margin:0 4px 0 2px}
+.tag{font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:5px;background:var(--surface);color:var(--ink-3);border:1px solid var(--line);white-space:nowrap}
 .verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 18px}
 .verdict .num{font:800 44px/1 var(--f-head);letter-spacing:-.02em}
 .verdict .num.hi{color:var(--ok)}.verdict .num.mid{color:var(--rep)}.verdict .num.lo{color:var(--dis)}
@@ -67,6 +70,22 @@ def _dowody(ids, dowody):
     return "".join(out) or '<span class="ev">bez dowodu</span>'
 
 
+CZLONKOWIE = {c["nazwa"]: c for c in rada.SKLAD}
+
+
+def _tagi(c):
+    out = f'<span class="tag">{e(c["temperament"])}</span>'
+    if c.get("sympatie"):
+        out += f'<span class="tag">sympatie {e(c["sympatie"])}</span>'
+    return out
+
+
+def _kto(nazwa):
+    """Imię członka z jawnym temperamentem i sympatiami."""
+    c = CZLONKOWIE.get(nazwa)
+    return e(nazwa) + (f' <span class="tags">{_tagi(c)}</span>' if c else "")
+
+
 def _protokol(p):
     dowody = {d["id"]: d for d in p["dowody"]}
     k = {w["klucz"]: w for w in p["kryteria"]}
@@ -97,10 +116,10 @@ def _protokol(p):
     for w in p["kryteria"]:
         if not w["sprzeciwy"]:
             continue
-        glosy = [f'<div class="voice"><b>{e(w["autor"])}: ocena pierwotna</b>{_ocena(w["ocena_pierwotna"])}'
+        glosy = [f'<div class="voice"><b>{_kto(w["autor"])} ocena pierwotna</b>{_ocena(w["ocena_pierwotna"])}'
                  f'<p>{e(w["uzasadnienie"])} {_dowody(w["dowody"], dowody)}</p></div>']
         for s in w["sprzeciwy"]:
-            glosy.append(f'<div class="voice"><b>{e(s["autor"])}: sprzeciw</b>{_ocena(s["ocena"])}'
+            glosy.append(f'<div class="voice"><b>{_kto(s["autor"])} sprzeciw</b>{_ocena(s["ocena"])}'
                          f'<p>{e(s["argument"])} {_dowody(s["dowody"], dowody)}</p></div>')
         d = w["decyzja"]
         glosy.append(f'<div class="voice chair"><b>{PRZEW}: decyzja</b>{_ocena(d["ocena"])}'
@@ -110,7 +129,7 @@ def _protokol(p):
              else '<p class="note">Rada była jednomyślna: nikt nie zgłosił udokumentowanego sprzeciwu.</p>')
 
     odrebne = "".join(
-        f'<div class="dissent"><span class="who">{e(z["autor"])}</span> · {e(K.KRYTERIA[z["kryterium"]][0])}: '
+        f'<div class="dissent"><span class="who">{_kto(z["autor"])}</span> · {e(K.KRYTERIA[z["kryterium"]][0])}: '
         f'uważa, że powinno być {_ocena(z["ocena"])}, rada przyjęła {_ocena(k[z["kryterium"]]["ocena"])}'
         f'<p>{e(z["argument"])} {_dowody(z["dowody"], dowody)}</p></div>' for z in p["zdania_odrebne"])
     odrebne = f'<h3 class="sec">Zdania odrębne</h3>{odrebne}' if odrebne else ""
@@ -139,7 +158,7 @@ def tresc():
 
     sklad = "".join(
         f'<div class="card"><small>{"przegląd wszystkich ocen" if not c["kryteria"] else ", ".join(K.KRYTERIA[k][0].lower() for k in c["kryteria"])}</small>'
-        f'<h3>{e(c["nazwa"])}</h3><p>{e(c["nacisk"])}</p></div>' for c in rada.SKLAD)
+        f'<h3>{e(c["nazwa"])}</h3><div class="tags">{_tagi(c)}</div><p>{e(c["nacisk"])}</p></div>' for c in rada.SKLAD)
     jak = ('<section class="block"><h2>Jak obraduje rada</h2><p>Źródło ocenia kilku agentów AI. Każdy odpowiada za inne kryteria '
            'metodologii, potem sprawdzają się nawzajem. Liczy się tylko to, co ma dowód w teczce: ocena bez dowodu staje się '
            '„brakiem danych”, a sprzeciw bez dowodu jest odrzucany. Pilnuje tego kod, nie AI.</p>'
@@ -148,7 +167,11 @@ def tresc():
            'Strażnik symetrii sprawdza, czy rada ocenia pracę z faktami, a nie poglądy.</div></li>'
            '<li><div><b>Decyzja.</b> Przewodniczący rozstrzyga spory na podstawie dowodów. Przegrany głos publikujemy jako '
            'zdanie odrębne. Wynik liczy wzór z metodologii.</div></li></ol>'
-           f'<h3 class="sec">Skład</h3><div class="council">{sklad}</div>'
+           '<h3 class="sec">Skład</h3><p>Członkowie różnią się temperamentem: logiczni liczą i sprawdzają dokumenty, '
+           'emocjonalni czytają jak zwykły czytelnik i wyłapują straszenie czy sensację. Dwie osoby mają jawne, lekkie '
+           'i przeciwne sympatie polityczne, żeby ich skrzywienia się równoważyły. Strażnik symetrii sprawdza obie, '
+           'a każdy ich głos i tak musi mieć dowód.</p>'
+           f'<div class="council">{sklad}</div>'
            '<p class="note">Ocena rady to propozycja. Do bazy źródeł trafia dopiero po sprawdzeniu przez człowieka.</p></section>')
     uwaga = ('<div class="notice"><span class="dot"></span><div><b>Przykład.</b> Rada nie oceniła jeszcze żadnego prawdziwego '
              'medium. Poniżej obrady nad fikcyjną Gazetą Przykładową, żeby pokazać, jak wyglądają spory i zdania odrębne.</div></div>'

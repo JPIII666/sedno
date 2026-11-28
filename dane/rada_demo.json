@@ -89,7 +89,9 @@
     "redakcja",
     "sponsorowane"
    ],
-   "nacisk": "Kto stoi za medium i kto za nie płaci. Sprawdzasz, czy dane w stopce zgadzają się z KRS lub raportami, i czy treści płatne są oznaczone. Ufasz dokumentom, nie deklaracjom."
+   "nacisk": "Kto stoi za medium i kto za nie płaci. Sprawdzasz, czy dane w stopce zgadzają się z KRS lub raportami, i czy treści płatne są oznaczone. Ufasz dokumentom, nie deklaracjom.",
+   "temperament": "logiczny",
+   "sympatie": ""
   },
   {
    "nazwa": "Redaktor warsztatu",
@@ -99,7 +101,9 @@
     "zrodla_pierwotne",
     "tytuly"
    ],
-   "nacisk": "Jak zrobione są teksty z próbki: podpisy, oddzielenie opinii od informacji, źródła kluczowych twierdzeń i to, czy tytuł nie obiecuje więcej niż tekst. Liczysz przypadki, nie wrażenia."
+   "nacisk": "Jak zrobione są teksty z próbki: podpisy, oddzielenie opinii od informacji, źródła kluczowych twierdzeń i to, czy tytuł nie obiecuje więcej niż tekst.",
+   "temperament": "emocjonalny",
+   "sympatie": "lewicowe"
   },
   {
    "nazwa": "Rzeczniczka odpowiedzialności",
@@ -107,7 +111,9 @@
     "korekty",
     "orzeczenia"
    ],
-   "nacisk": "Co redakcja robi, gdy się pomyli: polityka korekt, realne sprostowania z datą, przegrane procesy o nieprawdę i orzeczenia Rady Etyki Mediów. Wyrok musi być prawomocny i dotyczyć nieprawdy."
+   "nacisk": "Co redakcja robi, gdy się pomyli: polityka korekt, realne sprostowania z datą, przegrane procesy o nieprawdę i orzeczenia Rady Etyki Mediów. Wyrok musi być prawomocny i dotyczyć nieprawdy. Patrzysz z perspektywy ludzi, o których media piszą, i tego, czy błąd został im naprawiony.",
+   "temperament": "emocjonalny",
+   "sympatie": ""
   },
   {
    "nazwa": "Weryfikator trafności",
@@ -115,17 +121,23 @@
     "fact_checki",
     "zgodnosc"
    ],
-   "nacisk": "Historia trafności: werdykty fact-checkerów z 24 miesięcy (liczą się tylko twierdzenia samej redakcji, nie cytowanych polityków, i co najmniej dwóch fact-checkerów) oraz zgodność z innymi źródłami."
+   "nacisk": "Historia trafności: werdykty fact-checkerów z 24 miesięcy (liczą się tylko twierdzenia samej redakcji, nie cytowanych polityków, i co najmniej dwóch fact-checkerów) oraz zgodność z innymi źródłami.",
+   "temperament": "logiczny",
+   "sympatie": "prawicowe"
   },
   {
    "nazwa": "Strażnik symetrii",
    "kryteria": [],
-   "nacisk": "Nie oceniasz własnych kryteriów. Pilnujesz, żeby rada mierzyła pracę z faktami, a nie poglądy: czy uzasadnienie opiera się na dowodzie, a nie na linii politycznej lub reputacji medium, czy ten sam standard byłby zastosowany do medium o przeciwnych sympatiach, i czy dowód naprawdę pokazuje to, co twierdzi oceniający."
+   "nacisk": "Nie oceniasz własnych kryteriów. Pilnujesz, żeby rada mierzyła pracę z faktami, a nie poglądy: czy uzasadnienie opiera się na dowodzie, a nie na linii politycznej lub reputacji medium, czy ten sam standard byłby zastosowany do medium o przeciwnych sympatiach, i czy dowód naprawdę pokazuje to, co twierdzi oceniający. Szczególnie sprawdzasz oceny i sprzeciwy członków z jawnymi sympatiami politycznymi.",
+   "temperament": "logiczny",
+   "sympatie": ""
   },
   {
    "nazwa": "Przewodniczący rady",
    "kryteria": [],
-   "nacisk": "Rozstrzyga spory na podstawie dowodów."
+   "nacisk": "Rozstrzyga spory na podstawie dowodów.",
+   "temperament": "logiczny",
+   "sympatie": ""
   }
  ],
  "kryteria": [

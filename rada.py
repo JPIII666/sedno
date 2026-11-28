@@ -34,30 +34,62 @@ import ustawienia as U
 
 # --- Skład rady ---------------------------------------------------------------
 # Każdy członek "posiada" swoje kryteria w turze 1, a w turze 2 sprawdza cudze.
+# Temperament (logiczny / emocjonalny) i sympatie polityczne są jawne i pokazane na stronie.
+# Dwie osoby mają lekkie, przeciwne sympatie, żeby ich skrzywienia się równoważyły.
+# Celowo każda z nich ma inny temperament, żeby sympatie nie myliły się z temperamentem.
 SKLAD = [
-    {"id": "przejrzystosc", "nazwa": "Audytorka przejrzystości",
+    {"id": "przejrzystosc", "nazwa": "Audytorka przejrzystości", "temperament": "logiczny", "sympatie": "",
      "kryteria": ["wlasciciel", "finansowanie", "redakcja", "sponsorowane"],
      "nacisk": "Kto stoi za medium i kto za nie płaci. Sprawdzasz, czy dane w stopce zgadzają się z KRS lub "
                "raportami, i czy treści płatne są oznaczone. Ufasz dokumentom, nie deklaracjom."},
-    {"id": "warsztat", "nazwa": "Redaktor warsztatu",
+    {"id": "warsztat", "nazwa": "Redaktor warsztatu", "temperament": "emocjonalny", "sympatie": "lewicowe",
      "kryteria": ["autorzy", "opinie", "zrodla_pierwotne", "tytuly"],
      "nacisk": "Jak zrobione są teksty z próbki: podpisy, oddzielenie opinii od informacji, źródła kluczowych "
-               "twierdzeń i to, czy tytuł nie obiecuje więcej niż tekst. Liczysz przypadki, nie wrażenia."},
-    {"id": "korekty", "nazwa": "Rzeczniczka odpowiedzialności",
+               "twierdzeń i to, czy tytuł nie obiecuje więcej niż tekst."},
+    {"id": "korekty", "nazwa": "Rzeczniczka odpowiedzialności", "temperament": "emocjonalny", "sympatie": "",
      "kryteria": ["korekty", "orzeczenia"],
      "nacisk": "Co redakcja robi, gdy się pomyli: polityka korekt, realne sprostowania z datą, przegrane procesy "
-               "o nieprawdę i orzeczenia Rady Etyki Mediów. Wyrok musi być prawomocny i dotyczyć nieprawdy."},
-    {"id": "trafnosc", "nazwa": "Weryfikator trafności",
+               "o nieprawdę i orzeczenia Rady Etyki Mediów. Wyrok musi być prawomocny i dotyczyć nieprawdy. "
+               "Patrzysz z perspektywy ludzi, o których media piszą, i tego, czy błąd został im naprawiony."},
+    {"id": "trafnosc", "nazwa": "Weryfikator trafności", "temperament": "logiczny", "sympatie": "prawicowe",
      "kryteria": ["fact_checki", "zgodnosc"],
      "nacisk": "Historia trafności: werdykty fact-checkerów z 24 miesięcy (liczą się tylko twierdzenia samej "
                "redakcji, nie cytowanych polityków, i co najmniej dwóch fact-checkerów) oraz zgodność z innymi źródłami."},
-    {"id": "symetria", "nazwa": "Strażnik symetrii",
+    {"id": "symetria", "nazwa": "Strażnik symetrii", "temperament": "logiczny", "sympatie": "",
      "kryteria": [],
      "nacisk": "Nie oceniasz własnych kryteriów. Pilnujesz, żeby rada mierzyła pracę z faktami, a nie poglądy: "
                "czy uzasadnienie opiera się na dowodzie, a nie na linii politycznej lub reputacji medium, "
                "czy ten sam standard byłby zastosowany do medium o przeciwnych sympatiach, i czy dowód naprawdę "
-               "pokazuje to, co twierdzi oceniający."},
+               "pokazuje to, co twierdzi oceniający. Szczególnie sprawdzasz oceny i sprzeciwy członków z jawnymi "
+               "sympatiami politycznymi."},
 ]
+TEMPERAMENTY = {
+    "logiczny": "Temperament: logiczny. Rozumujesz krok po kroku, liczysz przypadki i nie dajesz się ponieść "
+                "tonowi tekstu. Wątpliwości rozstrzygasz tym, co da się policzyć albo sprawdzić w dokumencie.",
+    "emocjonalny": "Temperament: emocjonalny. Czytasz jak zwykły czytelnik i mocno reagujesz na to, jak tekst działa "
+                   "na emocje: straszenie, oburzenie, sensacja, wyśmiewanie. Swoje odczucie zawsze musisz jednak "
+                   "poprzeć konkretnym dowodem z teczki, inaczej się nie liczy.",
+}
+SYMPATIE = {
+    "lewicowe": "lewicowe i liberalne",
+    "prawicowe": "prawicowe i konserwatywne",
+}
+
+
+def _profil(c):
+    """Opis członka do promptu: rola, temperament i jawne sympatie."""
+    t = f"Twoja rola: {c['nazwa']}. {c['nacisk']}\n{TEMPERAMENTY[c['temperament']]}"
+    if c["sympatie"]:
+        t += (f"\nMasz lekkie sympatie polityczne: {SYMPATIE[c['sympatie']]}. Rada publikuje je obok Twojego głosu. "
+              "Wpływają na to, co łatwiej zauważasz jako stronnicze, oceniające lub manipulacyjne w tekstach. To celowe: "
+              "w radzie jest też osoba o przeciwnych sympatiach, a Strażnik symetrii sprawdza Was oboje. "
+              "Zasady dowodów obowiązują Cię tak samo jak innych.")
+    if c["id"] == "symetria":
+        jawne = [f"{x['nazwa']} ({SYMPATIE[x['sympatie']]})" for x in SKLAD if x["sympatie"]]
+        t += "\nCzłonkowie rady z jawnymi sympatiami: " + ", ".join(jawne) + "."
+    return t
+
+
 PRZEWODNICZACY = "Przewodniczący rady"
 assert sorted(k for c in SKLAD for k in c["kryteria"]) == sorted(K.KRYTERIA), "każde kryterium ma jednego właściciela"
 
@@ -236,7 +268,7 @@ def obraduj(teczka, klient, log=print):
     specjalisci = [c for c in SKLAD if c["kryteria"]]
 
     def ocen(c):
-        p = (f"Twoja rola: {c['nazwa']}. {c['nacisk']}\n\nTura 1 z 3: niezależna ocena. Oceń TYLKO te kryteria: "
+        p = (f"{_profil(c)}\n\nTura 1 z 3: niezależna ocena. Oceń TYLKO te kryteria: "
              f"{', '.join(c['kryteria'])}. Inni członkowie rady przejrzą Twoje oceny i mogą zgłosić sprzeciw.")
         return zapytaj(p, SCHEMAT_OCENA, "ocena", {"kryteria": c["kryteria"]})
 
@@ -258,7 +290,7 @@ def obraduj(teczka, klient, log=print):
 
     # Tura 2: przegląd krzyżowy
     def przejrzyj(c):
-        p = (f"Twoja rola: {c['nazwa']}. {c['nacisk']}\n\nTura 2 z 3: przegląd krzyżowy. Oto oceny innych członków rady:\n"
+        p = (f"{_profil(c)}\n\nTura 2 z 3: przegląd krzyżowy. Oto oceny innych członków rady:\n"
              f"{_skrot_oceny(oceny, c['kryteria'])}\n\nZgłoś sprzeciw tylko tam, gdzie dowody z teczki wskazują inną ocenę "
              "albo wskazany dowód nie pokazuje tego, co twierdzi autor. Podaj numery dowodów. "
              "Jeśli się zgadzasz ze wszystkim, zwróć pustą listę. Nie zgłaszaj sprzeciwu do własnych kryteriów.")
@@ -292,7 +324,7 @@ def obraduj(teczka, klient, log=print):
                         f" Uzasadnienie: {o['uzasadnienie']}\nSprzeciwy:\n" + "\n".join(
                             f"- {s['autor']}: proponuje {s['ocena']}, dowody: {', '.join(s['dowody'])}. {s['argument']}"
                             for s in sprzeciwy[k]))
-        p = (f"Twoja rola: {PRZEWODNICZACY}. Rozstrzygasz spory w radzie. Nie liczysz głosów: wybierasz ocenę, którą "
+        p = (f"Twoja rola: {PRZEWODNICZACY}. {TEMPERAMENTY['logiczny']} Nie masz sympatii politycznych. Rozstrzygasz spory w radzie. Nie liczysz głosów: wybierasz ocenę, którą "
              "najlepiej pokazują dowody z teczki, i podajesz ich numery. Możesz utrzymać ocenę, przyjąć sprzeciw albo "
              "wybrać inną ocenę. Gdy dowody są sprzeczne lub niepełne, wybierz \"brak\".\n\nTura 3 z 3. Sporne kryteria:\n\n"
              + "\n\n".join(opis))
@@ -338,8 +370,9 @@ def obraduj(teczka, klient, log=print):
         "tryb": "na_sucho" if isinstance(klient, KlientNaSucho) else "ai",
         "teczka": {"zebrano": teczka.get("zebrano", ""), "dowodow": len(teczka["dowody"])},
         "dowody": [{k: d.get(k, "") for k in ("id", "url", "typ", "data", "opis")} for d in teczka["dowody"]],
-        "sklad": [{"nazwa": c["nazwa"], "kryteria": c["kryteria"], "nacisk": c["nacisk"]} for c in SKLAD]
-                 + [{"nazwa": PRZEWODNICZACY, "kryteria": [], "nacisk": "Rozstrzyga spory na podstawie dowodów."}],
+        "sklad": [{k: c[k] for k in ("nazwa", "kryteria", "nacisk", "temperament", "sympatie")} for c in SKLAD]
+                 + [{"nazwa": PRZEWODNICZACY, "kryteria": [], "nacisk": "Rozstrzyga spory na podstawie dowodów.",
+                     "temperament": "logiczny", "sympatie": ""}],
         "kryteria": wiersze,
         "zdania_odrebne": zdania_odrebne,
         "odrzucone_przez_kod": odrzucone,
