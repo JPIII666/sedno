@@ -22,9 +22,11 @@ MAX_ARTYKULOW_W_HISTORII = 10
 PROG_WYSOKI = 80            # potwierdzenie: jedno źródło 80+ ...
 PROG_UMIARKOWANY = 60       # ... i drugie, niezależne, 60+
 # Dopóki źródło nie ma prawdziwej oceny, przy liczeniu statusu traktujemy je tak,
-# jakby miało ten wynik. 80 oznacza: "na razie wystarczą 2 niezależne źródła".
-# Na stronie takie źródło jest pokazane jako "brak oceny", nie jako 80.
-WYNIK_ZASTEPCZY = 80
+# jakby miało ten wynik. 60 = najniższy próg "umiarkowanej" rzetelności, więc
+# nieocenione źródło nigdy nie waży więcej niż ocenione (próbna ocena 28.11.2026:
+# żadne medium nie ma 80+). Fakt potwierdzi dopiero źródło 80+ albo dokument pierwotny.
+# Na stronie takie źródło jest pokazane jako "brak oceny", nie jako 60.
+WYNIK_ZASTEPCZY = 60
 
 # --- Pliki ------------------------------------------------------------------
 KATALOG = os.path.dirname(os.path.abspath(__file__))
