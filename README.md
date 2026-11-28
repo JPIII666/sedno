@@ -11,10 +11,36 @@ które podają niezależne, rzetelne źródła. Opinie i oceny są odfiltrowane,
 | 2 | `grupuj.py` | Łączy artykuły o tym samym wydarzeniu (podobieństwo słów). Zostawia historie z 3+ artykułami od 2+ niezależnych właścicieli |
 | 3 | `fakty.py` | Claude rozbiera artykuły na twierdzenia i opinie. **Status liczy kod, nie AI**: „potwierdzone” = jedno źródło 80+ i drugie, niezależne, 60+ |
 | 4 | `strona.py` | Generuje statyczną stronę w folderze `site/` |
+| – | `rada.py` | Osobno, na żądanie: rada agentów ocenia źródła (patrz niżej) |
 
 Wszystkie progi i ustawienia są w `ustawienia.py`. Oceny źródeł wpisujesz w `dane/oceny.csv`
 (kolumna `wynik`, 0–100; `ocena_tymczasowa` = `nie`, gdy ocena jest zatwierdzona).
 Kolumna `grupa_niezaleznosci` pozwala ręcznie poprawić, które źródła mają wspólnego właściciela.
+
+## Rada nadzorcza (ocena źródeł przez kilku agentów AI)
+
+`rada.py` ocenia jedno źródło według 12 kryteriów metodologii. Zamiast jednego modelu obraduje rada:
+
+1. **Ocena.** Czterech specjalistów (przejrzystość, warsztat, korekty i orzeczenia, trafność) niezależnie ocenia swoje kryteria.
+2. **Przegląd.** Każdy czyta cudze oceny i może zgłosić sprzeciw. Strażnik symetrii pilnuje, żeby oceniać pracę z faktami, a nie poglądy.
+3. **Decyzja.** Przewodniczący rozstrzyga tylko spory. Przegrany głos trafia na stronę jako zdanie odrębne (zakładka „Rada”).
+
+Agenci widzą tylko **teczkę dowodów** (`dane/teczki/<id>.json`, wzór: `PRZYKLAD.json`) i muszą podać numery dowodów.
+Kod zamienia ocenę bez dowodu na „brak danych” i odrzuca sprzeciw bez dowodu, więc modele nie mogą się po prostu przegadać.
+Wynik liczy kod według wzoru z metodologii. Ocena rady to propozycja: do `dane/oceny.csv` wpisujesz ją sam.
+
+```bash
+python rada.py PRZYKLAD --na-sucho            # test bez klucza i bez kosztów
+python rada.py PL052                          # prawdziwe obrady (Haiku, ok. 0,01 USD za źródło)
+RADA_MODEL=claude-opus-5-5 python rada.py PL052   # dokładniej, ok. 40 razy drożej
+python rada.py --porownaj dane/oceny_reczne.csv   # zgodność rady z oceną ręczną, kryterium po kryterium
+python rada.py --z-dowodow ../ocena/dowody.json   # szkice teczek z wyniku zbierz_dowody.py
+python test_rada.py                           # testy reguł rady
+```
+
+Protokoły obrad zapisują się w `dane/rada/` i pojawiają się na stronie po następnym zbudowaniu.
+Plik do porównania (`dane/oceny_reczne.csv`) ma kolumny `id,kryterium,ocena,link,uwagi`;
+klucze kryteriów są w `kryteria.py`, a ocena to `1`, `0,5`, `0` albo `brak`.
 
 ## Uruchomienie na komputerze
 

@@ -1,0 +1,386 @@
+{
+ "zrodlo_id": "PRZYKLAD",
+ "nazwa": "Gazeta Przykładowa (fikcyjna)",
+ "data": "2026-11-28",
+ "model": "claude-haiku-5-5",
+ "tryb": "demo",
+ "teczka": {
+  "zebrano": "2026-11-28",
+  "dowodow": 10
+ },
+ "dowody": [
+  {
+   "id": "D1",
+   "url": "https://example.org/stopka",
+   "typ": "stopka",
+   "data": "2026-11-28",
+   "opis": "Stopka: wydawca Przykład Media sp. z o.o., KRS 0000000000. Redaktor naczelna: Anna Nowak. Adres e-mail redakcji i telefon. Mail testowy wysłany 20.11, odpowiedź 21.11."
+  },
+  {
+   "id": "D2",
+   "url": "https://example.org/krs",
+   "typ": "KRS",
+   "data": "2026-11-28",
+   "opis": "Odpis KRS: 100% udziałów Przykład Media sp. z o.o. należy do Fundacji Przykład. Zgodne ze stopką."
+  },
+  {
+   "id": "D3",
+   "url": "https://example.org/o-nas",
+   "typ": "strona",
+   "data": "2026-11-28",
+   "opis": "Strona O nas: przychody z reklam i prenumerat. Brak kwot, brak sprawozdania finansowego i listy największych reklamodawców."
+  },
+  {
+   "id": "D4",
+   "url": "",
+   "typ": "próbka",
+   "data": "2026-11-28",
+   "opis": "Próbka 20 artykułów z 21–27.11: 19 podpisanych imieniem i nazwiskiem, 1 jako PAP. 2 teksty oznaczone „Materiał partnera” na górze strony."
+  },
+  {
+   "id": "D5",
+   "url": "https://example.org/a/zdrowe-odzywianie",
+   "typ": "artykuł",
+   "data": "2026-11-25",
+   "opis": "Tekst o suplementach diety z linkami do sklepu producenta, bez oznaczenia jako reklama. Autor: redakcja."
+  },
+  {
+   "id": "D6",
+   "url": "https://example.org/korekty",
+   "typ": "strona",
+   "data": "2026-11-28",
+   "opis": "Strona „Poprawiamy błędy”: zasady korekt i lista 6 sprostowań z datami (ostatnie 14.11.2026)."
+  },
+  {
+   "id": "D7",
+   "url": "",
+   "typ": "próbka",
+   "data": "2026-11-28",
+   "opis": "Z 20 tekstów 4 są opiniami z etykietą „Komentarz”. W 3 tekstach informacyjnych są oceny („kompromitujący”, „żenujący”). 2 tytuły obiecują więcej niż tekst (np. „Rząd ukrywa raport” przy tekście, który mówi, że raport nie został jeszcze opublikowany)."
+  },
+  {
+   "id": "D8",
+   "url": "",
+   "typ": "próbka",
+   "data": "2026-11-28",
+   "opis": "Z 20 tekstów 14 podaje link lub nazwane źródło kluczowego twierdzenia, 6 powołuje się na „nieoficjalne informacje” bez szczegółów."
+  },
+  {
+   "id": "D9",
+   "url": "https://example.org/demagog-wyszukiwanie",
+   "typ": "fact-check",
+   "data": "2026-11-28",
+   "opis": "Demagog, 24 miesiące: 1 twierdzenie redakcji ocenione jako fałsz (zdjęcie z innego wydarzenia, 03.2026), redakcja dodała korektę po 2 dniach."
+  },
+  {
+   "id": "D10",
+   "url": "https://example.org/fakenews-wyszukiwanie",
+   "typ": "fact-check",
+   "data": "2026-11-28",
+   "opis": "FakeNews.pl, 24 miesiące: brak analiz twierdzeń redakcji."
+  }
+ ],
+ "sklad": [
+  {
+   "nazwa": "Audytorka przejrzystości",
+   "kryteria": [
+    "wlasciciel",
+    "finansowanie",
+    "redakcja",
+    "sponsorowane"
+   ],
+   "nacisk": "Kto stoi za medium i kto za nie płaci. Sprawdzasz, czy dane w stopce zgadzają się z KRS lub raportami, i czy treści płatne są oznaczone. Ufasz dokumentom, nie deklaracjom."
+  },
+  {
+   "nazwa": "Redaktor warsztatu",
+   "kryteria": [
+    "autorzy",
+    "opinie",
+    "zrodla_pierwotne",
+    "tytuly"
+   ],
+   "nacisk": "Jak zrobione są teksty z próbki: podpisy, oddzielenie opinii od informacji, źródła kluczowych twierdzeń i to, czy tytuł nie obiecuje więcej niż tekst. Liczysz przypadki, nie wrażenia."
+  },
+  {
+   "nazwa": "Rzeczniczka odpowiedzialności",
+   "kryteria": [
+    "korekty",
+    "orzeczenia"
+   ],
+   "nacisk": "Co redakcja robi, gdy się pomyli: polityka korekt, realne sprostowania z datą, przegrane procesy o nieprawdę i orzeczenia Rady Etyki Mediów. Wyrok musi być prawomocny i dotyczyć nieprawdy."
+  },
+  {
+   "nazwa": "Weryfikator trafności",
+   "kryteria": [
+    "fact_checki",
+    "zgodnosc"
+   ],
+   "nacisk": "Historia trafności: werdykty fact-checkerów z 24 miesięcy (liczą się tylko twierdzenia samej redakcji, nie cytowanych polityków, i co najmniej dwóch fact-checkerów) oraz zgodność z innymi źródłami."
+  },
+  {
+   "nazwa": "Strażnik symetrii",
+   "kryteria": [],
+   "nacisk": "Nie oceniasz własnych kryteriów. Pilnujesz, żeby rada mierzyła pracę z faktami, a nie poglądy: czy uzasadnienie opiera się na dowodzie, a nie na linii politycznej lub reputacji medium, czy ten sam standard byłby zastosowany do medium o przeciwnych sympatiach, i czy dowód naprawdę pokazuje to, co twierdzi oceniający."
+  },
+  {
+   "nazwa": "Przewodniczący rady",
+   "kryteria": [],
+   "nacisk": "Rozstrzyga spory na podstawie dowodów."
+  }
+ ],
+ "kryteria": [
+  {
+   "autor": "Audytorka przejrzystości",
+   "ocena": "1",
+   "dowody": [
+    "D1",
+    "D2"
+   ],
+   "uzasadnienie": "Wydawca ze stopki zgadza się z KRS, właścicielem ostatecznym jest Fundacja Przykład.",
+   "ocena_pierwotna": "1",
+   "sprzeciwy": [],
+   "klucz": "wlasciciel",
+   "nazwa": "Właściciel ujawniony",
+   "waga": 5,
+   "grupa": "Przejrzystość",
+   "punkty": 5.0
+  },
+  {
+   "autor": "Audytorka przejrzystości",
+   "ocena": "0.5",
+   "dowody": [
+    "D3"
+   ],
+   "uzasadnienie": "Podano rodzaje przychodów (reklamy, prenumeraty), ale bez kwot i sprawozdania.",
+   "ocena_pierwotna": "0.5",
+   "sprzeciwy": [],
+   "klucz": "finansowanie",
+   "nazwa": "Źródła finansowania",
+   "waga": 5,
+   "grupa": "Przejrzystość",
+   "punkty": 2.5
+  },
+  {
+   "autor": "Audytorka przejrzystości",
+   "ocena": "1",
+   "dowody": [
+    "D1"
+   ],
+   "uzasadnienie": "Jest redaktor naczelna i kontakt, na który redakcja odpowiedziała w jeden dzień.",
+   "ocena_pierwotna": "1",
+   "sprzeciwy": [],
+   "klucz": "redakcja",
+   "nazwa": "Redakcja i kontakt",
+   "waga": 5,
+   "grupa": "Przejrzystość",
+   "punkty": 5.0
+  },
+  {
+   "autor": "Redaktor warsztatu",
+   "ocena": "1",
+   "dowody": [
+    "D4"
+   ],
+   "uzasadnienie": "19 z 20 tekstów podpisanych imieniem i nazwiskiem, 1 jako PAP, czyli 100%.",
+   "ocena_pierwotna": "1",
+   "sprzeciwy": [],
+   "klucz": "autorzy",
+   "nazwa": "Autorzy podpisani",
+   "waga": 5,
+   "grupa": "Przejrzystość",
+   "punkty": 5.0
+  },
+  {
+   "autor": "Audytorka przejrzystości",
+   "ocena": "0.5",
+   "dowody": [
+    "D4"
+   ],
+   "uzasadnienie": "Oba materiały partnera w próbce są wyraźnie oznaczone na górze strony.",
+   "ocena_pierwotna": "1",
+   "sprzeciwy": [
+    {
+     "autor": "Redaktor warsztatu",
+     "ocena": "0.5",
+     "dowody": [
+      "D5"
+     ],
+     "argument": "Tekst o suplementach z linkami do sklepu producenta nie jest oznaczony. Wygląda na treść płatną, więc nie każda jest oznaczona."
+    }
+   ],
+   "decyzja": {
+    "ocena": "0.5",
+    "dowody": [
+     "D4",
+     "D5"
+    ],
+    "uzasadnienie": "Przyjmuję sprzeciw. D5 ma cechy materiału reklamowego bez oznaczenia, więc kryterium jest spełnione częściowo."
+   },
+   "klucz": "sponsorowane",
+   "nazwa": "Oznaczanie treści sponsorowanych",
+   "waga": 5,
+   "grupa": "Przejrzystość",
+   "punkty": 2.5
+  },
+  {
+   "autor": "Rzeczniczka odpowiedzialności",
+   "ocena": "1",
+   "dowody": [
+    "D6"
+   ],
+   "uzasadnienie": "Jest jawna polityka korekt i lista sprostowań z datami, ostatnie sprzed dwóch tygodni.",
+   "ocena_pierwotna": "1",
+   "sprzeciwy": [],
+   "klucz": "korekty",
+   "nazwa": "Polityka korekt",
+   "waga": 10,
+   "grupa": "Praktyki redakcyjne",
+   "punkty": 10.0
+  },
+  {
+   "autor": "Redaktor warsztatu",
+   "ocena": "0.5",
+   "dowody": [
+    "D7"
+   ],
+   "uzasadnienie": "Komentarze są oznaczone, ale 3 z 16 tekstów informacyjnych zawierają oceny.",
+   "ocena_pierwotna": "0.5",
+   "sprzeciwy": [],
+   "klucz": "opinie",
+   "nazwa": "Oddzielanie newsów od opinii",
+   "waga": 10,
+   "grupa": "Praktyki redakcyjne",
+   "punkty": 5.0
+  },
+  {
+   "autor": "Redaktor warsztatu",
+   "ocena": "0.5",
+   "dowody": [
+    "D8"
+   ],
+   "uzasadnienie": "14 z 20 tekstów podaje źródło, 6 opiera się na anonimowych informacjach bez szczegółów.",
+   "ocena_pierwotna": "0.5",
+   "sprzeciwy": [],
+   "klucz": "zrodla_pierwotne",
+   "nazwa": "Cytowanie źródeł pierwotnych",
+   "waga": 10,
+   "grupa": "Praktyki redakcyjne",
+   "punkty": 5.0
+  },
+  {
+   "autor": "Redaktor warsztatu",
+   "ocena": "0.5",
+   "dowody": [
+    "D7"
+   ],
+   "uzasadnienie": "2 z 20 tytułów obiecują więcej, niż tekst pokazuje.",
+   "ocena_pierwotna": "0.5",
+   "sprzeciwy": [],
+   "klucz": "tytuly",
+   "nazwa": "Tytuł zgodny z treścią",
+   "waga": 5,
+   "grupa": "Praktyki redakcyjne",
+   "punkty": 2.5
+  },
+  {
+   "autor": "Weryfikator trafności",
+   "ocena": "0.5",
+   "dowody": [
+    "D9",
+    "D10"
+   ],
+   "uzasadnienie": "Jedno twierdzenie redakcji ocenione jako fałsz w 24 miesiącach, poprawione po 2 dniach.",
+   "ocena_pierwotna": "0.5",
+   "sprzeciwy": [
+    {
+     "autor": "Strażnik symetrii",
+     "ocena": "brak",
+     "dowody": [
+      "D10"
+     ],
+     "argument": "Metodologia wymaga wyników z co najmniej dwóch fact-checkerów. FakeNews.pl nie analizował redakcji, więc mamy tylko jedno źródło."
+    }
+   ],
+   "decyzja": {
+    "ocena": "0.5",
+    "dowody": [
+     "D9",
+     "D10"
+    ],
+    "uzasadnienie": "Utrzymuję 0.5. Brak analiz u drugiego fact-checkera nie usuwa fałszu potwierdzonego w D9, a reguła przy jednym fałszu daje najwyżej 0.5."
+   },
+   "klucz": "fact_checki",
+   "nazwa": "Wyniki niezależnych fact-checków",
+   "waga": 20,
+   "grupa": "Historia trafności",
+   "punkty": 10.0
+  },
+  {
+   "autor": "Weryfikator trafności",
+   "ocena": "brak",
+   "dowody": [],
+   "uzasadnienie": "Serwis nie ma jeszcze historii porównań faktów z tym medium.",
+   "ocena_pierwotna": "brak",
+   "sprzeciwy": [],
+   "klucz": "zgodnosc",
+   "nazwa": "Zgodność z innymi źródłami",
+   "waga": 10,
+   "grupa": "Historia trafności",
+   "punkty": 5.0
+  },
+  {
+   "autor": "Rzeczniczka odpowiedzialności",
+   "ocena": "brak",
+   "dowody": [],
+   "uzasadnienie": "Teczka nie zawiera przeszukania SAOS ani orzeczeń Rady Etyki Mediów.",
+   "ocena_pierwotna": "brak",
+   "sprzeciwy": [],
+   "klucz": "orzeczenia",
+   "nazwa": "Orzeczenia o nierzetelności",
+   "waga": 10,
+   "grupa": "Historia trafności",
+   "punkty": 5.0
+  }
+ ],
+ "zdania_odrebne": [
+  {
+   "kryterium": "sponsorowane",
+   "autor": "Audytorka przejrzystości",
+   "ocena": "1",
+   "argument": "Oba materiały partnera w próbce są wyraźnie oznaczone na górze strony.",
+   "dowody": [
+    "D4"
+   ]
+  },
+  {
+   "autor": "Strażnik symetrii",
+   "ocena": "brak",
+   "dowody": [
+    "D10"
+   ],
+   "argument": "Metodologia wymaga wyników z co najmniej dwóch fact-checkerów. FakeNews.pl nie analizował redakcji, więc mamy tylko jedno źródło.",
+   "kryterium": "fact_checki"
+  }
+ ],
+ "odrzucone_przez_kod": [
+  {
+   "tura": 2,
+   "autor": "Weryfikator trafności",
+   "kryterium": "tytuly",
+   "ocena": "0",
+   "powod": "sprzeciw bez ważnego dowodu z teczki",
+   "argument": "Moim zdaniem to medium ma skłonność do clickbaitu."
+  }
+ ],
+ "wynik": 62.5,
+ "niepelna": true,
+ "zakres": [
+  52.5,
+  72.5
+ ],
+ "tokeny": {
+  "wejscie": 0,
+  "wyjscie": 0
+ },
+ "koszt_usd": 0
+}
