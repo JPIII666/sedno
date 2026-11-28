@@ -1,0 +1,92 @@
+<!-- Treść podstrony "Metodologia". Zwykły HTML: zmieniaj śmiało, wygląd dodaje strona.py. -->
+<section class="intro"><div><div class="date">Metodologia</div>
+<h1>Jak oceniamy źródła i wybieramy fakty</h1>
+<p>Wynik rzetelności (0–100) mierzy, jak źródło pracuje z faktami, a nie jakie ma poglądy. Ten sam zestaw sprawdzalnych kryteriów stosujemy do każdego medium, bez względu na jego sympatie polityczne.</p></div></section>
+
+<div class="doc">
+<nav class="toc" aria-label="Spis treści">
+  <a href="#zasady">Zasady</a><a href="#kryteria">Kryteria i wagi</a><a href="#progi">Wzór i progi</a>
+  <a href="#destylacja">Destylacja faktów</a><a href="#proces">Proces i ograniczenia</a>
+</nav>
+<div class="doc-body">
+
+<section id="zasady" class="block">
+<h2>Zasady</h2>
+<div class="cards">
+  <div class="card"><h3>Sprawdzalność</h3><p>Każde kryterium da się zweryfikować dowodem (link, stopka, KRS, wynik fact-checku), a nie opinią oceniającego.</p></div>
+  <div class="card"><h3>Symetria</h3><p>Nie ma osi lewica–prawica. Nie przyznajemy ani nie odejmujemy punktów za linię redakcyjną.</p></div>
+  <div class="card"><h3>Jawność</h3><p>Wagi, dowody i wyniki są publiczne, a każde medium może się od oceny odwołać.</p></div>
+  <div class="card"><h3>Opinia to nie błąd</h3><p>Publicystyka jest dozwolona. Karzemy tylko podawanie opinii jako faktu i fałszywe twierdzenia.</p></div>
+</div>
+</section>
+
+<section id="kryteria" class="block">
+<h2>Kryteria i wagi</h2>
+<p>Jest 12 kryteriów w trzech grupach, a ich wagi sumują się do 100. Największą wagę (40) ma historia trafności, bo to ona najlepiej przewiduje, czy kolejny artykuł będzie zgodny z faktami.</p>
+<div class="weights" role="img" aria-label="Przejrzystość 25, praktyki redakcyjne 35, historia trafności 40">
+  <div style="flex:25"><b>25</b>Przejrzystość</div><div style="flex:35"><b>35</b>Praktyki redakcyjne</div><div style="flex:40"><b>40</b>Historia trafności</div>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Kryterium</th><th>Waga</th><th>Jak sprawdzamy</th><th>Pełne punkty, gdy</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">Przejrzystość · 25 pkt</td></tr>
+<tr><td>Właściciel ujawniony</td><td class="w">5</td><td>Stopka, KRS, raporty giełdowe</td><td>Właściciel ostateczny jest jawny i zgodny z KRS</td></tr>
+<tr><td>Źródła finansowania</td><td class="w">5</td><td>Strona „O nas”, sprawozdania</td><td>Podane są główne źródła przychodów lub darczyńcy</td></tr>
+<tr><td>Redakcja i kontakt</td><td class="w">5</td><td>Stopka redakcyjna</td><td>Jest redaktor naczelny i działający kontakt do redakcji</td></tr>
+<tr><td>Autorzy podpisani</td><td class="w">5</td><td>Próbka 20 artykułów</td><td>Co najmniej 90% tekstów ma imię i nazwisko autora lub agencję</td></tr>
+<tr><td>Oznaczanie treści sponsorowanych</td><td class="w">5</td><td>Próbka 20 artykułów</td><td>Każda treść płatna jest wyraźnie oznaczona</td></tr>
+<tr class="grp"><td colspan="4">Praktyki redakcyjne · 35 pkt</td></tr>
+<tr><td>Polityka korekt</td><td class="w">10</td><td>Strona z zasadami, widoczne sprostowania</td><td>Jest jawna polityka i realnie publikowane korekty z datą</td></tr>
+<tr><td>Oddzielanie newsów od opinii</td><td class="w">10</td><td>Próbka 20 artykułów</td><td>Opinie są oznaczone i nie ma ocen w tekście informacyjnym</td></tr>
+<tr><td>Cytowanie źródeł pierwotnych</td><td class="w">10</td><td>Próbka 20 artykułów</td><td>Kluczowe twierdzenia mają link lub nazwane źródło</td></tr>
+<tr><td>Tytuł zgodny z treścią</td><td class="w">5</td><td>Próbka 20 artykułów</td><td>Tytuł nie obiecuje więcej, niż tekst dowodzi</td></tr>
+<tr class="grp"><td colspan="4">Historia trafności · 40 pkt</td></tr>
+<tr><td>Wyniki niezależnych fact-checków</td><td class="w">20</td><td>Demagog, AFP Sprawdzam, Konkret24, FakeNews.pl</td><td>Brak twierdzeń redakcji ocenionych jako fałsz w ostatnich 24 miesiącach</td></tr>
+<tr><td>Zgodność z innymi źródłami</td><td class="w">10</td><td>Porównanie faktów z historii na tej stronie</td><td>Fakty redakcji potwierdzają inne rzetelne źródła</td></tr>
+<tr><td>Orzeczenia o nierzetelności</td><td class="w">10</td><td>Wyroki sądowe, Rada Etyki Mediów</td><td>Brak prawomocnych przegranych o nieprawdę w 24 miesiącach</td></tr>
+</tbody></table></div>
+<p class="note">Każde kryterium dostaje 1, 0,5 albo 0, z linkiem do dowodu. Z fact-checków liczymy tylko twierdzenia samej redakcji, a nie cytowanych polityków. Wynik bierzemy z co najmniej dwóch fact-checkerów, żeby ograniczyć stronniczość jednego z nich.</p>
+</section>
+
+<section id="progi" class="block">
+<h2>Wzór i progi</h2>
+<p>Wynik to suma punktów ze wszystkich kryteriów, czyli ocena razy waga:</p>
+<div class="formula">W = Σ o<sub>i</sub> · w<sub>i</sub>, &nbsp; o<sub>i</sub> ∈ {0; 0,5; 1}, &nbsp; Σ w<sub>i</sub> = 100</div>
+<div class="tiers">
+  <div class="tier t-hi"><span class="range">80–100</span><div><b>Wysoka rzetelność</b><p>Mocne potwierdzenie (potrzebne drugie źródło 60+)</p></div></div>
+  <div class="tier t-mid"><span class="range">60–79</span><div><b>Umiarkowana</b><p>Potwierdza fakt razem ze źródłem 80+</p></div></div>
+  <div class="tier t-lo"><span class="range">40–59</span><div><b>Niska</b><p>Pokazujemy, ale nie potwierdza faktów</p></div></div>
+  <div class="tier t-vlo"><span class="range">0–39</span><div><b>Bardzo niska</b><p>Tylko oznaczone jako twierdzenie do weryfikacji</p></div></div>
+</div>
+<p class="note">Gdy brakuje danych, kryterium dostaje 0,5, a wynik oznaczamy jako niepełny. Dzięki temu brak informacji nie wygląda na pewną ocenę.</p>
+</section>
+
+<section id="destylacja" class="block">
+<h2>Destylacja faktów</h2>
+<p>Fakt trafia na stronę jako „potwierdzony” tylko wtedy, gdy podają go niezależne, rzetelne źródła. Opinie, oceny i przymiotniki zostają odfiltrowane.</p>
+<ol class="steps">
+  <li><div><b>Grupowanie.</b> Artykuły z RSS o tym samym wydarzeniu łączymy w jedną historię (podobieństwo treści, czas publikacji, nazwy własne).</div></li>
+  <li><div><b>Rozbiór na twierdzenia.</b> Model AI wyciąga z każdego tekstu krótkie, sprawdzalne twierdzenia (kto, co, kiedy, gdzie, ile). Zdania oceniające oznacza jako opinię i pomija.</div></li>
+  <li><div><b>Niezależność.</b> Źródła jednego właściciela (np. tytuły Polska Press albo Ringier Axel Springer) liczą się jako jedno. Przedruki z PAP liczą się jako PAP.</div></li>
+  <li><div><b>Status twierdzenia.</b> Liczy go jawna reguła w kodzie, nie AI:
+    <div class="status-list">
+      <div><span class="pill p-ok">Potwierdzone</span> co najmniej jedno źródło z wynikiem 80+ i drugie, niezależne, 60+, albo dokument pierwotny (np. komunikat urzędu, wyrok, dane GUS).</div>
+      <div><span class="pill p-rep">Zgłaszane</span> podaje je tylko jedno źródło lub same źródła poniżej 60.</div>
+      <div><span class="pill p-dis">Sporne</span> rzetelne źródła podają sprzeczne wersje. Pokazujemy obie.</div>
+    </div></div></li>
+  <li><div><b>Neutralny zapis.</b> Potwierdzone fakty zapisujemy bez przymiotników ocennych. Przy każdym fakcie są linki do źródeł i ich wyniki.</div></li>
+</ol>
+</section>
+
+<section id="proces" class="block">
+<h2>Proces i ograniczenia</h2>
+<p>Ocenę każdego źródła powtarzamy co 6 miesięcy, a po poważnym zdarzeniu (zmiana właściciela, głośna wpadka) od razu.</p>
+<dl class="defs">
+  <dt>Dowody</dt><dd>Każda ocena kryterium ma link i datę sprawdzenia, zapisane w arkuszu źródeł.</dd>
+  <dt>Odwołania</dt><dd>Medium może zgłosić błąd w ocenie. Odpowiedź i ewentualna zmiana są publikowane w historii zmian.</dd>
+  <dt>Okresy</dt><dd>Gdy medium zmienia właściciela lub kierownictwo (np. TVP od grudnia 2023), oceniamy osobno okres przed i po zmianie.</dd>
+  <dt>Ograniczenia</dt><dd>Fact-checkerzy sami mogą być stronniczy, a próbka 20 artykułów jest mała. Na początku oceny są ręczne i będą mieć błędy. Dlatego wynik zawsze pokazujemy razem z dowodami, a nie jako samą liczbę.</dd>
+</dl>
+</section>
+
+</div></div>

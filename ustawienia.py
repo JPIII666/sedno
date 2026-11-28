@@ -35,4 +35,3 @@ PLIK_CACHE = os.path.join(KATALOG, "dane", "cache_fakty.json")
 PLIK_HISTORIE = os.path.join(KATALOG, "dane", "historie.json")
 PLIK_DEMO = os.path.join(KATALOG, "dane", "demo_historie.json")
 KATALOG_STRONY = os.path.join(KATALOG, "site")
-LINK_METODOLOGII = "https://claude.ai/artifact/PTwsueM5LhGHx6HKJ1sD5w"

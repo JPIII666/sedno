@@ -164,6 +164,51 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--ink-
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 
+/* Metodologia */
+.doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:56px}
+.toc{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.toc a{text-decoration:none;color:var(--ink-2);padding:7px 12px;border-radius:10px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink);background:var(--surface-2)}
+.doc-body{display:flex;flex-direction:column;gap:20px;min-width:0}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;scroll-margin-top:80px;min-width:0}
+.block h2{margin:0 0 10px;font:700 24px/1.2 var(--f-head);letter-spacing:-.015em}
+.block>p{margin:0 0 16px;color:var(--ink-2);max-width:68ch}
+.block .note{font-size:13.5px;color:var(--ink-3);margin:16px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--surface-2);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 4px;font:700 16px/1.3 var(--f-head)}
+.card p{margin:0;font-size:14px;color:var(--ink-2)}
+.weights{display:flex;gap:4px;margin:4px 0 18px;font-size:13px}
+.weights div{border-radius:10px;padding:10px 12px;background:var(--accent-soft);color:var(--ink-2);min-width:0}
+.weights div:nth-child(2){background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.weights div:nth-child(3){background:var(--accent);color:var(--bg)}
+.weights b{display:block;font:700 22px/1.1 var(--f-mono)}
+.block .tablewrap{box-shadow:none;margin:0;border-radius:14px}
+tr.grp td{font:600 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);background:var(--surface-2);padding-block:10px}
+td.w{font:600 14px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.formula{font:500 17px/1.4 var(--f-mono);background:var(--surface-2);border-radius:12px;padding:16px 18px;overflow-x:auto;margin-bottom:16px}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tier{display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:14px 16px;background:var(--surface-2)}
+.tier .range{flex:none;font:600 13px/1 var(--f-mono);padding:7px 9px;border-radius:8px;background:var(--surface)}
+.tier p{margin:2px 0 0;font-size:13.5px;color:var(--ink-2)}
+.t-hi .range{color:var(--ok)}.t-mid .range{color:var(--rep)}.t-lo .range{color:var(--dis)}.t-vlo .range{color:var(--ink-3)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;color:var(--ink-2)}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 13px/1 var(--f-mono)}
+.steps b{color:var(--ink)}
+.status-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:14px}
+.status-list .pill{margin-right:6px}
+.defs{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px 20px;margin:0}
+.defs dt{font-weight:600}.defs dd{margin:0;color:var(--ink-2)}
+@media (max-width:860px){
+  .doc{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .toc a{border-left:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+  .cards,.tiers{grid-template-columns:minmax(0,1fr)}
+  .block{padding:20px}
+  .defs{grid-template-columns:minmax(0,1fr);gap:2px}.defs dd{margin-bottom:10px}
+  .weights{flex-direction:column}.weights div{flex:none!important}
+}
 @media (max-width:860px){
   .grid{grid-template-columns:minmax(0,1fr)}
   .story.lead{grid-template-columns:minmax(0,1fr);padding:22px}
@@ -281,7 +326,7 @@ def _historia(h, zrodla, wyrozniona):
 
 def _strona(tytul, aktywna, tresc, wygenerowano):
     zakladki = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == aktywna else ""}>{n}</a>'
-                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), (U.LINK_METODOLOGII, "Metodologia")))
+                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("metodologia.html", "Metodologia")))
     return f"""<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(tytul)}</title>
 {FONTY}<style>{CSS}</style></head><body>
@@ -344,3 +389,8 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
              '<th>Właściciel</th><th>Forma własności</th><th>RSS</th></tr></thead><tbody>' + "".join(wiersze) + "</tbody></table></div>")
     with open(os.path.join(U.KATALOG_STRONY, "zrodla.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"{NAZWA} – źródła", "zrodla.html", tresc, teraz))
+
+    with open(os.path.join(U.KATALOG, "tresci", "metodologia.html"), encoding="utf-8") as f:
+        tresc = f.read()
+    with open(os.path.join(U.KATALOG_STRONY, "metodologia.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"{NAZWA} – metodologia", "metodologia.html", tresc, teraz))
