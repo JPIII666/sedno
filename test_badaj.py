@@ -112,6 +112,45 @@ class Filtr(unittest.TestCase):
         self.assertNotIn("Przebieg bez AI", md)
 
 
+class Pamiec(unittest.TestCase):
+    def test_klucz_linku(self):
+        for l in ("https://www.Example.pl/kraj/news/?utm_source=x#a", "example.pl/kraj/news", "http://example.pl/kraj/news/"):
+            self.assertEqual(B.klucz_linku(l), "example.pl/kraj/news")
+
+    def test_ten_sam_news_nie_jest_badany_drugi_raz(self):
+        import json, os, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            r = {"data": "2026-11-29", "z_ai": True, "tytul": "Sejm przyjął ustawę o asystencji osobistej",
+                 "klucze": B.klucze("https://rp.pl/a/1", "", "Sejm przyjął ustawę o asystencji osobistej")}
+            json.dump(r, open(os.path.join(d, "x.json"), "w"))
+            json.dump(dict(r, z_ai=False, klucze=["l:bez-ai.pl/a"]), open(os.path.join(d, "y.json"), "w"))
+            self.assertEqual(B.juz_zbadany("https://www.rp.pl/a/1/", katalog=d)["id"], "x")
+            self.assertEqual(B.juz_zbadany("", "Sejm przyjął ustawę o asystencji osobistej\nTreść...", katalog=d)["id"], "x")
+            self.assertIsNone(B.juz_zbadany("https://rp.pl/a/2", katalog=d))
+            self.assertIsNone(B.juz_zbadany("https://bez-ai.pl/a", katalog=d))  # bez AI nie blokuje badania
+
+
+class TaSamaHistoria(unittest.TestCase):
+    def test_inne_medium_ta_sama_historia(self):
+        r = {"tytul": "Rząd przyjął projekt ustawy o podwyżce płacy minimalnej od lipca",
+             "artykuly": [{"tytul": "Płaca minimalna w górę od lipca. Rząd zdecydował", "dotyczy": True}]}
+        self.assertTrue(B.ta_sama_historia("Płaca minimalna wzrośnie. Rząd przyjął projekt ustawy", r))
+        self.assertFalse(B.ta_sama_historia("Sejm przyjął ustawę o asystencji osobistej", r))
+        self.assertFalse(B.ta_sama_historia("Płaca", r))  # za mało słów
+
+    def test_stara_historia_badana_od_nowa(self):
+        import datetime as dt, json, os, tempfile
+        t = "Rząd przyjął projekt ustawy o podwyżce płacy minimalnej od lipca"
+        with tempfile.TemporaryDirectory() as d:
+            for n, dni in (("swiezy", 1), ("stary", 10)):
+                data = (dt.date.today() - dt.timedelta(days=dni)).isoformat()
+                json.dump({"data": data, "z_ai": True, "tytul": t + " " + n, "klucze": [], "artykuly": []},
+                          open(os.path.join(d, n + ".json"), "w"))
+            self.assertEqual(B.juz_zbadany(tytul="Płaca minimalna: rząd przyjął projekt ustawy o podwyżce", katalog=d)["id"], "swiezy")
+            os.remove(os.path.join(d, "swiezy.json"))
+            self.assertIsNone(B.juz_zbadany(tytul="Płaca minimalna: rząd przyjął projekt ustawy o podwyżce", katalog=d))
+
+
 class Formularz(unittest.TestCase):
     def test_link_i_tekst(self):
         body = "### Link do newsa\n\nhttps://www.rp.pl/a/b.\n\n### Tekst newsa (opcjonalnie)\n\n_No response_"

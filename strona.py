@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import strona_odwolania
 import strona_politycy
 import strona_rada
+import strona_zbadaj
 import strona_zrodlo
 import ustawienia as U
 import zasoby
@@ -424,7 +425,7 @@ def _historia(h, zrodla, wyrozniona, watpliwosci=None):
 
 MENU = {
     "media": (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"),
-              ("odwolania.html", "Odwołania"), ("metodologia.html", "Metodologia")),
+              ("odwolania.html", "Odwołania"), ("metodologia.html", "Metodologia"), ("zbadaj.html", "Zbadaj news")),
     "politycy": (("politycy.html#jak", "Jak sprawdzamy"), ("politycy.html#wyniki", "Wyniki"), ("politycy.html#symetria", "Symetria"),
                  ("politycy.html#baza", "Baza kont"), ("politycy.html#skad", "Skąd wpisy")),
 }
@@ -476,14 +477,14 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
                f'<span class="pill p-rep">{IKONY["rep"]}Zgłaszane</span><span class="pill p-dis">{IKONY["dis"]}Sporne</span></div>')
     intro = (f'<section class="intro"><div><div class="date">{data}</div><h1>Fakty, na które zgadzają się niezależne źródła</h1>'
              '<p>Łączymy artykuły o tym samym wydarzeniu i pokazujemy, co potwierdzają media różnych właścicieli. '
-             'Opinie i oceny odkładamy na bok, ale możesz je zobaczyć.</p></div>' + legenda + "</section>")
+             'Opinie i oceny odkładamy na bok, ale możesz je zobaczyć. Masz konkretny news? <a href="zbadaj.html">Zbadaj go</a>.</p></div>' + legenda + "</section>")
 
     posortowane = sorted(historie, key=lambda h: (-len(h["twierdzenia"]) - 2 * len(h["sprzecznosci"]), -h["czas"]))
     watpliwosci = zgloszenia.otwarte_watpliwosci(zgloszenia.wczytaj())
     karty = [_historia(h, zrodla, i == 0, watpliwosci) for i, h in enumerate(posortowane)]
     if not karty:
         karty = ['<div class="notice">Brak historii opisanych przez kilka niezależnych źródeł w tym przebiegu.</div>']
-    tresc = intro + _uwagi(tymczasowe, demo) + f'<div class="grid">{"".join(karty)}</div>'
+    tresc = intro + _uwagi(tymczasowe, demo) + f'<div class="grid">{"".join(karty)}</div>' + strona_zbadaj.sekcja_glowna(IKONY)
     with open(os.path.join(U.KATALOG_STRONY, "index.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"Fakty dnia – {NAZWA}", "index.html", tresc, teraz))
 
@@ -521,6 +522,9 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
         tresc = f.read()
     with open(os.path.join(U.KATALOG_STRONY, "metodologia.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"Metodologia – {NAZWA}", "metodologia.html", tresc, teraz))
+
+    with open(os.path.join(U.KATALOG_STRONY, "zbadaj.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"Zbadaj news – {NAZWA}", "zbadaj.html", strona_zbadaj.tresc(IKONY), teraz))
 
     # Podstrona każdego źródła (ocena kryterium po kryterium)
     import csv

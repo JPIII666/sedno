@@ -8,8 +8,9 @@ on:
     types: [opened]
 
 permissions:
-  contents: read
+  contents: write   # zapis zbadanego newsa w dane/badania/
   issues: write
+  actions: write    # uruchomienie przebudowy strony
 
 jobs:
   badaj:
@@ -27,3 +28,14 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python badaj_issue.py
+      - name: Zapamiętaj zbadany news (strona przebuduje się sama)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dane/badania || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Zbadany news z formularza #${{ github.event.issue.number }}" && git push
+            gh workflow run strona.yml   # push z GITHUB_TOKEN sam nie uruchamia innych workflow
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,140 @@
+{
+ "data": "2026-11-28",
+ "link": "https://example.pl/kraj/placa-minimalna-od-lipca",
+ "tytul": "Rząd przyjął projekt ustawy o podwyżce płacy minimalnej od lipca",
+ "zrodlo": {
+  "id": "X:example.pl",
+  "nazwa": "Przykładowy portal",
+  "wynik": 68.0,
+  "tymczasowa": true,
+  "spoza_bazy": false,
+  "link_do_dowodow": ""
+ },
+ "z_ai": true,
+ "model": "przykład",
+ "artykuly": [
+  {
+   "nr": 2,
+   "tytul": "Płaca minimalna w górę od lipca. Rząd zdecydował",
+   "link": "https://example.org/a",
+   "zrodlo": {
+    "id": "A",
+    "nazwa": "Media A",
+    "wynik": 85.0,
+    "tymczasowa": true,
+    "spoza_bazy": false,
+    "link_do_dowodow": ""
+   },
+   "podobienstwo": 0.5,
+   "dotyczy": true,
+   "agencja": ""
+  },
+  {
+   "nr": 3,
+   "tytul": "Rada Ministrów przyjęła projekt o płacy minimalnej",
+   "link": "https://example.org/b",
+   "zrodlo": {
+    "id": "B",
+    "nazwa": "Media B",
+    "wynik": 72.5,
+    "tymczasowa": true,
+    "spoza_bazy": false,
+    "link_do_dowodow": ""
+   },
+   "podobienstwo": 0.4,
+   "dotyczy": true,
+   "agencja": ""
+  },
+  {
+   "nr": 4,
+   "tytul": "Podwyżka płacy minimalnej od sierpnia?",
+   "link": "https://example.org/c",
+   "zrodlo": {
+    "id": "C",
+    "nazwa": "Media C",
+    "wynik": 60.0,
+    "tymczasowa": true,
+    "spoza_bazy": false,
+    "link_do_dowodow": ""
+   },
+   "podobienstwo": 0.3,
+   "dotyczy": true,
+   "agencja": ""
+  }
+ ],
+ "twierdzenia": [
+  {
+   "tresc": "Rada Ministrów przyjęła projekt ustawy o minimalnym wynagrodzeniu.",
+   "artykuly": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "status": "potwierdzone",
+   "niezaleznych": 4
+  },
+  {
+   "tresc": "Projekt zakłada płacę minimalną 5 120 zł brutto.",
+   "artykuly": [
+    1,
+    2,
+    3
+   ],
+   "status": "potwierdzone",
+   "niezaleznych": 3
+  },
+  {
+   "tresc": "Projekt trafi do Sejmu w przyszłym tygodniu.",
+   "artykuly": [
+    1,
+    3
+   ],
+   "status": "podają też inne media",
+   "niezaleznych": 2
+  },
+  {
+   "tresc": "Z podwyżki skorzysta ok. 3,6 mln osób.",
+   "artykuly": [
+    1
+   ],
+   "status": "tylko w tym artykule",
+   "niezaleznych": 1
+  }
+ ],
+ "sprzecznosci": [
+  {
+   "czego_dotyczy": "Kiedy podwyżka ma wejść w życie",
+   "wersje": [
+    {
+     "tresc": "1 lipca",
+     "artykuly": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "tresc": "1 sierpnia",
+     "artykuly": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "opinie": [
+  "To najodważniejsza decyzja tego rządu.",
+  "Firmy nie udźwigną takiego wzrostu kosztów."
+ ],
+ "klucze": [
+  "l:example.pl/kraj/placa-minimalna-od-lipca",
+  "h:rząd przyjął projekt ustawy o podwyżce płacy minimalnej od lipca",
+  "l:example.org/a",
+  "h:płaca minimalna w górę od lipca rząd zdecydował",
+  "l:example.org/b",
+  "h:rada ministrów przyjęła projekt o płacy minimalnej",
+  "l:example.org/c",
+  "h:podwyżka płacy minimalnej od sierpnia"
+ ]
+}
