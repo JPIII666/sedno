@@ -8,9 +8,11 @@ import html
 import os
 from zoneinfo import ZoneInfo
 
+import strona_odwolania
 import strona_rada
 import strona_zrodlo
 import ustawienia as U
+import zgloszenia
 
 PL = ZoneInfo("Europe/Warsaw")
 e = html.escape
@@ -114,6 +116,8 @@ a{color:inherit}
 .i-ok{background:var(--ok-soft);color:var(--ok)} .i-rep{background:var(--rep-soft);color:var(--rep)} .i-dis{background:var(--dis-soft);color:var(--dis)}
 .fact p{margin:0;font-size:15px;line-height:1.5}
 .fact.rep p{color:var(--ink-2)}
+.flag{display:inline-flex;margin:6px 6px 0 0;font:600 11.5px/1 var(--f-body);padding:4px 8px;border-radius:999px;background:var(--surface-2);color:var(--rep);text-decoration:none}
+.report{font-size:12px;color:var(--ink-3);text-decoration:none;margin-left:2px}.report:hover{color:var(--ink);text-decoration:underline}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12px;color:var(--ink-2);background:var(--surface-2);
   border-radius:8px;padding:3px 4px 3px 6px;max-width:100%}
@@ -279,7 +283,17 @@ def _chips(nry, hist, zrodla):
     return '<div class="chips">' + "".join(out) + "</div>"
 
 
-def _historia(h, zrodla, wyrozniona):
+def _zglos(tresc, h, watpliwosci):
+    """Znacznik otwartej wątpliwości przy fakcie i link do zgłoszenia nowej."""
+    w = watpliwosci.get(zgloszenia.norm(tresc))
+    znak = (f'<a class="flag" href="{e(w["url"])}" target="_blank" rel="noopener" title="Sprawdzamy do {e(w["termin"])}">'
+            f'zgłoszona wątpliwość · {e(w["numer"])}</a>' if w else "")
+    return (f'{znak}<a class="report" href="{e(zgloszenia.link_watpliwosci(tresc, h["tytul"]))}" target="_blank" '
+            'rel="noopener" title="Uważasz, że to nieprawda? Zgłoś z dowodem">zgłoś wątpliwość</a>')
+
+
+def _historia(h, zrodla, wyrozniona, watpliwosci=None):
+    watpliwosci = watpliwosci or {}
     uzyte = [a for a in h["artykuly"] if a["dotyczy"]]
     wlasciciele = {zrodla[a["zrodlo_id"]]["grupa"] for a in uzyte}
     n_ok = sum(t["status"] == "potwierdzone" for t in h["twierdzenia"])
@@ -292,12 +306,13 @@ def _historia(h, zrodla, wyrozniona):
         k = "ok" if t["status"] == "potwierdzone" else "rep"
         tytul = "Potwierdzone przez niezależne źródła" if k == "ok" else "Podaje tylko jedno niezależne źródło"
         fakty.append(f'<li class="fact {k}"><span class="ico i-{k}" title="{tytul}">{IKONY[k]}</span>'
-                     f'<div><p>{e(t["tresc"])}</p>{_chips(t["artykuly"], h, zrodla)}</div></li>')
+                     f'<div><p>{e(t["tresc"])}</p>{_chips(t["artykuly"], h, zrodla)}{_zglos(t["tresc"], h, watpliwosci)}</div></li>')
     for s in h["sprzecznosci"]:
         wersje = "".join(f'<div class="version">{e(w["tresc"])}{_chips(w["artykuly"], h, zrodla)}</div>'
                          for w in s["wersje"] if w["artykuly"])
         fakty.append(f'<li class="fact dis"><span class="ico i-dis" title="Źródła podają różne wersje">{IKONY["dis"]}</span>'
-                     f'<div><p><strong>Sporne:</strong> {e(s["czego_dotyczy"])}</p><div class="versions">{wersje}</div></div></li>')
+                     f'<div><p><strong>Sporne:</strong> {e(s["czego_dotyczy"])}</p><div class="versions">{wersje}</div>'
+                     f'{_zglos(s["czego_dotyczy"], h, watpliwosci)}</div></li>')
 
     twarze = "".join(f'<span class="face" title="{e(zrodla[a["zrodlo_id"]]["nazwa"])}">'
                      f'{e(zrodla[a["zrodlo_id"]]["nazwa"][:1])}<img src="{_fav(zrodla[a["zrodlo_id"]]["domena"])}" alt="" loading="lazy" onerror="this.remove()"></span>' for a in uzyte[:7])
@@ -333,7 +348,7 @@ def _historia(h, zrodla, wyrozniona):
 
 def _strona(tytul, aktywna, tresc, wygenerowano):
     zakladki = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == aktywna else ""}>{n}</a>'
-                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"), ("metodologia.html", "Metodologia")))
+                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"), ("odwolania.html", "Odwołania"), ("metodologia.html", "Metodologia")))
     return f"""<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(tytul)}</title>
 {FONTY}<style>{CSS}</style></head><body>
@@ -373,7 +388,8 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
              'Opinie i oceny odkładamy na bok, ale możesz je zobaczyć.</p></div>' + legenda + "</section>")
 
     posortowane = sorted(historie, key=lambda h: (-len(h["twierdzenia"]) - 2 * len(h["sprzecznosci"]), -h["czas"]))
-    karty = [_historia(h, zrodla, i == 0) for i, h in enumerate(posortowane)]
+    watpliwosci = zgloszenia.otwarte_watpliwosci(zgloszenia.wczytaj())
+    karty = [_historia(h, zrodla, i == 0, watpliwosci) for i, h in enumerate(posortowane)]
     if not karty:
         karty = ['<div class="notice">Brak historii opisanych przez kilka niezależnych źródeł w tym przebiegu.</div>']
     tresc = intro + _uwagi(tymczasowe, demo) + f'<div class="grid">{"".join(karty)}</div>'
@@ -399,6 +415,9 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
 
     with open(os.path.join(U.KATALOG_STRONY, "rada.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"{NAZWA} – rada nadzorcza", "rada.html", strona_rada.tresc(), teraz))
+
+    with open(os.path.join(U.KATALOG_STRONY, "odwolania.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"{NAZWA} – odwołania", "odwolania.html", strona_odwolania.tresc(), teraz))
 
     with open(os.path.join(U.KATALOG, "tresci", "metodologia.html"), encoding="utf-8") as f:
         tresc = f.read()

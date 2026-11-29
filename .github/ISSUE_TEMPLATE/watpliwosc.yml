@@ -1,0 +1,65 @@
+# Formularz wątpliwości co do faktu. Zasady: tresci/metodologia.html, sekcja "Odwołania i zgłoszenia".
+name: Wątpliwość co do faktu
+description: Fakt na stronie jest nieprawdziwy, źle przypisany albo jest opinią. Decyzja w 7 dni.
+title: "[Wątpliwość] "
+labels: ["zgloszenie", "watpliwosc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Zgłoszenie dotyczy **jednego twierdzenia** i musi mieć **link do dowodu**. Bez linku zgłoszenie zamknie się samo.
+        Do czasu decyzji fakt ma na stronie znacznik „zgłoszona wątpliwość”.
+        Zgłoszenie jest publiczne, a Twój login GitHub jest widoczny w tym zgłoszeniu (w rejestrze na stronie już nie).
+  - type: input
+    id: historia
+    attributes:
+      label: Link do historii (albo jej tytuł)
+    validations:
+      required: true
+  - type: textarea
+    id: twierdzenie
+    attributes:
+      label: Treść twierdzenia
+      description: Skopiuj fakt dokładnie tak, jak jest na stronie.
+    validations:
+      required: true
+  - type: dropdown
+    id: powod
+    attributes:
+      label: Co jest nie tak?
+      options:
+        - Fakt jest nieprawdziwy
+        - Źródła nie podają tego, co im przypisano
+        - To opinia albo ocena, nie fakt
+        - Źle policzona niezależność źródeł (np. ten sam właściciel albo przedruk)
+        - Inne
+    validations:
+      required: true
+  - type: textarea
+    id: wyjasnienie
+    attributes:
+      label: Wyjaśnienie
+    validations:
+      required: true
+  - type: input
+    id: dowod
+    attributes:
+      label: Link do dowodu
+      description: Publiczny link, np. dokument źródłowy, komunikat urzędu, sprostowanie, werdykt fact-checkera.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: dodatkowe
+    attributes:
+      label: Dodatkowe dowody (opcjonalnie)
+  - type: dropdown
+    id: kim
+    attributes:
+      label: Kim jesteś?
+      options:
+        - Czytelnik
+        - Redakcja ocenianego medium
+        - Inna redakcja lub fact-checker
+    validations:
+      required: true

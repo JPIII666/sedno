@@ -6,7 +6,7 @@
 <div class="doc">
 <nav class="toc" aria-label="Spis treści">
   <a href="#zasady">Zasady</a><a href="#kryteria">Kryteria i wagi</a><a href="#progi">Wzór i progi</a>
-  <a href="#destylacja">Destylacja faktów</a><a href="#proces">Proces i ograniczenia</a>
+  <a href="#destylacja">Destylacja faktów</a><a href="#proces">Proces i ograniczenia</a><a href="#odwolania">Odwołania</a>
 </nav>
 <div class="doc-body">
 
@@ -83,9 +83,35 @@
 <p>Ocenę każdego źródła powtarzamy co 6 miesięcy, a po poważnym zdarzeniu (zmiana właściciela, głośna wpadka) od razu.</p>
 <dl class="defs">
   <dt>Dowody</dt><dd>Każda ocena kryterium ma link i datę sprawdzenia, zapisane w arkuszu źródeł.</dd>
-  <dt>Odwołania</dt><dd>Medium może zgłosić błąd w ocenie. Odpowiedź i ewentualna zmiana są publikowane w historii zmian.</dd>
+  <dt>Odwołania</dt><dd>Każdy, także oceniane medium, może odwołać się od oceny albo zgłosić wątpliwość co do faktu. Zasady są <a href="#odwolania">niżej</a>, a wszystkie decyzje w <a href="odwolania.html">rejestrze</a>.</dd>
   <dt>Okresy</dt><dd>Gdy medium zmienia właściciela lub kierownictwo (np. TVP od grudnia 2023), oceniamy osobno okres przed i po zmianie.</dd>
   <dt>Ograniczenia</dt><dd>Fact-checkerzy sami mogą być stronniczy, a próbka 20 artykułów jest mała. Na początku oceny są ręczne i będą mieć błędy. Dlatego wynik zawsze pokazujemy razem z dowodami, a nie jako samą liczbę.</dd>
+</dl>
+</section>
+
+<section id="odwolania" class="block">
+<h2>Odwołania i zgłoszenia</h2>
+<p>Każdy może odwołać się od oceny źródła albo zgłosić wątpliwość co do faktu, ale tylko z linkiem do publicznego dowodu. Liczba zgłoszeń nigdy nie zmienia wyniku, zmienić go może tylko dowód.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>Odwołanie od oceny</th><th>Wątpliwość co do faktu</th></tr></thead><tbody>
+<tr><td>Czego dotyczy</td><td>Jednego z 12 kryteriów oceny źródła</td><td>Jednego twierdzenia w historii albo jego statusu</td></tr>
+<tr><td>Przykładowe powody</td><td>Zły albo przeoczony dowód, zmiana po ocenie (np. redakcja wprowadziła politykę korekt)</td><td>Fakt nieprawdziwy, źle przypisany do źródła, opinia podana jako fakt, źle policzona niezależność</td></tr>
+<tr><td>Termin decyzji</td><td>30 dni</td><td>7 dni</td></tr>
+<tr><td>Do czasu decyzji</td><td>Wynik się nie zmienia</td><td>Fakt ma znacznik „zgłoszona wątpliwość”</td></tr>
+</tbody></table></div>
+<ol class="steps">
+  <li><div><b>Przyjęcie.</b> Automat sprawdza, czy zgłoszenie ma link do dowodu i dotyczy jednego kryterium albo twierdzenia. Nadaje numer i termin. Zgłoszenie bez dowodu zamyka od razu, można je złożyć ponownie.</div></li>
+  <li><div><b>Ponowna ocena.</b> Rada agentów ocenia tylko to, co zaskarżono, na starych i nowych dowodach. Zdania odrębne publikujemy.</div></li>
+  <li><div><b>Decyzja człowieka.</b> Człowiek zatwierdza albo zmienia propozycję rady. Każda zmiana ma pisemne uzasadnienie.</div></li>
+  <li><div><b>Publikacja.</b> Decyzja trafia do zgłoszenia i do <a href="odwolania.html">rejestru</a>, także gdy odwołanie odrzucono. Zmieniony wynik pokazuje numer zgłoszenia.</div></li>
+  <li><div><b>Drugie odwołanie.</b> Jedno, w ciągu 30 dni od decyzji i tylko z nowym dowodem. Potem decyzja obowiązuje do następnej okresowej oceny.</div></li>
+</ol>
+<dl class="defs">
+  <dt>Kto może</dt><dd>Każdy. Zgłoszenie redakcji jest oznaczone jako „redakcja” po potwierdzeniu z adresu w domenie redakcji.</dd>
+  <dt>Dowód</dt><dd>Publiczny link: artykuł, sprostowanie, KRS, werdykt fact-checkera, orzeczenie. Musi dotyczyć wskazanego kryterium albo twierdzenia i okresu, który obejmuje metodologia. Argumenty o linii politycznej medium odrzucamy (zasada symetrii).</dd>
+  <dt>Nadużycia</dt><dd>Jedno konto może mieć 3 otwarte zgłoszenia. Konta młodsze niż 7 dni trafiają na koniec kolejki. Zgłoszenia w tej samej sprawie łączymy. Gdy otwartych jest ponad 30, odwołania czytelników czekają, a redakcje i wątpliwości co do faktów przyjmujemy dalej.</dd>
+  <dt>Terminy</dt><dd>Gdy nie zdążymy, rejestr pokazuje „przekroczony termin”. Nie przesuwamy terminów po cichu.</dd>
+  <dt>Konflikt interesów</dt><dd>Gdy decydujący ma związek z medium, zaznacza to w decyzji i zostaje przy propozycji rady.</dd>
+  <dt>Prywatność</dt><dd>Zgłoszenia są na GitHubie, więc login zgłaszającego jest tam widoczny. Rejestr na tej stronie pokazuje tylko rodzaj zgłaszającego.</dd>
 </dl>
 </section>
 
