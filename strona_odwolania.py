@@ -14,15 +14,14 @@ CSS = """
 /* Rejestr odwołań */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 16px}
 .stat{background:var(--surface-2);border-radius:14px;padding:12px 14px}
-.stat b{display:block;font:800 26px/1.1 var(--f-head)}.stat span{font-size:13px;color:var(--ink-2)}
+.stat b{display:block;font:800 1.625rem/1.1 var(--f-head)}.stat span{font-size:0.8125rem;color:var(--ink-2)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 var(--f-body);padding:10px 14px;border-radius:10px;
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 0.875rem/1 var(--f-body);padding:10px 14px;border-radius:10px;
   background:var(--ink);color:var(--surface);text-decoration:none}
 .btn.ghost{background:var(--surface-2);color:var(--ink)}
 .btn:hover{opacity:.9}
 td.st,td.w,td:first-child a{white-space:nowrap}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-td small{display:block;color:var(--ink-3);font-size:12px;margin-top:3px}
+td small{display:block;color:var(--ink-3);font-size:0.75rem;margin-top:3px}
 .late{color:var(--dis);font-weight:600}
 """
 
@@ -80,8 +79,8 @@ def tresc():
             f'<td>{_czego(w)}</td><td>{e(w["kto"])}</td><td class="w">{e(w["data"])}<small>termin {e(w["termin"])}</small></td>'
             f'<td class="st">{_stan(w)}</td><td class="w">{_wynik(w)}</td><td class="why">{e(w["uzasadnienie"]) or "–"}</td></tr>'
             for w in wpisy)
-        tabela = ('<div class="tablewrap"><table><caption class="sr">Rejestr odwołań i wątpliwości, od najnowszych</caption><thead><tr><th>Numer</th><th>Czego dotyczy</th><th>Kto zgłasza</th>'
-                  '<th>Data</th><th>Stan</th><th>Wynik</th><th>Uzasadnienie</th></tr></thead><tbody>'
+        tabela = ('<div class="tablewrap"><table><caption class="vh">Rejestr odwołań i wątpliwości, od najnowszych</caption><thead><tr><th scope="col">Numer</th><th scope="col">Czego dotyczy</th><th scope="col">Kto zgłasza</th>'
+                  '<th scope="col">Data</th><th scope="col">Stan</th><th scope="col">Wynik</th><th scope="col">Uzasadnienie</th></tr></thead><tbody>'
                   + wiersze + '</tbody></table></div>')
     else:
         tabela = '<p class="note">Nie ma jeszcze żadnych zgłoszeń.</p>'
