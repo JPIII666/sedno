@@ -288,8 +288,11 @@ def _zglos(tresc, h, watpliwosci):
     w = watpliwosci.get(zgloszenia.norm(tresc))
     znak = (f'<a class="flag" href="{e(w["url"])}" target="_blank" rel="noopener" title="Sprawdzamy do {e(w["termin"])}">'
             f'zgłoszona wątpliwość · {e(w["numer"])}</a>' if w else "")
+    # Każdy link prowadzi gdzie indziej, więc nazwa dostępna zawiera też treść faktu (nie same „zgłoś wątpliwość”).
+    krotko = tresc if len(tresc) <= 80 else tresc[:77] + "…"
     return (f'{znak}<a class="report" href="{e(zgloszenia.link_watpliwosci(tresc, h["tytul"]))}" target="_blank" '
-            'rel="noopener" title="Uważasz, że to nieprawda? Zgłoś z dowodem">zgłoś wątpliwość</a>')
+            f'rel="noopener" aria-label="zgłoś wątpliwość: {e(krotko)}" '
+            'title="Uważasz, że to nieprawda? Zgłoś z dowodem">zgłoś wątpliwość</a>')
 
 
 def _historia(h, zrodla, wyrozniona, watpliwosci=None):

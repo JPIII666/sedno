@@ -21,6 +21,7 @@ CSS = """
 .btn.ghost{background:var(--surface-2);color:var(--ink)}
 .btn:hover{opacity:.9}
 td.st,td.w,td:first-child a{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 td small{display:block;color:var(--ink-3);font-size:12px;margin-top:3px}
 .late{color:var(--dis);font-weight:600}
 """
@@ -79,7 +80,7 @@ def tresc():
             f'<td>{_czego(w)}</td><td>{e(w["kto"])}</td><td class="w">{e(w["data"])}<small>termin {e(w["termin"])}</small></td>'
             f'<td class="st">{_stan(w)}</td><td class="w">{_wynik(w)}</td><td class="why">{e(w["uzasadnienie"]) or "–"}</td></tr>'
             for w in wpisy)
-        tabela = ('<div class="tablewrap"><table><thead><tr><th>Numer</th><th>Czego dotyczy</th><th>Kto zgłasza</th>'
+        tabela = ('<div class="tablewrap"><table><caption class="sr">Rejestr odwołań i wątpliwości, od najnowszych</caption><thead><tr><th>Numer</th><th>Czego dotyczy</th><th>Kto zgłasza</th>'
                   '<th>Data</th><th>Stan</th><th>Wynik</th><th>Uzasadnienie</th></tr></thead><tbody>'
                   + wiersze + '</tbody></table></div>')
     else:
