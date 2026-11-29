@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Zasady odwołań i zgłoszeń
+    url: https://jpiii666.github.io/sedno/metodologia.html#odwolania
+    about: Kto może się odwołać, jakie dowody są potrzebne i ile trwa decyzja.
+  - name: Rejestr odwołań
+    url: https://jpiii666.github.io/sedno/odwolania.html
+    about: Wszystkie zgłoszenia i decyzje, także odrzucone.

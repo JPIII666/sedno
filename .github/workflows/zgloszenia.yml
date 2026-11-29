@@ -1,0 +1,23 @@
+# Przyjmuje nowe odwołania i wątpliwości: sprawdza link do dowodu, nadaje numer i termin, dodaje etykiety.
+# Darmowe (GitHub Actions w publicznym repozytorium), bez klucza AI.
+name: Przyjmij zgloszenie
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  przyjmij:
+    if: contains(github.event.issue.labels.*.name, 'zgloszenie') || startsWith(github.event.issue.title, '[Odwołanie]') || startsWith(github.event.issue.title, '[Wątpliwość]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python zgloszenia.py przyjmij
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

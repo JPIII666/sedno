@@ -43,3 +43,11 @@ PLIK_CACHE = os.path.join(KATALOG, "dane", "cache_fakty.json")
 PLIK_HISTORIE = os.path.join(KATALOG, "dane", "historie.json")
 PLIK_DEMO = os.path.join(KATALOG, "dane", "demo_historie.json")
 KATALOG_STRONY = os.path.join(KATALOG, "site")
+
+# --- Odwołania i zgłoszenia (zgloszenia.py, metodologia: "Odwołania i zgłoszenia") ---
+REPO = os.environ.get("GITHUB_REPOSITORY", "JPIII666/sedno")   # tu trafiają zgłoszenia (GitHub Issues)
+ADRES_STRONY = "jpiii666.github.io/sedno"
+TERMIN_DNI = {"watpliwosc": 7, "odwolanie": 30}   # ile dni na decyzję
+LIMIT_OTWARTYCH = 3        # tyle otwartych zgłoszeń naraz może mieć jedno konto
+HAMULEC = 30               # powyżej tylu otwartych zgłoszeń odwołania czytelników czekają
+EMAIL_ZGLOSZEN = ""        # adres Sedna dla redakcji i osób bez GitHuba; pusty = link ukryty

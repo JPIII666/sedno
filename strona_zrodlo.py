@@ -10,6 +10,7 @@ import os
 import kryteria as K
 import rada
 import ustawienia as U
+import zgloszenia
 
 e = html.escape
 PLIK = os.path.join(U.KATALOG, "dane", "oceny_reczne.csv")
@@ -174,5 +175,13 @@ def tresc(z, zrodla, oceny, historie, fav, wiersz_csv):
         rada_link = (f'<section class="block"><h2>Obrady rady nadzorczej</h2><p>Rada agentów oceniła to źródło niezależnie. '
                      f'<a href="rada.html#{e(z["id"])}">Zobacz protokół, spory i zdania odrębne</a>.</p></section>')
 
+    wpisy = [w for w in zgloszenia.wczytaj() if w["typ"] == "odwolanie" and (z["id"] in w["zrodlo"] or z["nazwa"].lower() in w["zrodlo"].lower())]
+    uwzgl = sum(1 for w in wpisy if w["decyzja"] and w["decyzja"] != "odrzucone")
+    licznik = (f' Dotąd {len(wpisy)} {"odwołanie" if len(wpisy) == 1 else "odwołania" if 2 <= len(wpisy) % 10 <= 4 and not 12 <= len(wpisy) % 100 <= 14 else "odwołań"}, '
+               f'uwzględnione: {uwzgl}. <a href="odwolania.html">Zobacz rejestr</a>.' if wpisy else "")
+    odwolanie = (f'<section class="block"><h2>Nie zgadzasz się z oceną?</h2><p>Każdy, także redakcja, może odwołać się od '
+                 f'jednego kryterium, podając link do dowodu. Decyzja w {U.TERMIN_DNI["odwolanie"]} dni, jawna w rejestrze.{licznik}</p>'
+                 f'<p><a class="ev" href="{e(zgloszenia.link_odwolania(z))}" target="_blank" rel="noopener">Odwołaj się od oceny</a> '
+                 '<a class="ev" href="metodologia.html#odwolania">Zasady</a></p></section>')
     return (f'<style>{CSS}</style>{glowa}<div class="doc-body" style="padding-bottom:56px">'
-            f'{ocena}{rada_link}{o_zrodle}{wyst}</div>')
+            f'{ocena}{rada_link}{odwolanie}{o_zrodle}{wyst}</div>')

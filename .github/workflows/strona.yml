@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  issues: read      # rejestr odwołań na stronie
   pages: write
   id-token: write
 
@@ -38,6 +39,7 @@ jobs:
       - name: Pełny przebieg (gdy jest klucz) albo demo
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then python buduj.py; else python buduj.py --demo; fi
 
