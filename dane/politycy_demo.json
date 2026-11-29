@@ -1,5 +1,35 @@
 {
- "opis": "Fikcyjni politycy i wpisy do pokazania reguł. Nie są to prawdziwe osoby ani prawdziwe werdykty.",
+ "opis": "Fikcyjni politycy, media i wpisy do pokazania reguł. Nie są to prawdziwe osoby, media ani werdykty.",
+ "zrodla": [
+  {
+   "id": "demo-gp",
+   "nazwa": "Gazeta Przykładowa",
+   "domena": "",
+   "grupa": "A",
+   "wynik": 85
+  },
+  {
+   "id": "demo-pt",
+   "nazwa": "Portal Testowy",
+   "domena": "",
+   "grupa": "B",
+   "wynik": 70
+  },
+  {
+   "id": "demo-tw",
+   "nazwa": "Tygodnik Wzorcowy",
+   "domena": "",
+   "grupa": "C",
+   "wynik": 64
+  },
+  {
+   "id": "demo-rk",
+   "nazwa": "Radio Kontrolne",
+   "domena": "",
+   "grupa": "D",
+   "wynik": null
+  }
+ ],
  "politycy": [
   {
    "id": "demo-1",
@@ -72,28 +102,26 @@
    "url": "",
    "polityk": "demo-1",
    "data": "2026-11-20",
-   "tekst": "Bezrobocie spadło w tym roku do 4,8%. To zasługa naszej polityki.",
+   "tekst": "Bezrobocie spadło w październiku do 4,8%. To zasługa naszej polityki.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Stopa bezrobocia rejestrowanego wyniosła w 2026 r. 4,8%.",
+     "tresc": "Stopa bezrobocia rejestrowanego wyniosła w październiku 2026 r. 4,8%.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "GUS",
-     "werdykt": "czesciowa_prawda",
-     "dowod_url": "https://stat.gov.pl/",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
-    },
-    {
-     "tresc": "Spadek bezrobocia wynika z polityki rządu.",
-     "typ": "opinia",
-     "gdzie_sprawdzic": "",
-     "werdykt": "",
-     "dowod_url": "",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "GUS, bezrobocie rejestrowane",
+     "dowody": [
+      {
+       "url": "https://stat.gov.pl/",
+       "tytul": "GUS: Bezrobocie rejestrowane, październik 2026",
+       "stanowisko": "czesciowo",
+       "cytat": "stopa bezrobocia rejestrowanego wyniosła 5,0%",
+       "kto": "redakcja"
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
   },
@@ -103,26 +131,52 @@
    "data": "2026-09-02",
    "tekst": "Ustawa weszła w życie 1 września. Każda szkoła dostała 50 tys. zł.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Ustawa weszła w życie 1 września 2026 r.",
+     "tresc": "Ustawa o finansowaniu szkół weszła w życie 1 września 2026 r.",
      "typ": "fakt",
      "gdzie_sprawdzic": "ISAP",
-     "werdykt": "prawda",
-     "dowod_url": "https://isap.sejm.gov.pl/",
-     "kto": "redakcja",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "dowody": [
+      {
+       "url": "https://isap.sejm.gov.pl/",
+       "tytul": "Dziennik Ustaw, ustawa o finansowaniu szkół",
+       "stanowisko": "potwierdza",
+       "cytat": "wchodzi w życie z dniem 1 września 2026 r.",
+       "kto": "redakcja"
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     },
     {
      "tresc": "Każda szkoła otrzymała 50 tys. zł.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "Demagog",
-     "werdykt": "manipulacja",
-     "dowod_url": "https://demagog.org.pl/",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "komunikat ministerstwa, media",
+     "dowody": [
+      {
+       "url": "",
+       "zrodlo_id": "demo-gp",
+       "tytul": "Dodatek dla szkół: kto dostał pieniądze",
+       "stanowisko": "przeczy",
+       "cytat": "dodatek otrzymało 3,2 tys. z ok. 20 tys. szkół",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      },
+      {
+       "url": "",
+       "zrodlo_id": "demo-pt",
+       "tytul": "Ile szkół dostało 50 tys. zł",
+       "stanowisko": "przeczy",
+       "cytat": "pieniądze trafiły tylko do szkół, które złożyły wniosek",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
   },
@@ -132,47 +186,83 @@
    "data": "2026-05-14",
    "tekst": "Sejm przyjął projekt 412 głosami.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Sejm przyjął projekt 412 głosami.",
+     "tresc": "Sejm przyjął projekt ustawy 412 głosami (14.05.2026).",
      "typ": "fakt",
      "gdzie_sprawdzic": "głosowania Sejmu",
-     "werdykt": "prawda",
-     "dowod_url": "https://www.sejm.gov.pl/",
-     "kto": "redakcja",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "dowody": [
+      {
+       "url": "https://www.sejm.gov.pl/",
+       "tytul": "Sejm RP: wyniki głosowania",
+       "stanowisko": "potwierdza",
+       "cytat": "za głosowało 412 posłów",
+       "kto": "redakcja"
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
   },
   {
    "url": "",
    "polityk": "demo-1",
-   "data": "2025-12-01",
-   "tekst": "Inflacja jest najniższa od 10 lat. Za rok będzie jeszcze niższa.",
+   "data": "2026-04-03",
+   "tekst": "Inflacja w marcu była najniższa od 10 lat.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Inflacja jest najniższa od 10 lat.",
+     "tresc": "Inflacja w marcu 2026 r. była najniższa od 10 lat.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "GUS",
-     "werdykt": "prawda",
-     "dowod_url": "https://stat.gov.pl/",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
-    },
-    {
-     "tresc": "Za rok inflacja będzie niższa.",
-     "typ": "prognoza",
-     "gdzie_sprawdzic": "",
-     "werdykt": "",
-     "dowod_url": "",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "GUS, CPI",
+     "dowody": [
+      {
+       "url": "",
+       "zrodlo_id": "demo-gp",
+       "tytul": "GUS: inflacja w marcu",
+       "stanowisko": "potwierdza",
+       "cytat": "inflacja w marcu była najniższa od dekady",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      },
+      {
+       "url": "",
+       "zrodlo_id": "demo-tw",
+       "tytul": "Inflacja najniższa od 10 lat",
+       "stanowisko": "potwierdza",
+       "cytat": "najniższy odczyt od 2016 roku",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-1",
+   "data": "2026-03-01",
+   "tekst": "Brawo dla naszych wolontariuszy! Jesteście wspaniali 💪",
+   "zrodlo_wpisu": "demo",
+   "etap": "odrzucony_filtr",
+   "twierdzenia": [],
+   "powod": "brak liczb, dat, nazw instytucji i innych znaczników faktu"
+  },
+  {
+   "url": "",
+   "polityk": "demo-1",
+   "data": "2026-02-11",
+   "tekst": "Ten rząd nie ma żadnego pomysłu na budżet i to widać gołym okiem.",
+   "zrodlo_wpisu": "demo",
+   "etap": "bez_faktow",
+   "twierdzenia": []
   },
   {
    "url": "",
@@ -180,26 +270,20 @@
    "data": "2026-11-10",
    "tekst": "Rząd wydał na reklamy 300 mln zł. Zbudujemy 100 tys. mieszkań.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Rząd wydał na kampanie informacyjne 300 mln zł w 2026 r.",
+     "tresc": "Rząd wydał w 2026 r. na kampanie informacyjne 300 mln zł.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "Konkret24",
-     "werdykt": "falsz",
-     "dowod_url": "https://konkret24.tvn24.pl/",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": "https://x.com/"
-    },
-    {
-     "tresc": "Zbudujemy 100 tys. mieszkań.",
-     "typ": "obietnica",
-     "gdzie_sprawdzic": "",
-     "werdykt": "",
-     "dowod_url": "",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "NIK, sprawozdania ministerstw",
+     "dowody": [],
+     "werdykt_reczny": {
+      "werdykt": "falsz",
+      "dowod_url": "https://demagog.org.pl/",
+      "kto": "fact_checker"
+     },
+     "sprostowanie_url": "https://x.com/",
+     "szukano": "2026-11-29"
     }
    ]
   },
@@ -209,16 +293,24 @@
    "data": "2026-08-21",
    "tekst": "Polska ma najwyższe PKB na mieszkańca w regionie.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Polska ma najwyższe PKB na mieszkańca wśród państw regionu.",
+     "tresc": "Polska ma najwyższe PKB na mieszkańca wśród państw Europy Środkowej.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "Demagog / Eurostat",
-     "werdykt": "falsz",
-     "dowod_url": "https://demagog.org.pl/",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "Eurostat",
+     "dowody": [
+      {
+       "url": "https://ec.europa.eu/eurostat",
+       "tytul": "Eurostat: GDP per capita in PPS",
+       "stanowisko": "przeczy",
+       "cytat": "Czechy i Słowenia mają wyższe PKB na mieszkańca",
+       "kto": "redakcja"
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
   },
@@ -228,26 +320,24 @@
    "data": "2026-06-03",
    "tekst": "Liczba urodzeń spadła o 6%. Mówiłem to od lat.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
      "tresc": "Liczba urodzeń w 2025 r. spadła o 6% rok do roku.",
      "typ": "fakt",
      "gdzie_sprawdzic": "GUS",
-     "werdykt": "prawda",
-     "dowod_url": "https://stat.gov.pl/",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
-    },
-    {
-     "tresc": "Autor ostrzegał przed tym od lat.",
-     "typ": "niesprawdzalne",
-     "gdzie_sprawdzic": "",
-     "werdykt": "",
-     "dowod_url": "",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "dowody": [
+      {
+       "url": "https://stat.gov.pl/",
+       "tytul": "GUS: ruch naturalny ludności 2025",
+       "stanowisko": "potwierdza",
+       "cytat": "urodzeń było o 6,1% mniej niż przed rokiem",
+       "kto": "redakcja"
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
   },
@@ -257,16 +347,44 @@
    "data": "2026-03-11",
    "tekst": "Projekt czeka w Senacie od 3 miesięcy.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Projekt czeka w Senacie od trzech miesięcy.",
+     "tresc": "Projekt ustawy czeka w Senacie od trzech miesięcy (stan 11.03.2026).",
      "typ": "fakt",
-     "gdzie_sprawdzic": "Senat",
-     "werdykt": "prawda",
-     "dowod_url": "https://www.senat.gov.pl/",
-     "kto": "redakcja",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "Senat, przebieg procesu",
+     "dowody": [
+      {
+       "url": "",
+       "zrodlo_id": "demo-pt",
+       "tytul": "Projekt utknął w Senacie",
+       "stanowisko": "potwierdza",
+       "cytat": "projekt od grudnia leży w Senacie",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      },
+      {
+       "url": "",
+       "zrodlo_id": "demo-gp",
+       "tytul": "Senat wciąż nad projektem",
+       "stanowisko": "potwierdza",
+       "cytat": "Senat od trzech miesięcy nie zajął się projektem",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      },
+      {
+       "url": "",
+       "zrodlo_id": "demo-rk",
+       "tytul": "Senat przyjął ustawę",
+       "stanowisko": "przeczy",
+       "cytat": "Senat przyjął projekt bez poprawek w lutym",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
   },
@@ -276,18 +394,74 @@
    "data": "2026-01-15",
    "tekst": "Dług publiczny przekroczył 60% PKB.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Dług publiczny przekroczył 60% PKB.",
+     "tresc": "Dług publiczny Polski przekroczył 60% PKB.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "Eurostat",
-     "werdykt": "czesciowa_prawda",
-     "dowod_url": "https://ec.europa.eu/eurostat",
-     "kto": "redakcja",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "Eurostat, Ministerstwo Finansów",
+     "dowody": [
+      {
+       "url": "",
+       "zrodlo_id": "demo-gp",
+       "tytul": "Dług powyżej 60 proc. PKB",
+       "stanowisko": "potwierdza",
+       "cytat": "dług sektora instytucji rządowych i samorządowych przekroczył 60 proc. PKB",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      },
+      {
+       "url": "",
+       "zrodlo_id": "demo-tw",
+       "tytul": "Konstytucyjny próg? Nie, unijny",
+       "stanowisko": "potwierdza",
+       "cytat": "dług przekroczył próg 60 proc. PKB",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-2",
+   "data": "2025-12-09",
+   "tekst": "Płaca minimalna od stycznia wyniesie 4806 zł brutto.",
+   "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
+   "twierdzenia": [
+    {
+     "tresc": "Płaca minimalna od 1 stycznia 2026 r. wynosi 4806 zł brutto.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "Monitor Polski, rozporządzenie",
+     "dowody": [
+      {
+       "url": "https://monitorpolski.gov.pl/",
+       "tytul": "Rozporządzenie w sprawie minimalnego wynagrodzenia",
+       "stanowisko": "potwierdza",
+       "cytat": "minimalne wynagrodzenie za pracę w wysokości 4806 zł",
+       "kto": "redakcja"
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-2",
+   "data": "2026-01-02",
+   "tekst": "RT @ktos: dobry tekst",
+   "zrodlo_wpisu": "demo",
+   "etap": "odrzucony_filtr",
+   "twierdzenia": [],
+   "powod": "podanie dalej cudzego wpisu"
   },
   {
    "url": "",
@@ -295,26 +469,26 @@
    "data": "2026-11-25",
    "tekst": "Kolejki do specjalistów skróciły się o 20%. Wszyscy to widzą.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Średni czas oczekiwania na specjalistę skrócił się o 20%.",
+     "tresc": "Średni czas oczekiwania na wizytę u specjalisty skrócił się w 2026 r. o 20%.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "NFZ",
-     "werdykt": "prawda",
-     "dowod_url": "https://www.portalwiadomosci.example/",
-     "kto": "redakcja",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
-    },
-    {
-     "tresc": "Wszyscy widzą poprawę.",
-     "typ": "opinia",
-     "gdzie_sprawdzic": "",
-     "werdykt": "",
-     "dowod_url": "",
-     "kto": "fact_checker",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "NFZ, dane o kolejkach",
+     "dowody": [
+      {
+       "url": "",
+       "zrodlo_id": "demo-tw",
+       "tytul": "Krótsze kolejki do lekarzy",
+       "stanowisko": "potwierdza",
+       "cytat": "czas oczekiwania skrócił się o jedną piątą",
+       "kto": "ai",
+       "cytat_sprawdzony": true
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
   },
@@ -324,18 +498,47 @@
    "data": "2026-10-30",
    "tekst": "Wydaliśmy na obronność 4,7% PKB.",
    "zrodlo_wpisu": "demo",
+   "etap": "z_faktami",
    "twierdzenia": [
     {
-     "tresc": "Wydatki na obronność wyniosły 4,7% PKB.",
+     "tresc": "Wydatki Polski na obronność w 2026 r. wyniosły 4,7% PKB.",
      "typ": "fakt",
-     "gdzie_sprawdzic": "budżet MON",
-     "werdykt": "prawda",
-     "dowod_url": "https://www.gov.pl/",
-     "kto": "ai",
-     "zatwierdzil": "",
-     "sprostowanie_url": ""
+     "gdzie_sprawdzic": "ustawa budżetowa, NATO",
+     "dowody": [
+      {
+       "url": "",
+       "zrodlo_id": "demo-gp",
+       "tytul": "Rekordowe wydatki na wojsko",
+       "stanowisko": "potwierdza",
+       "cytat": "4,7 proc. PKB na obronność",
+       "kto": "ai",
+       "cytat_sprawdzony": false
+      }
+     ],
+     "werdykt_reczny": {},
+     "sprostowanie_url": "",
+     "szukano": "2026-11-29"
     }
    ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-3",
+   "data": "2026-10-01",
+   "tekst": "Dziękuję za spotkanie w Lublinie. Rozmawialiśmy o przyszłości regionu.",
+   "zrodlo_wpisu": "demo",
+   "etap": "bez_faktow",
+   "twierdzenia": []
+  },
+  {
+   "url": "",
+   "polityk": "demo-5",
+   "data": "2026-11-02",
+   "tekst": "Wstyd! Tak się nie rządzi państwem.",
+   "zrodlo_wpisu": "demo",
+   "etap": "odrzucony_filtr",
+   "twierdzenia": [],
+   "powod": "za krótki (mniej niż 6 słów)"
   }
  ]
 }

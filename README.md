@@ -45,33 +45,36 @@ klucze kryteriów są w `kryteria.py`, a ocena to `1`, `0,5`, `0` albo `brak`.
 
 ## Politycy na X (ocena rzetelności wypowiedzi)
 
-Podstrona `politycy.html`. Oceniamy sprawdzalne twierdzenia z wpisów posłów, senatorów i ministrów, nie poglądy.
-Reguły są w `politycy.py` (na górze pliku, wszystkie liczby można zmieniać):
+Podstrona `politycy.html`, reguły w `politycy.py` (na górze pliku, wszystkie liczby można zmieniać).
+Większość wpisów to opinie, więc działa lejek, w którym drogie kroki dostają tylko to, co przeszło tanie:
 
-- Wpis dzielimy na twierdzenia: fakt, opinia, obietnica, prognoza, niesprawdzalne. Oceniamy tylko fakty.
-  AI dostaje tekst z zamaskowanym nazwiskiem, partią i loginem.
-- Werdykt (prawda 1, częściowa prawda 0,5, manipulacja 0,25, fałsz 0) liczy się tylko z linkiem do fact-checkera
-  (Demagog, Konkret24, FakeNews.pl, AFP Sprawdzam) albo źródła pierwotnego (GUS, ISAP, Sejm, Eurostat...).
-  AI werdyktów nie wydaje; propozycja AI liczy się dopiero z polem `zatwierdzil`.
-- Kto sam sprostuje fałsz, dostaje 0,5. Wynik: średnia z 24 miesięcy, wpis sprzed roku waży połowę,
-  ściągnięta do 50 czterema wirtualnymi faktami; pokazywana od 5 sprawdzonych faktów.
-- Symetria: wyników partii nie liczymy. Liczymy, ile sprawdzeń przypada na konto w każdym klubie, i oznaczamy rozjazd
-  ponad 2 razy od mediany. `wylosuj_probke()` losuje każdemu politykowi tyle samo wpisów do sprawdzenia.
+1. **Filtr bez AI** (`bramka`): odpada podanie dalej, kilka słów i wpis bez liczb, dat, instytucji, ustaw, głosowań itp. Koszt 0.
+2. **Czy jest fakt**: najtańszy model (Haiku) czyta po 20 wpisów naraz, bez nazwisk i partii, i wypisuje tylko sprawdzalne fakty.
+3. **Szukanie źródeł bez AI**: podobne artykuły z archiwum mediów z bazy (`dane/politycy/archiwum_artykulow.json`,
+   dopisywane przy każdym `buduj.py`), po jednym na właściciela. Dokumenty pierwotne (GUS, ISAP, Sejm) dopisujesz ręcznie
+   w polu `dowody` z `"kto": "redakcja"`. Brak kandydatów = brak zapytania do AI.
+4. **Za czy przeciw**: AI mówi, czy źródło potwierdza, przeczy czy nie dotyczy, z dosłownym cytatem. Kod sprawdza, że cytat jest w źródle.
+5. **Werdykt liczy kod**: prawda = dokument pierwotny albo źródło 80+ i niezależne 60+, a nikt 60+ nie przeczy; fałsz symetrycznie;
+   rzetelne źródła po obu stronach = sporne; za mało źródeł = niezweryfikowane (nie liczy się do wyniku).
+   Werdykt fact-checkera (`werdykt_reczny`) liczy się jak dokument. Kto sam sprostuje fałsz, dostaje 0,5.
+
+Wynik polityka: średnia z 24 miesięcy, wpis sprzed roku waży połowę, ściągnięta do 50, pokazywana od 5 faktów.
+Wyników partii nie liczymy; raport symetrii pokazuje, czy któryś klub nie ma wyraźnie więcej ocenionych faktów na konto.
 
 Bez płatnego API X. Uruchamiaj na swoim komputerze (sieć w chmurze Claude blokuje API Sejmu i Wikidata):
 
 ```bash
-python3 politycy_zbierz.py konta          # posłowie (API Sejmu), senatorowie (senat.gov.pl), ministrowie i konta X (Wikidata)
-python3 politycy_zbierz.py fakt-checki    # artykuły fact-checkerów o politykach z bazy -> dane/politycy/kandydaci.csv
-python3 politycy_zbierz.py wpis https://x.com/login/status/123 --na-sucho   # treść wpisu przez darmowy oEmbed X
-python3 politycy_zbierz.py raport         # wyniki i raport symetrii
-python3 test_politycy.py                  # testy reguł
+python3 politycy_zbierz.py konta                 # posłowie, senatorowie, ministrowie i konta X -> dane/politycy/politycy.csv
+python3 politycy_zbierz.py dodaj-wpisy wpisy.csv # wiele wpisów naraz (url,login,data,tekst), np. zebranych w przeglądarce
+python3 politycy_zbierz.py wpis https://x.com/login/status/123   # jeden wpis przez darmowy oEmbed X
+python3 politycy_zbierz.py analizuj --na-sucho   # cały lejek bez kosztów (udawane AI); bez --na-sucho potrzebny klucz
+python3 politycy_zbierz.py fakt-checki           # artykuły fact-checkerów o politykach z bazy -> kandydaci.csv
+python3 politycy_zbierz.py raport                # wyniki i raport symetrii
+python3 test_politycy.py                         # testy reguł
 ```
 
-Konta z Wikidata mają status `wikidata` (zgodne imię, nazwisko i data urodzenia) albo `wikidata_po_nazwisku`.
-Sprawdzone ręcznie konta wpisz do `dane/politycy/konta_recznie.csv` (`id,imie_nazwisko,konto_x,zrodlo_konta,status_konta,uwagi`);
-mają pierwszeństwo. Werdykty wpisujesz w `dane/politycy/wpisy.json` (pola `werdykt`, `dowod_url`, `kto`, `zatwierdzil`, `sprostowanie_url`).
-Dopóki nie ma prawdziwych werdyktów, podstrona pokazuje fikcyjny przykład z `dane/politycy_demo.json`.
+Sprawdzone ręcznie konta wpisz do `dane/politycy/konta_recznie.csv` (`id,imie_nazwisko,konto_x,zrodlo_konta,status_konta,uwagi`).
+Dopóki nie ma prawdziwych wpisów, podstrona pokazuje fikcyjny przykład z `dane/politycy_demo.json`.
 
 ## Uruchomienie na komputerze
 

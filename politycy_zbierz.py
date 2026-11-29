@@ -7,14 +7,18 @@ Uruchamiaj na swoim komputerze (sieć w chmurze Claude blokuje api.sejm.gov.pl i
         do tego ich konta X z Wikidata (właściwość P2002). Zapisuje dane/politycy/politycy.csv.
         Ręczne poprawki z dane/politycy/konta_recznie.csv mają pierwszeństwo.
 
-    python3 politycy_zbierz.py wpis https://x.com/login/status/123 [--na-sucho]
-        Pobiera treść jednego wpisu przez darmowy, publiczny oEmbed X (publish.twitter.com)
-        i rozbija go na twierdzenia (AI albo --na-sucho bez kosztów). Dopisuje do dane/politycy/wpisy.json.
-        Werdykty wpisujesz sam, z linkiem do fact-checku albo źródła pierwotnego.
+    python3 politycy_zbierz.py wpis https://x.com/login/status/123
+        Dodaje jeden wpis przez darmowy, publiczny oEmbed X (publish.twitter.com).
+    python3 politycy_zbierz.py dodaj-wpisy wpisy.csv
+        Dodaje wiele wpisów naraz (kolumny url,login,data,tekst), np. zebranych w przeglądarce.
+
+    python3 politycy_zbierz.py analizuj [--na-sucho]
+        Lejek z politycy.py: filtr bez AI, AI wybiera fakty, kod szuka źródeł w archiwum artykułów,
+        AI mówi, czy źródło potwierdza czy przeczy (z cytatem sprawdzanym przez kod), werdykt liczy kod.
 
     python3 politycy_zbierz.py fakt-checki
         Czyta RSS fact-checkerów i wypisuje artykuły o wpisach polityków z naszej bazy
-        do dane/politycy/kandydaci.csv. To gotowe werdykty z dowodem do przepisania.
+        do dane/politycy/kandydaci.csv. Rzadkie, ale to gotowe werdykty z dowodem (pole werdykt_reczny).
 
     python3 politycy_zbierz.py raport
         Wyniki polityków i raport symetrii (czy któryś klub nie jest sprawdzany częściej).
@@ -234,7 +238,13 @@ def czytaj_oembed(dane):
     return login, tekst, data
 
 
-def cmd_wpis(url, na_sucho, polityk=None):
+def _nowy_wpis(url, polityk, data, tekst, skad):
+    return {"url": url, "polityk": polityk, "data": data, "tekst": tekst, "zrodlo_wpisu": skad,
+            "etap": "nowy", "twierdzenia": []}
+
+
+def cmd_wpis(url, polityk=None):
+    """Dodaje jeden wpis z linku (darmowy oEmbed). Analiza: polecenie analizuj."""
     login, tekst, data = czytaj_oembed(_get(OEMBED + quote(url, safe="")).json())
     politycy = P.wczytaj_politykow()
     if not polityk:
@@ -244,12 +254,75 @@ def cmd_wpis(url, na_sucho, polityk=None):
     wpisy = P.wczytaj_wpisy()
     if any(w["url"] == url for w in wpisy):
         sys.exit("Ten wpis już jest w wpisy.json.")
-    tw = [dict(t, werdykt="", dowod_url="", kto="", zatwierdzil="", sprostowanie_url="")
-          for t in P.wyodrebnij(tekst, politycy, na_sucho)]
-    wpisy.append({"url": url, "polityk": polityk, "data": data or dt.date.today().isoformat(), "tekst": tekst,
-                  "zrodlo_wpisu": "oembed", "twierdzenia": tw})
+    wpisy.append(_nowy_wpis(url, polityk, data or dt.date.today().isoformat(), tekst, "oembed"))
     P.zapisz_wpisy(wpisy)
-    print(f"Dopisano wpis @{login} z {data}: {len(tw)} twierdzeń. Uzupełnij werdykty w {P.PLIK_WPISY}.")
+    print(f"Dodano wpis @{login} z {data}. Teraz: python3 politycy_zbierz.py analizuj")
+
+
+def cmd_dodaj_wpisy(plik):
+    """Import wielu wpisów z CSV (kolumny: url,login,data,tekst), np. zebranych w przeglądarce."""
+    po_loginie = {p["konto_x"].lower(): p["id"] for p in P.wczytaj_politykow() if p["konto_x"]}
+    wpisy = P.wczytaj_wpisy()
+    znane = {w["url"] for w in wpisy}
+    dodane = pominiete = 0
+    with open(plik, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            pid = po_loginie.get(r["login"].lstrip("@").lower())
+            if not pid or r["url"] in znane or not r.get("tekst"):
+                pominiete += 1
+                continue
+            wpisy.append(_nowy_wpis(r["url"], pid, r["data"][:10], r["tekst"], "import"))
+            znane.add(r["url"])
+            dodane += 1
+    P.zapisz_wpisy(wpisy)
+    print(f"Dodano {dodane} wpisów, pominięto {pominiete} (nieznane konto, duplikat albo pusty tekst).")
+
+
+def cmd_analizuj(na_sucho):
+    """Lejek: filtr bez AI -> AI wybiera fakty -> szukanie źródeł bez AI -> AI czyta źródła -> werdykt liczy kod."""
+    import pobierz
+    import ustawienia as U
+    import zrodla as Z
+    politycy, wpisy, zrodla = P.wczytaj_politykow(), P.wczytaj_wpisy(), Z.wczytaj()
+    archiwum = P.wczytaj_json(P.PLIK_ARCHIWUM, [])
+    klient = P.KlientNaSucho() if na_sucho else P.KlientAI()
+
+    nowe = [w for w in wpisy if w.get("etap") == "nowy"]
+    for w in nowe:
+        powod = P.bramka(w["tekst"])
+        if powod:
+            w.update(etap="odrzucony_filtr", powod=powod)
+    reszta = [w for w in nowe if w["etap"] == "nowy"]
+    print(f"Etap 0, filtr bez AI: {len(nowe)} nowych wpisów, odrzucono {len(nowe) - len(reszta)}.")
+
+    for w, fakty in zip(reszta, P.wyodrebnij_fakty(reszta, politycy, klient) if reszta else []):
+        w["etap"] = "z_faktami" if fakty else "bez_faktow"
+        w["twierdzenia"] = [{"tresc": f["tresc"], "typ": "fakt", "gdzie_sprawdzic": f["gdzie_sprawdzic"], "dowody": [],
+                             "werdykt_reczny": {}, "sprostowanie_url": ""} for f in fakty]
+    z_faktami = [w for w in reszta if w["etap"] == "z_faktami"]
+    print(f"Etap 1, AI ({klient.model}): fakty w {len(z_faktami)} z {len(reszta)} wpisów.")
+
+    szukane = z_kandydatami = 0
+    for w in wpisy:
+        for t in w.get("twierdzenia", []):
+            if t.get("szukano"):
+                continue
+            szukane += 1
+            t["szukano"] = dt.date.today().isoformat()
+            kandydaci = P.znajdz_kandydatow(t["tresc"], w["data"], archiwum, zrodla)
+            if not kandydaci:
+                continue  # brak źródeł = brak wydatku na AI
+            z_kandydatami += 1
+            teksty = []
+            for _, a in kandydaci:
+                tresc = pobierz.tresc_artykulu(a["link"]) if U.POBIERAJ_TRESC else ""
+                teksty.append((a, f'{a["tytul"]}. {a.get("lead", "")} {tresc}'))
+            t["dowody"] += P.ocen_zrodla(t["tresc"], teksty, klient)
+    print(f"Etap 2-3: {szukane} faktów, źródła znalezione dla {z_kandydatami}; reszta czeka na dokumenty pierwotne.")
+    P.zapisz_wpisy(wpisy)
+    we, wy = klient.tokeny
+    if we:
+        print(f"Tokeny: {we} wejścia, {wy} wyjścia (Haiku: ok. {we / 1e6 * 1 + wy / 1e6 * 5:.3f} USD).")
 
 
 def cmd_fakt_checki():
@@ -288,16 +361,20 @@ def cmd_fakt_checki():
 def cmd_raport(plik_wpisow=None):
     politycy = P.wczytaj_politykow()
     wpisy = P.wczytaj_wpisy(plik_wpisow or P.PLIK_WPISY)
-    if not politycy and not wpisy:
-        demo = json.load(open(P.PLIK_DEMO, encoding="utf-8"))
+    demo = P.wczytaj_json(P.PLIK_DEMO, {})
+    if not wpisy:
         politycy, wpisy = demo["politycy"], demo["wpisy"]
         print("(brak prawdziwych danych, liczę na fikcyjnym przykładzie)")
+    import zrodla as Z
+    zrodla = Z.wczytaj()
+    if not P.wczytaj_wpisy(plik_wpisow or P.PLIK_WPISY):
+        zrodla = {z["id"]: z for z in demo["zrodla"]}
     for p in politycy:
-        w = P.wynik_polityka([x for x in wpisy if x["polityk"] == p["id"]])
+        w = P.wynik_polityka([x for x in wpisy if x["polityk"] == p["id"]], zrodla)
         if w["wpisow"]:
             print(f"  {p['imie_nazwisko']:<28} wynik {w['wynik'] if w['wynik'] is not None else 'za mało danych':<15} "
                   f"faktów {w['faktow']}, wpisów {w['wpisow']}")
-    kluby, mediana = P.raport_symetrii(politycy, wpisy)
+    kluby, mediana = P.raport_symetrii(politycy, wpisy, zrodla)
     print(f"Symetria (sprawdzone fakty na konto, mediana {mediana:.2f}):")
     for k, v in sorted(kluby.items()):
         print(f"  {k:<20} kont {v['kont']:>3}  faktów {v['faktow']:>3}  na konto {v['na_konto']:.2f}"
@@ -311,16 +388,21 @@ def main():
     w = s.add_parser("wpis")
     w.add_argument("url")
     w.add_argument("--polityk")
-    w.add_argument("--na-sucho", action="store_true")
+    s.add_parser("dodaj-wpisy").add_argument("plik")
+    s.add_parser("analizuj").add_argument("--na-sucho", action="store_true")
     s.add_parser("fakt-checki")
     s.add_parser("raport")
     arg = a.parse_args()
     if arg.cmd == "konta":
         cmd_konta()
     elif arg.cmd == "wpis":
+        cmd_wpis(arg.url, arg.polityk)
+    elif arg.cmd == "dodaj-wpisy":
+        cmd_dodaj_wpisy(arg.plik)
+    elif arg.cmd == "analizuj":
         if not arg.na_sucho and not os.environ.get("ANTHROPIC_API_KEY"):
             sys.exit("Brak ANTHROPIC_API_KEY. Bez kosztów: dodaj --na-sucho.")
-        cmd_wpis(arg.url, arg.na_sucho, arg.polityk)
+        cmd_analizuj(arg.na_sucho)
     elif arg.cmd == "fakt-checki":
         cmd_fakt_checki()
     else:
