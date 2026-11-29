@@ -227,8 +227,10 @@ td.w{font:600 0.875rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
   /* Menu na telefonie: logo w pierwszym rzędzie, zakładki pod nim na całą szerokość */
   .top .wrap{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px}
   .logo{font-size:1.125rem}.logo svg{width:24px;height:24px}
-  .tabs{flex:1 1 100%;margin-left:0;gap:2px;padding:3px;background:var(--surface-2);border-radius:999px}
-  .tabs a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:7px 6px;font-size:0.8125rem}
+  .tabs{flex:1 1 100%;margin-left:0;gap:2px;padding:3px;background:var(--surface-2);border-radius:999px;
+    overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:7px 5px;font-size:0.8125rem}
 }
 
 /* Dostępność */
@@ -270,6 +272,8 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
         '<path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 JS = """<script>
+// Na wąskim ekranie menu da się przewinąć w bok: pokaż od razu bieżącą zakładkę
+var akt=document.querySelector('.tabs [aria-current]');if(akt&&akt.parentNode.scrollWidth>akt.parentNode.clientWidth)akt.parentNode.scrollLeft=akt.offsetLeft-akt.parentNode.offsetLeft-akt.parentNode.clientWidth/2+akt.offsetWidth/2;
 (function(){
   // Czas względny ("3 godziny temu") liczony w przeglądarce, z polską odmianą z Intl
   var rtf=new Intl.RelativeTimeFormat('pl',{numeric:'auto'}),now=Date.now()/1000;
