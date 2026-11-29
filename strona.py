@@ -232,7 +232,21 @@ td.w{font:600 0.875rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
     overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
   .tabs::-webkit-scrollbar{display:none}
   .tabs a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:7px 5px;font-size:0.8125rem}
+  /* Gdy zakładki się nie mieszczą, brzeg z ukrytymi zakładkami zanika, żeby było widać, że można przewinąć */
+  .tabs{--fade-size:2rem;scroll-padding-inline:var(--fade-size);
+    mask:linear-gradient(#000,#000) no-clip subtract,
+      linear-gradient(to right,#000,transparent) 0 0/var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right,transparent,#000) 100% 0/var(--fade-end) 100% no-repeat no-clip}
+  @supports (animation-timeline:scroll()){
+    .tabs{animation:tabs-fade-start linear both,tabs-fade-end linear both;animation-timeline:scroll(self inline);
+      animation-range:0 var(--fade-size),calc(100% - var(--fade-size)) 100%}
+  }
+  .tabs.more-start{--fade-start:var(--fade-size)}.tabs.more-end{--fade-end:var(--fade-size)}
 }
+@property --fade-start{syntax:"<length>";inherits:false;initial-value:0px}
+@property --fade-end{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes tabs-fade-start{to{--fade-start:var(--fade-size)}}
+@keyframes tabs-fade-end{from{--fade-end:var(--fade-size)}}
 
 /* Dostępność */
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
@@ -275,6 +289,16 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
 JS = """<script>
 // Na wąskim ekranie menu da się przewinąć w bok: pokaż od razu bieżącą zakładkę
 var akt=document.querySelector('.tabs [aria-current]');if(akt&&akt.parentNode.scrollWidth>akt.parentNode.clientWidth)akt.parentNode.scrollLeft=akt.offsetLeft-akt.parentNode.offsetLeft-akt.parentNode.clientWidth/2+akt.offsetWidth/2;
+// Przeglądarki bez animacji sterowanych przewijaniem: zanikanie brzegów włącza IntersectionObserver
+(function(){
+  var t=document.querySelector('.tabs');
+  if(!t||!window.IntersectionObserver||(window.CSS&&CSS.supports('animation-timeline','scroll()')))return;
+  var a=t.firstElementChild,b=t.lastElementChild;
+  var o=new IntersectionObserver(function(es){es.forEach(function(x){
+    t.classList.toggle(x.target===a?'more-start':'more-end',x.intersectionRatio<1)})},
+    {root:t,threshold:1,rootMargin:'1px'});
+  o.observe(a);o.observe(b);
+})();
 (function(){
   // Czas względny ("3 godziny temu") liczony w przeglądarce, z polską odmianą z Intl
   var rtf=new Intl.RelativeTimeFormat('pl',{numeric:'auto'}),now=Date.now()/1000;

@@ -13,39 +13,50 @@ e = html.escape
 
 CSS = """
 /* Politycy */
-.pol-table td small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
-.pol-score{font:800 22px/1 var(--f-head);letter-spacing:-.02em}
-.pol-score.hi{color:var(--ok)}.pol-score.mid{color:var(--rep)}.pol-score.lo{color:var(--dis)}.pol-score.none{color:var(--ink-3);font-size:14px;font-weight:600}
+.pol-table td small{display:block;color:var(--ink-3);font-size:0.78125rem;margin-top:2px}
+.pol-score{font:800 1.375rem/1 var(--f-head);letter-spacing:-.02em}
+.pol-score.hi{color:var(--ok)}.pol-score.mid{color:var(--rep)}.pol-score.lo{color:var(--dis)}.pol-score.none{color:var(--ink-3);font-size:0.875rem;font-weight:600}
 .dist{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-2);min-width:120px;margin-top:6px}
 .dist i{display:block;height:100%}
 .v-prawda{background:var(--ok)}.v-czesciowa_prawda{background:color-mix(in srgb,var(--ok) 45%,var(--rep))}
 .v-manipulacja{background:color-mix(in srgb,var(--rep) 50%,var(--dis))}.v-falsz{background:var(--dis)}.v-sporne{background:var(--rep)}.v-niezweryfikowane{background:var(--ink-3);opacity:.4}
-.vk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);margin-right:12px}
+.vk{display:inline-flex;align-items:center;gap:6px;font-size:0.78125rem;color:var(--ink-2);margin-right:12px}
 .vk i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .claims{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.claims li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:14px}
-.claims li small{grid-column:1/-1;color:var(--ink-3);font-size:12.5px}
-.claims .typ{font:600 11px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);display:block;margin-bottom:2px}
+.claims li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface-2);border-radius:12px;padding:10px 14px;font-size:0.875rem}
+.claims li small{grid-column:1/-1;color:var(--ink-3);font-size:0.78125rem}
+.claims .typ{font:600 0.6875rem/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);display:block;margin-bottom:2px}
 .post{border-top:1px solid var(--line);padding:16px 0}
 .post:first-of-type{border-top:0}
-.post blockquote{margin:0;font-size:15px;color:var(--ink);border-left:3px solid var(--line);padding-left:12px}
-.post .meta{font-size:12.5px;color:var(--ink-3);margin-top:6px}
-.vpill{font:600 12px/1 var(--f-mono);padding:5px 8px;border-radius:7px;white-space:nowrap;color:#fff;align-self:start}
-.vpill.v-niezweryfikowane{color:var(--ink-2);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);opacity:1}
-.vpill.v-sporne{background:var(--rep)}
+.post blockquote{margin:0;font-size:0.9375rem;color:var(--ink);border-left:3px solid var(--line);padding-left:12px}
+.post .meta{font-size:0.78125rem;color:var(--ink-3);margin-top:6px}
+.vpill{font:600 0.75rem/1 var(--f-mono);padding:5px 8px;border-radius:7px;white-space:nowrap;color:var(--ink);align-self:start;
+  background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--vc,var(--ink-3))}
+.vpill.v-prawda{--vc:var(--ok)}.vpill.v-czesciowa_prawda{--vc:color-mix(in srgb,var(--ok) 45%,var(--rep))}
+.vpill.v-manipulacja{--vc:color-mix(in srgb,var(--rep) 50%,var(--dis))}.vpill.v-falsz{--vc:var(--dis)}.vpill.v-sporne{--vc:var(--rep)}
+.vpill.v-niezweryfikowane{color:var(--ink-2);opacity:1}
 .evs{grid-column:1/-1;list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-.evs li{display:block;background:var(--surface);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--ink-2)}
+.evs li{display:block;background:var(--surface);border-radius:8px;padding:7px 10px;font-size:0.8125rem;color:var(--ink-2)}
 .evs li.off{opacity:.55;text-decoration:line-through}
 .evs q{color:var(--ink)}
-.st{font:600 11px/1 var(--f-mono);padding:3px 6px;border-radius:5px;margin-right:6px;white-space:nowrap}
-.st-potwierdza{color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.st-czesciowo{color:var(--rep);box-shadow:inset 0 0 0 1px var(--rep)}
-.st-przeczy{color:var(--dis);box-shadow:inset 0 0 0 1px var(--dis)}
-.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0 4px}
-.funnel .stat small{display:block;color:var(--ink-3);font-size:12px;margin-top:4px}
-.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.st{font:600 0.6875rem/1 var(--f-mono);padding:3px 6px;border-radius:5px;margin-right:6px;white-space:nowrap}
+.st-potwierdza{color:var(--ok);border:1px solid var(--ok)}.st-czesciowo{color:var(--rep);border:1px solid var(--rep)}
+.st-przeczy{color:var(--dis);border:1px solid var(--dis)}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:10px;margin:14px 0 4px}
+.funnel .stat small{display:block;color:var(--ink-3);font-size:0.75rem;margin-top:4px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:10px;margin:12px 0}
 .stat{background:var(--surface-2);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font:800 26px/1 var(--f-head)}.stat span{font-size:13px;color:var(--ink-2)}
-tr.warn td{background:color-mix(in srgb,var(--rep) 10%,transparent)}
+.stat b{display:block;font:800 1.625rem/1 var(--f-head)}.stat span{font-size:0.8125rem;color:var(--ink-2)}
+tr.warn td,tr.warn th{background:color-mix(in srgb,var(--rep) 10%,transparent)}
+.dist-txt{display:block;color:var(--ink-2);font-size:0.75rem;margin-top:4px}
+.pol-table th[scope="row"] small{display:block;color:var(--ink-3);font-size:0.78125rem;font-weight:400;margin-top:2px}
+@media (forced-colors: active){
+  .dist,.vpill,.stat,.claims li,.evs li{border:1px solid CanvasText}
+  .dist i{border-inline-end:1px solid Canvas}
+  .dist i,.vk i{forced-color-adjust:none}
+  :is(.dist,.vk) .v-prawda{background:Highlight}:is(.dist,.vk) .v-falsz{background:CanvasText}
+  :is(.dist,.vk) :is(.v-czesciowa_prawda,.v-manipulacja,.v-sporne,.v-niezweryfikowane){background:GrayText;opacity:1}
+}
 """
 
 STATUSY = {"potwierdzone": "potwierdzone", "wikidata": "Wikidata (imię, nazwisko i data urodzenia)",
@@ -66,7 +77,8 @@ def _rozklad(v):
     suma = sum(v.values()) or 1
     paski = "".join(f'<i class="v-{k}" style="width:{100 * n / suma:.1f}%" title="{P.NAZWY_WERDYKTOW[k]}: {n}"></i>'
                     for k, n in v.items() if n)
-    return f'<div class="dist">{paski}</div>'
+    opis = ", ".join(f"{P.NAZWY_WERDYKTOW[k].lower()} {n}" for k, n in v.items() if n) or "brak ocenionych faktów"
+    return f'<div class="dist" aria-hidden="true">{paski}</div><small class="dist-txt">{e(opis)}</small>'
 
 
 def _konto(p):
@@ -165,14 +177,16 @@ def tresc():
            '<li><div><b>Za czy przeciw.</b> AI mówi, czy źródło potwierdza, przeczy czy nie dotyczy, i musi przepisać dosłowny cytat. '
            'Kod sprawdza, że cytat naprawdę jest w źródle. Zmyślony cytat = dowód odrzucony.</div></li>'
            '<li><div><b>Werdykt liczy kod</b> według tabeli niżej. AI werdyktów nie wydaje.</div></li></ol>'
-           '<div class="tablewrap"><table><thead><tr><th>Werdykt</th><th>Punkty</th><th>Kiedy</th></tr></thead><tbody>'
-           f'<tr><td>Prawda</td><td class="w">1</td><td class="why">Potwierdza dokument pierwotny albo źródło {P.U.PROG_WYSOKI}+ i drugie, niezależne {P.U.PROG_UMIARKOWANY}+, a żadne źródło {P.U.PROG_UMIARKOWANY}+ nie przeczy</td></tr>'
-           '<tr><td>Częściowa prawda</td><td class="w">0,5</td><td class="why">Jak wyżej, ale część źródeł potwierdza tylko częściowo (inna liczba, data, zakres)</td></tr>'
-           '<tr><td>Manipulacja</td><td class="w">0,25</td><td class="why">Tylko z werdyktem fact-checkera: prawdziwe dane w mylącym kontekście</td></tr>'
-           f'<tr><td>Fałsz</td><td class="w">0</td><td class="why">Przeczy dokument pierwotny albo źródło {P.U.PROG_WYSOKI}+ i drugie, niezależne {P.U.PROG_UMIARKOWANY}+</td></tr>'
-           '<tr><td>Sporne</td><td class="w">–</td><td class="why">Rzetelne źródła po obu stronach. Pokazujemy, nie liczymy</td></tr>'
-           '<tr><td>Niezweryfikowane</td><td class="w">–</td><td class="why">Za mało niezależnych, rzetelnych źródeł. Pokazujemy, nie liczymy</td></tr>'
-           f'<tr><td>Po sprostowaniu</td><td class="w">{_l(P.PUNKTY_PO_SPROSTOWANIU)}</td><td class="why">Autor sam publicznie poprawił fałsz lub manipulację</td></tr>'
+           '<div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap-werdykty"><table>'
+           '<caption id="cap-werdykty" class="vh">Werdykty, punkty i kiedy je przyznajemy</caption>'
+           '<thead><tr><th scope="col">Werdykt</th><th scope="col">Punkty</th><th scope="col">Kiedy</th></tr></thead><tbody>'
+           f'<tr><th scope="row">Prawda</th><td class="w">1</td><td class="why">Potwierdza dokument pierwotny albo źródło {P.U.PROG_WYSOKI}+ i drugie, niezależne {P.U.PROG_UMIARKOWANY}+, a żadne źródło {P.U.PROG_UMIARKOWANY}+ nie przeczy</td></tr>'
+           '<tr><th scope="row">Częściowa prawda</th><td class="w">0,5</td><td class="why">Jak wyżej, ale część źródeł potwierdza tylko częściowo (inna liczba, data, zakres)</td></tr>'
+           '<tr><th scope="row">Manipulacja</th><td class="w">0,25</td><td class="why">Tylko z werdyktem fact-checkera: prawdziwe dane w mylącym kontekście</td></tr>'
+           f'<tr><th scope="row">Fałsz</th><td class="w">0</td><td class="why">Przeczy dokument pierwotny albo źródło {P.U.PROG_WYSOKI}+ i drugie, niezależne {P.U.PROG_UMIARKOWANY}+</td></tr>'
+           '<tr><th scope="row">Sporne</th><td class="w">–</td><td class="why">Rzetelne źródła po obu stronach. Pokazujemy, nie liczymy</td></tr>'
+           '<tr><th scope="row">Niezweryfikowane</th><td class="w">–</td><td class="why">Za mało niezależnych, rzetelnych źródeł. Pokazujemy, nie liczymy</td></tr>'
+           f'<tr><th scope="row">Po sprostowaniu</th><td class="w">{_l(P.PUNKTY_PO_SPROSTOWANIU)}</td><td class="why">Autor sam publicznie poprawił fałsz lub manipulację</td></tr>'
            '</tbody></table></div>'
            f'<p class="note">Dokument pierwotny wygrywa z mediami. Werdykt fact-checkera (Demagog, Konkret24, FakeNews.pl, AFP) liczymy jak dokument. '
            f'Wynik polityka to średnia punktów z {P.OKNO_DNI // 365} lat, wpis sprzed roku waży połowę. Dokładamy {P.PRIOR_FAKTOW} wirtualne fakty po 0,5, '
@@ -186,27 +200,31 @@ def tresc():
         r = P.wynik_polityka(mw, zrodla)
         num = _l(r["wynik"]) if r["wynik"] is not None else "za mało danych"
         wyniki.append((r["wynik"] is None, -(r["wynik"] or 0), p["imie_nazwisko"],
-                       f'<tr><td><a href="#{e(p["id"])}">{e(p["imie_nazwisko"])}</a><small>{e(p["funkcja"])}'
-                       f'{" · " + e(p["klub"]) if p.get("klub") else ""}</small></td><td>{_konto(p)}</td>'
+                       f'<tr><th scope="row"><a href="#{e(p["id"])}">{e(p["imie_nazwisko"])}</a><small>{e(p["funkcja"])}'
+                       f'{" · " + e(p["klub"]) if p.get("klub") else ""}</small></th><td>{_konto(p)}</td>'
                        f'<td><span class="pol-score {_poziom(r["wynik"])}">{num}</span></td>'
                        f'<td class="w">{r["faktow"]}<small>z {r["wpisow"]} wpisów</small></td><td>{_rozklad(r["werdykty"])}</td></tr>'))
-    legenda = "".join(f'<span class="vk"><i class="v-{k}"></i>{n}</span>' for k, n in P.NAZWY_WERDYKTOW.items())
+    legenda = "".join(f'<span class="vk"><i class="v-{k}" aria-hidden="true"></i>{n}</span>' for k, n in P.NAZWY_WERDYKTOW.items())
     tab_wyn = ('<section class="block"><h2>Wyniki</h2><p>Kolejność według wyniku. To nie jest ranking partii: wyników klubów nie liczymy.</p>'
-               '<div class="tablewrap"><table class="pol-table"><thead><tr><th>Polityk</th><th>Konto</th><th>Wynik</th>'
-               '<th>Ocenione fakty</th><th>Werdykty</th></tr></thead><tbody>'
+               '<div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap-wyniki"><table class="pol-table">'
+               '<caption id="cap-wyniki" class="vh">Wyniki polityków według rzetelności wypowiedzi</caption>'
+               '<thead><tr><th scope="col">Polityk</th><th scope="col">Konto</th><th scope="col">Wynik</th>'
+               '<th scope="col">Ocenione fakty</th><th scope="col">Werdykty</th></tr></thead><tbody>'
                + "".join(w[-1] for w in sorted(wyniki)) + f'</tbody></table></div><p class="note">{legenda}</p></section>')
 
     kluby, mediana = P.raport_symetrii(politycy_wyn, wpisy, zrodla)
     wiersze = "".join(
-        f'<tr{" class=\"warn\"" if k["rozjazd"] else ""}><td>{e(n)}</td><td class="w">{k["politykow"]}</td><td class="w">{k["kont"]}</td>'
+        f'<tr{" class=\"warn\"" if k["rozjazd"] else ""}><th scope="row">{e(n)}</th><td class="w">{k["politykow"]}</td><td class="w">{k["kont"]}</td>'
         f'<td class="w">{k["wpisow"]}</td><td class="w">{k["faktow"]}</td><td class="w">{_l(round(k["na_konto"], 2))}</td>'
         f'<td>{"<span class=\"pill p-rep\">rozjazd</span>" if k["rozjazd"] else ""}</td></tr>'
         for n, k in sorted(kluby.items()))
     sym = ('<section class="block"><h2>Czy sprawdzamy wszystkich tak samo</h2>'
            f'<p>Ile ocenionych faktów przypada na jedno konto w każdym klubie. Gdy klub odstaje od mediany ({_l(round(mediana, 2))}) '
            f'ponad {_l(P.PROG_ROZJAZDU)} razy w górę lub w dół, oznaczamy rozjazd i losujemy do analizy tyle samo wpisów każdego polityka, aż się wyrówna.</p>'
-           '<div class="tablewrap"><table><thead><tr><th>Klub</th><th>Osób</th><th>Kont X</th><th>Wpisów</th><th>Ocenionych faktów</th>'
-           f'<th>Na konto</th><th></th></tr></thead><tbody>{wiersze}</tbody></table></div></section>')
+           '<div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap-symetria"><table>'
+           '<caption id="cap-symetria" class="vh">Liczba ocenionych faktów w każdym klubie</caption>'
+           '<thead><tr><th scope="col">Klub</th><th scope="col">Osób</th><th scope="col">Kont X</th><th scope="col">Wpisów</th>'
+           f'<th scope="col">Ocenionych faktów</th><th scope="col">Na konto</th><th scope="col">Uwagi</th></tr></thead><tbody>{wiersze}</tbody></table></div></section>')
 
     szczegoly = []
     for p in politycy_wyn:
@@ -240,15 +258,18 @@ def _baza(prawdziwi):
     nazwy = {"posel": "posłów", "senator": "senatorów", "minister": "ministrów"}
     kafle = "".join(f'<div class="stat"><b>{n}</b><span>{nazwy.get(f_, f_)}</span></div>' for f_, n in sorted(funkcje.items()))
     kafle += f'<div class="stat"><b>{sum(1 for p in prawdziwi if p["konto_x"])}</b><span>z kontem X</span></div>'
-    rz = "".join(f'<tr><td>{e(p["imie_nazwisko"])}<small>{e(p["funkcja"])}</small></td><td>{e(p["klub"])}</td><td>{_konto(p)}</td>'
+    rz = "".join(f'<tr><th scope="row">{e(p["imie_nazwisko"])}<small>{e(p["funkcja"])}</small></th><td>{e(p["klub"])}</td><td>{_konto(p)}</td>'
                  f'<td class="why">{e(STATUSY.get(p["status_konta"], p["status_konta"]))}'
                  + (f' <a class="ev" href="{e(p["zrodlo_konta"])}" target="_blank" rel="noopener">źródło</a>' if p.get("zrodlo_konta") else "")
                  + '</td></tr>' for p in prawdziwi)
     return ('<section class="block"><h2>Baza kont</h2>'
             f'<div class="stat-row">{kafle}</div><p>Status konta: <b>potwierdzone</b> = sprawdzone ręcznie na oficjalnej stronie '
             'lub profilu z oznaczeniem urzędowym; <b>Wikidata</b> = dopasowane automatycznie, czeka na sprawdzenie.</p>'
-            '<div class="toolbar"><input id="szukaj" class="search" type="search" placeholder="Szukaj polityka lub klubu" aria-label="Szukaj polityka"></div>'
-            '<div class="tablewrap"><table class="pol-table"><thead><tr><th>Osoba</th><th>Klub</th><th>Konto X</th><th>Status</th></tr></thead>'
+            '<div class="toolbar"><label for="szukaj">Szukaj polityka lub klubu</label>'
+            '<input id="szukaj" class="search" type="search" autocomplete="off"></div>'
+            '<div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap-konta"><table class="pol-table">'
+            '<caption id="cap-konta" class="vh">Konta X posłów, senatorów i ministrów</caption>'
+            '<thead><tr><th scope="col">Osoba</th><th scope="col">Klub</th><th scope="col">Konto X</th><th scope="col">Status</th></tr></thead>'
             f'<tbody>{rz}</tbody></table></div></section>')
 
 
