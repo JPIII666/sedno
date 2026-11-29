@@ -61,6 +61,8 @@ a{color:inherit}
 .tabs a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:0.875rem;padding:7px 12px;border-radius:999px}
 .tabs a:hover{background:var(--surface-2);color:var(--ink)}
 .tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+.cta{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid transparent}
+.cta:hover{opacity:.9;text-decoration:underline}
 /* Przełącznik działów: Media i Politycy to osobne części serwisu, każda z własnym menu */
 .switch{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .switch a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:0.875rem;line-height:1.2;padding:6px 14px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
@@ -424,7 +426,7 @@ def _historia(h, zrodla, wyrozniona, watpliwosci=None):
 
 MENU = {
     "media": (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"),
-              ("odwolania.html", "Odwołania"), ("metodologia.html", "Metodologia")),
+              ("odwolania.html", "Odwołania"), ("metodologia.html", "Metodologia"), ("zbadaj.html", "Zbadaj news")),
     "politycy": (("politycy.html#jak", "Jak sprawdzamy"), ("politycy.html#wyniki", "Wyniki"), ("politycy.html#symetria", "Symetria"),
                  ("politycy.html#baza", "Baza kont"), ("politycy.html#skad", "Skąd wpisy")),
 }
@@ -476,7 +478,7 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
                f'<span class="pill p-rep">{IKONY["rep"]}Zgłaszane</span><span class="pill p-dis">{IKONY["dis"]}Sporne</span></div>')
     intro = (f'<section class="intro"><div><div class="date">{data}</div><h1>Fakty, na które zgadzają się niezależne źródła</h1>'
              '<p>Łączymy artykuły o tym samym wydarzeniu i pokazujemy, co potwierdzają media różnych właścicieli. '
-             'Opinie i oceny odkładamy na bok, ale możesz je zobaczyć.</p></div>' + legenda + "</section>")
+             'Opinie i oceny odkładamy na bok, ale możesz je zobaczyć. Masz konkretny news? <a href="zbadaj.html">Zbadaj go</a>.</p></div>' + legenda + "</section>")
 
     posortowane = sorted(historie, key=lambda h: (-len(h["twierdzenia"]) - 2 * len(h["sprzecznosci"]), -h["czas"]))
     watpliwosci = zgloszenia.otwarte_watpliwosci(zgloszenia.wczytaj())
@@ -521,6 +523,11 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
         tresc = f.read()
     with open(os.path.join(U.KATALOG_STRONY, "metodologia.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"Metodologia – {NAZWA}", "metodologia.html", tresc, teraz))
+
+    with open(os.path.join(U.KATALOG, "tresci", "zbadaj.html"), encoding="utf-8") as f:
+        tresc = f.read().replace("{FORMULARZ}", f"https://github.com/{U.REPO}/issues/new?template=badanie.yml&amp;title=%5BBadanie%5D+")
+    with open(os.path.join(U.KATALOG_STRONY, "zbadaj.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"Zbadaj news – {NAZWA}", "zbadaj.html", tresc, teraz))
 
     # Podstrona każdego źródła (ocena kryterium po kryterium)
     import csv

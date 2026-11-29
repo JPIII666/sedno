@@ -1,0 +1,24 @@
+<!-- Treść podstrony "Zbadaj news". Zwykły HTML: zmieniaj śmiało, wygląd dodaje strona.py. {FORMULARZ} podmienia strona.py. -->
+<section class="intro"><div><div class="date">Zbadaj news</div>
+<h1>Sprawdź jeden konkretny news</h1>
+<p>Wklej link albo tekst. Rozkładamy news na fakty i opinie, szukamy tej samej historii w innych mediach i pokazujemy, kto jeszcze podaje każdy fakt.</p></div></section>
+
+<div class="doc-body">
+<section class="block">
+<h2>Wyślij news</h2>
+<p>Formularz otwiera się na GitHubie. Raport przychodzi w komentarzu po 1–2 minutach. Na razie badanie działa tylko dla właściciela serwisu, bo każde kosztuje wywołanie AI.</p>
+<p><a class="cta" href="{FORMULARZ}">Otwórz formularz „Zbadaj news”</a></p>
+<p class="note">Na komputerze: <code>python3 badaj.py</code> i link, albo <code>pbpaste | python3 badaj.py --tekst -</code>, gdy strona ma paywall.</p>
+</section>
+
+<section class="block">
+<h2>Co dostaniesz</h2>
+<div class="cards">
+  <div class="card"><h3>Źródło i jego ocena</h3><p>Kto opublikował news i jaki ma wynik rzetelności w naszej bazie.</p></div>
+  <div class="card"><h3>Fakty osobno, opinie osobno</h3><p>Każde sprawdzalne twierdzenie w jednym zdaniu. Oceny i prognozy odkładamy na bok, ale je pokazujemy.</p></div>
+  <div class="card"><h3>Kto jeszcze to podaje</h3><p>✅ potwierdzone (źródło 80+ i drugie, niezależne, 60+), 🟡 podają też inne media, 🟠 tylko ten sam właściciel albo przedruk, ⚪ tylko w tym artykule.</p></div>
+  <div class="card"><h3>Sprzeczności</h3><p>Gdy inne media podają inną liczbę, datę albo przebieg, widzisz obie wersje.</p></div>
+</div>
+<p class="note">Status liczy kod według reguły z metodologii, nie AI. Mówi, kto jeszcze podaje fakt, a nie wyrokuje, czy to prawda. Gdy tekst to sama opinia, tani filtr kończy badanie od razu.</p>
+</section>
+</div>
