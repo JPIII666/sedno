@@ -224,7 +224,11 @@ td.w{font:600 0.875rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
   .story{padding:20px}
 }
 @media (max-width:32.5em){
-  .top .wrap{gap:12px}.tabs a{padding:6px 8px;font-size:0.8125rem}.logo{font-size:1.125rem}.logo svg{width:24px;height:24px}
+  /* Menu na telefonie: logo w pierwszym rzędzie, zakładki pod nim na całą szerokość */
+  .top .wrap{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px}
+  .logo{font-size:1.125rem}.logo svg{width:24px;height:24px}
+  .tabs{flex:1 1 100%;margin-left:0;gap:2px;padding:3px;background:var(--surface-2);border-radius:999px}
+  .tabs a{flex:1 1 auto;text-align:center;white-space:nowrap;padding:7px 6px;font-size:0.8125rem}
 }
 
 /* Dostępność */
