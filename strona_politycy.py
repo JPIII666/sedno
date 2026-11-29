@@ -165,7 +165,7 @@ def tresc():
              f'<div class="stat"><b>{etapy["odrzucony_filtr"]}</b><span>odpadło w filtrze</span><small>bez AI, koszt 0</small></div>'
              f'<div class="stat"><b>{etapy["bez_faktow"]}</b><span>bez faktów wg AI</span><small>tylko krótka odpowiedź taniego modelu</small></div>'
              f'<div class="stat"><b>{etapy["z_faktami"]}</b><span>z faktami</span><small>{faktow} faktów do sprawdzenia</small></div></div>')
-    jak = ('<section class="block"><h2>Jak sprawdzamy</h2><p>Większość wpisów to opinie, apele i podziękowania. Odsiewamy je jak najtaniej, '
+    jak = ('<section class="block" id="jak"><h2>Jak sprawdzamy</h2><p>Większość wpisów to opinie, apele i podziękowania. Odsiewamy je jak najtaniej, '
            'zanim cokolwiek trafi do droższych kroków.</p>' + lejek + '<ol class="steps">'
            '<li><div><b>Filtr bez AI.</b> Odpada podanie dalej, sam link, kilka słów i wpis bez liczb, dat, nazw instytucji, '
            'ustaw, głosowań ani słów typu „wzrósł” czy „najwyższy”.</div></li>'
@@ -205,7 +205,7 @@ def tresc():
                        f'<td><span class="pol-score {_poziom(r["wynik"])}">{num}</span></td>'
                        f'<td class="w">{r["faktow"]}<small>z {r["wpisow"]} wpisów</small></td><td>{_rozklad(r["werdykty"])}</td></tr>'))
     legenda = "".join(f'<span class="vk"><i class="v-{k}" aria-hidden="true"></i>{n}</span>' for k, n in P.NAZWY_WERDYKTOW.items())
-    tab_wyn = ('<section class="block"><h2>Wyniki</h2><p>Kolejność według wyniku. To nie jest ranking partii: wyników klubów nie liczymy.</p>'
+    tab_wyn = ('<section class="block" id="wyniki"><h2>Wyniki</h2><p>Kolejność według wyniku. To nie jest ranking partii: wyników klubów nie liczymy.</p>'
                '<div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap-wyniki"><table class="pol-table">'
                '<caption id="cap-wyniki" class="vh">Wyniki polityków według rzetelności wypowiedzi</caption>'
                '<thead><tr><th scope="col">Polityk</th><th scope="col">Konto</th><th scope="col">Wynik</th>'
@@ -218,7 +218,7 @@ def tresc():
         f'<td class="w">{k["wpisow"]}</td><td class="w">{k["faktow"]}</td><td class="w">{_l(round(k["na_konto"], 2))}</td>'
         f'<td>{"<span class=\"pill p-rep\">rozjazd</span>" if k["rozjazd"] else ""}</td></tr>'
         for n, k in sorted(kluby.items()))
-    sym = ('<section class="block"><h2>Czy sprawdzamy wszystkich tak samo</h2>'
+    sym = ('<section class="block" id="symetria"><h2>Czy sprawdzamy wszystkich tak samo</h2>'
            f'<p>Ile ocenionych faktów przypada na jedno konto w każdym klubie. Gdy klub odstaje od mediany ({_l(round(mediana, 2))}) '
            f'ponad {_l(P.PROG_ROZJAZDU)} razy w górę lub w dół, oznaczamy rozjazd i losujemy do analizy tyle samo wpisów każdego polityka, aż się wyrówna.</p>'
            '<div class="tablewrap" tabindex="0" role="region" aria-labelledby="cap-symetria"><table>'
@@ -248,7 +248,7 @@ def tresc():
 
 def _baza(prawdziwi):
     if not prawdziwi:
-        return ('<section class="block"><h2>Baza kont</h2><p>Zbieramy konta X wszystkich posłów, senatorów i ministrów: listy osób z API Sejmu, '
+        return ('<section class="block" id="baza"><h2>Baza kont</h2><p>Zbieramy konta X wszystkich posłów, senatorów i ministrów: listy osób z API Sejmu, '
                 'strony Senatu i Wikidata, konta z Wikidata, a potem ręczne sprawdzenie każdego konta na oficjalnej stronie. '
                 'Baza pojawi się tu po pierwszym przebiegu.</p></section>')
     funkcje = {}
@@ -262,7 +262,7 @@ def _baza(prawdziwi):
                  f'<td class="why">{e(STATUSY.get(p["status_konta"], p["status_konta"]))}'
                  + (f' <a class="ev" href="{e(p["zrodlo_konta"])}" target="_blank" rel="noopener">źródło</a>' if p.get("zrodlo_konta") else "")
                  + '</td></tr>' for p in prawdziwi)
-    return ('<section class="block"><h2>Baza kont</h2>'
+    return ('<section class="block" id="baza"><h2>Baza kont</h2>'
             f'<div class="stat-row">{kafle}</div><p>Status konta: <b>potwierdzone</b> = sprawdzone ręcznie na oficjalnej stronie '
             'lub profilu z oznaczeniem urzędowym; <b>Wikidata</b> = dopasowane automatycznie, czeka na sprawdzenie.</p>'
             '<div class="toolbar"><label for="szukaj">Szukaj polityka lub klubu</label>'
@@ -273,7 +273,7 @@ def _baza(prawdziwi):
             f'<tbody>{rz}</tbody></table></div></section>')
 
 
-SKAD = ('<section class="block"><h2>Skąd bierzemy wpisy</h2><p>Płatnego API X nie używamy. Wpisy trafiają do nas za darmo:</p>'
+SKAD = ('<section class="block" id="skad"><h2>Skąd bierzemy wpisy</h2><p>Płatnego API X nie używamy. Wpisy trafiają do nas za darmo:</p>'
         '<ol class="steps"><li><div><b>Losowa próbka.</b> Co miesiąc tyle samo wpisów każdego polityka, zebranych w przeglądarce '
         'i wczytanych z pliku. Ziarno losowania publikujemy.</div></li>'
         '<li><div><b>Zgłoszenia.</b> Link do wpisu wystarczy: treść pobieramy przez publiczny podgląd wpisów X (oEmbed).</div></li>'

@@ -61,6 +61,11 @@ a{color:inherit}
 .tabs a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:0.875rem;padding:7px 12px;border-radius:999px}
 .tabs a:hover{background:var(--surface-2);color:var(--ink)}
 .tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+/* Przełącznik działów: Media i Politycy to osobne części serwisu, każda z własnym menu */
+.switch{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.switch a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:0.875rem;line-height:1.2;padding:6px 14px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.switch a:hover{color:var(--ink)}
+.switch a[aria-current]{background:var(--surface);color:var(--ink);font-weight:700;border-color:var(--ink-3)}
 
 /* Nagłówek strony */
 .intro{padding-block:36px 20px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
@@ -228,6 +233,8 @@ td.w{font:600 0.875rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
   /* Menu na telefonie: logo w pierwszym rzędzie, zakładki pod nim na całą szerokość */
   .top .wrap{flex-wrap:wrap;height:auto;gap:8px;padding-block:10px}
   .logo{font-size:1.125rem}.logo svg{width:24px;height:24px}
+  .switch{margin-left:auto}.switch a{padding:5px 12px;font-size:0.8125rem}
+  .block{scroll-margin-top:120px}
   .tabs{flex:1 1 100%;margin-left:0;gap:2px;padding:3px;background:var(--surface-2);border-radius:999px;
     overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
   .tabs::-webkit-scrollbar{display:none}
@@ -270,7 +277,8 @@ th[scope="row"]{font:500 0.875rem/1.45 var(--f-body);text-transform:none;letter-
 }
 /* Tryb wysokiego kontrastu (Windows): kolory zastępuje system, więc stan pokazujemy ramką */
 @media (forced-colors: active){
-  .pill,.score,.big-score,.grade,.ico,.chip,.tabs a,.story,.block,.notice,.tablewrap,.search{border:1px solid CanvasText}
+  .pill,.score,.big-score,.grade,.ico,.chip,.tabs a,.story,.block,.notice,.tablewrap,.search,.switch{border:1px solid CanvasText}
+  .switch a[aria-current]{outline:2px solid Highlight}
   .tabs a[aria-current]{outline:2px solid Highlight}
   .bar i{forced-color-adjust:none}
   .bar .b-ok{background:Highlight}.bar .b-rep{background:GrayText}.bar .b-dis{background:CanvasText}
@@ -414,16 +422,26 @@ def _historia(h, zrodla, wyrozniona, watpliwosci=None):
     return f'<article class="story">{glowa}{lista}{opinie}{media}</article>'
 
 
-def _strona(tytul, aktywna, tresc, wygenerowano):
-    zakladki = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == aktywna else ""}>{n}</a>'
-                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"), ("politycy.html", "Politycy"), ("odwolania.html", "Odwołania"), ("metodologia.html", "Metodologia")))
+MENU = {
+    "media": (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"),
+              ("odwolania.html", "Odwołania"), ("metodologia.html", "Metodologia")),
+    "politycy": (("politycy.html#jak", "Jak sprawdzamy"), ("politycy.html#wyniki", "Wyniki"), ("politycy.html#symetria", "Symetria"),
+                 ("politycy.html#baza", "Baza kont"), ("politycy.html#skad", "Skąd wpisy")),
+}
+DZIALY = (("media", "index.html", "Media"), ("politycy", "politycy.html", "Politycy"))
+
+
+def _strona(tytul, aktywna, tresc, wygenerowano, dzial="media"):
+    zakladki = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == aktywna else ""}>{n}</a>' for h, n in MENU[dzial])
+    przelacznik = "".join(f'<a href="{h}"{" aria-current=\"true\"" if d == dzial else ""}>{n}</a>' for d, h, n in DZIALY)
+    menu_nazwa = "Politycy" if dzial == "politycy" else "Media"
     return f"""<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="text-scale" content="scale">
 <title>{e(tytul)}</title>
 {_FONTY[0]}<style>{CSS}</style></head><body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
-<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="{NAZWA}, strona główna">{LOGO}<span>{NAZWA}</span></a><nav class="tabs" aria-label="Główna">{zakladki}</nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="{NAZWA}, strona główna">{LOGO}<span>{NAZWA}</span></a><nav class="switch" aria-label="Dział serwisu">{przelacznik}</nav><nav class="tabs" aria-label="{menu_nazwa}">{zakladki}</nav></div></header>
 <main class="wrap" id="tresc" tabindex="-1">{tresc}</main>
 <footer><div class="wrap"><span>Zaktualizowano {wygenerowano}. Prototyp.</span>
 <span>Fakty wyciąga model AI ({e(U.MODEL)}). O statusie decyduje jawna reguła, nie AI.</span></div></footer>
@@ -497,7 +515,7 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
 
     with open(os.path.join(U.KATALOG_STRONY, "politycy.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"Politycy na X – {NAZWA}", "politycy.html",
-                        f'<style>{strona_rada.CSS}</style>' + strona_politycy.tresc(), teraz))
+                        f'<style>{strona_rada.CSS}</style>' + strona_politycy.tresc(), teraz, dzial="politycy"))
 
     with open(os.path.join(U.KATALOG, "tresci", "metodologia.html"), encoding="utf-8") as f:
         tresc = f.read()
