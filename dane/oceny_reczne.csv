@@ -1,1 +1,121 @@
 id,kryterium,ocena,link,uwagi
+PL001,wlasciciel,0.5,,"Wydawca PAP S.A. w likwidacji, KRS 0000067663; Skarb Państwa nie jest wskazany na stronie"
+PL001,finansowanie,brak,,Nie sprawdzono w próbnej ocenie
+PL001,redakcja,1,,"Naczelny Wojciech Tumidalski, kontakty redakcji (Kontakt)"
+PL001,autorzy,1,,20 z 20 depesz z podpisem „(PAP)” i inicjałami
+PL001,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL001,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL001,opinie,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Neutralne tytuły, opinie ekspertów przypisane w tytule, źródła w leadach (dział Kraj)"
+PL001,zrodla_pierwotne,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Neutralne tytuły, opinie ekspertów przypisane w tytule, źródła w leadach (dział Kraj)"
+PL001,tytuly,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Neutralne tytuły, opinie ekspertów przypisane w tytule, źródła w leadach (dział Kraj)"
+PL001,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL001,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL001,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL004,wlasciciel,1,,Jedyny akcjonariusz: Skarb Państwa (Informacje o nadawcy)
+PL004,finansowanie,1,,Lista dotacji z kwotami i datami umów (Informacje o nadawcy)
+PL004,redakcja,0.5,,"Jest kontakt do redakcji, brak redaktora naczelnego"
+PL004,autorzy,0,,"Artykuły podpisane inicjałami lub pseudonimem, bez imienia i nazwiska"
+PL004,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL004,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL004,opinie,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Opinia eksperta jako teza w tytule, tytuły-zajawki („Rząd ma na to pomysł”)"
+PL004,zrodla_pierwotne,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Opinia eksperta jako teza w tytule, tytuły-zajawki („Rząd ma na to pomysł”)"
+PL004,tytuly,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Opinia eksperta jako teza w tytule, tytuły-zajawki („Rząd ma na to pomysł”)"
+PL004,fact_checki,0.5,,"Demagog, 15.09.2026: redakcja pokazała zdjęcie drona wygenerowane przez AI"
+PL004,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL004,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL007,wlasciciel,0.5,,"Wydawca TVN S.A. na stronie kontaktu; właściciel ostateczny w PDF, którego nie odczytano"
+PL007,finansowanie,brak,,Nie sprawdzono w próbnej ocenie
+PL007,redakcja,0.5,,"Adres i e-mail redakcji, brak redaktora naczelnego"
+PL007,autorzy,1,,9 z 9 artykułów informacyjnych z nazwiskiem
+PL007,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL007,korekty,brak,,"Nie znaleziono jawnej polityki korekt (sprostowania publikowane jako osobne teksty, np. 28.03.2025)"
+PL007,opinie,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Ocena w tytule newsa bez przypisania: „Prezydent zwleka z decyzjami…”"
+PL007,zrodla_pierwotne,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Ocena w tytule newsa bez przypisania: „Prezydent zwleka z decyzjami…”"
+PL007,tytuly,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Ocena w tytule newsa bez przypisania: „Prezydent zwleka z decyzjami…”"
+PL007,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL007,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL007,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL008,wlasciciel,0.5,,"Telewizja Polsat Sp. z o.o. na stronie Kontakt, bez właściciela ostatecznego"
+PL008,finansowanie,brak,,Nie sprawdzono w próbnej ocenie
+PL008,redakcja,0.5,,"Adres i e-maile redakcji, brak redaktora naczelnego"
+PL008,autorzy,0.5,,"16 z 20 artykułów z nazwiskiem, 4 jako „Polsat News”"
+PL008,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL008,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL008,opinie,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Przymiotniki oceniające w newsach („Unikatowa inicjatywa…”), zajawki"
+PL008,zrodla_pierwotne,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Przymiotniki oceniające w newsach („Unikatowa inicjatywa…”), zajawki"
+PL008,tytuly,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Przymiotniki oceniające w newsach („Unikatowa inicjatywa…”), zajawki"
+PL008,fact_checki,0.5,,"Demagog, 15.09.2026: redakcja pokazała zdjęcie drona wygenerowane przez AI"
+PL008,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL008,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL019,wlasciciel,0.5,,"Ringier Axel Springer Polska na stronie O nas, bez KRS"
+PL019,finansowanie,brak,,Nie sprawdzono w próbnej ocenie
+PL019,redakcja,brak,,Nie sprawdzono w próbnej ocenie
+PL019,autorzy,1,,15 z 15 artykułów z nazwiskiem autora (część razem z PAP)
+PL019,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL019,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL019,opinie,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Oceny tylko w cudzysłowie jako cytat, zleceniodawca sondażu podany (Kraj)"
+PL019,zrodla_pierwotne,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Oceny tylko w cudzysłowie jako cytat, zleceniodawca sondażu podany (Kraj)"
+PL019,tytuly,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Oceny tylko w cudzysłowie jako cytat, zleceniodawca sondażu podany (Kraj)"
+PL019,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL019,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL019,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL026,wlasciciel,0.5,,"Agora S.A. wskazana tylko w linku do polityki prywatności, bez KRS i właściciela ostatecznego"
+PL026,finansowanie,0.5,,"Opisany model subskrypcyjny (O nas), bez struktury przychodów"
+PL026,redakcja,0.5,,"Formularz do redakcji, brak naczelnego na stronie O nas"
+PL026,autorzy,brak,,Nie sprawdzono w próbnej ocenie
+PL026,sponsorowane,1,,Oznaczenie „Materiał promocyjny” na tekście i w zapowiedziach
+PL026,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL026,opinie,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Osobny dział Opinie, rzeczowe leady; część tekstów na źródłach nieoficjalnych"
+PL026,zrodla_pierwotne,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Osobny dział Opinie, rzeczowe leady; część tekstów na źródłach nieoficjalnych"
+PL026,tytuly,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Osobny dział Opinie, rzeczowe leady; część tekstów na źródłach nieoficjalnych"
+PL026,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL026,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL026,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL027,wlasciciel,0.5,,"Wydawca Gremi Media SA, KRS 0000660475; właściciela ostatecznego nie sprawdzono"
+PL027,finansowanie,brak,,Nie sprawdzono w próbnej ocenie
+PL027,redakcja,1,,"Naczelny Paweł Kapusta, adres redakcji (Kontakt)"
+PL027,autorzy,1,,Wszystkie odczytane artykuły z nazwiskiem (próbka 9)
+PL027,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL027,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL027,opinie,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Rzeczowe leady, ale np. „Tusk postawi liderom PSL i Lewicy ultimatum” podaje przewidywanie jak fakt"
+PL027,zrodla_pierwotne,1,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Rzeczowe leady, ale np. „Tusk postawi liderom PSL i Lewicy ultimatum” podaje przewidywanie jak fakt"
+PL027,tytuly,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Rzeczowe leady, ale np. „Tusk postawi liderom PSL i Lewicy ultimatum” podaje przewidywanie jak fakt"
+PL027,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL027,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL027,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL037,wlasciciel,0.5,,"Wydawca Fratria S.A., KRS 0001236111, bez właściciela ostatecznego"
+PL037,finansowanie,brak,,Nie sprawdzono w próbnej ocenie
+PL037,redakcja,1,,"Naczelny Łukasz Wróblewski (Redaktorzy), adres i e-mail (Kontakt)"
+PL037,autorzy,0,,15 z 15 artykułów podpisanych „Zespół wPolityce.pl”
+PL037,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL037,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL037,opinie,0,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Oceny w tytułach („Absurdalny apel do prezydenta”) i zajawki w dziale Polityka"
+PL037,zrodla_pierwotne,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Oceny w tytułach („Absurdalny apel do prezydenta”) i zajawki w dziale Polityka"
+PL037,tytuly,0,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Oceny w tytułach („Absurdalny apel do prezydenta”) i zajawki w dziale Polityka"
+PL037,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL037,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL037,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL052,wlasciciel,1,,"Fundacja OKO, KRS 0000620036 (strona O nas)"
+PL052,finansowanie,1,,"Sprawozdania 2016–2023, wpłaty czytelników (Wesprzyj)"
+PL052,redakcja,1,,"Naczelna Magdalena Chrzczonowicz (O nas), adres (Kontakt)"
+PL052,autorzy,1,,16 z 17 artykułów z imieniem i nazwiskiem
+PL052,sponsorowane,1,,"Zakaz materiałów sponsorowanych w zasadach etyki, brak takich w próbce"
+PL052,korekty,0.5,,"Jest polityka korekty z datą, ale nie znaleziono opublikowanej korekty"
+PL052,opinie,0.5,,"Zasada jest, ale np. tekst o miasteczku pod TK ma ocenę w tytule bez etykiety"
+PL052,zrodla_pierwotne,0.5,,"Depesze z linkami do źródeł, część tez w leadach bez źródła"
+PL052,tytuly,0.5,,2 z 10 tytułów upraszcza treść
+PL052,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL052,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL052,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"
+PL065,wlasciciel,1,,"Polska Press Sp. z o.o., 100% Orlen S.A., KRS 0000002408 (O nas)"
+PL065,finansowanie,brak,,Nie sprawdzono w próbnej ocenie
+PL065,redakcja,0.5,,"Skład redakcji z e-mailami, nie potwierdzono naczelnego"
+PL065,autorzy,0,,"6 z 9 pozycji z nazwiskiem, 3 jako „red.”"
+PL065,sponsorowane,brak,,Nie sprawdzono w próbnej ocenie
+PL065,korekty,brak,,Nie znaleziono jawnej polityki korekt
+PL065,opinie,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Dużo lifestyle’u i zajawek, emocjonalne tytuły („Trzymamy kciuki!”)"
+PL065,zrodla_pierwotne,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Dużo lifestyle’u i zajawek, emocjonalne tytuły („Trzymamy kciuki!”)"
+PL065,tytuly,0.5,,"Próbka 6–10 tytułów z leadami, 28.11.2026: Dużo lifestyle’u i zajawek, emocjonalne tytuły („Trzymamy kciuki!”)"
+PL065,fact_checki,1,,"Demagog i FakeNews.pl, 28.11.2024–28.11.2026: brak twierdzeń redakcji ocenionych jako fałsz. Uwaga: fact-checkerzy rzadko sprawdzają same redakcje."
+PL065,zgodnosc,brak,,Jeszcze nie liczymy: potrzeba kilku tygodni historii na tej stronie
+PL065,orzeczenia,brak,,"SAOS anonimizuje nazwy wydawców, wyszukiwanie zawodne; brak wyników w 24 miesiącach"

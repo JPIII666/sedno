@@ -45,6 +45,24 @@ Protokoły obrad zapisują się w `dane/rada/` i pojawiają się na stronie po n
 Plik do porównania (`dane/oceny_reczne.csv`) ma kolumny `id,kryterium,ocena,link,uwagi`;
 klucze kryteriów są w `kryteria.py`, a ocena to `1`, `0,5`, `0` albo `brak`.
 
+## Odwołania i wątpliwości (GitHub Issues, za darmo)
+
+Media i czytelnicy zgłaszają odwołania od ocen i wątpliwości co do faktów przez dwa formularze
+w zakładce **Issues** (`.github/ISSUE_TEMPLATE/`). Zasady są w metodologii, sekcja „Odwołania i zgłoszenia”.
+
+1. **Przyjęcie (automat).** Workflow `zgloszenia.yml` sprawdza link do dowodu, nadaje numer (np. `ODW-2026-007`)
+   i termin (fakt 7 dni, ocena 30 dni), dodaje etykiety. Zgłoszenie bez dowodu zamyka sam.
+2. **Rada.** Na razie uruchamiasz ją ręcznie (`python rada.py <id>`), bo bez klucza API nie działa.
+   Możesz dodać etykietę `u-rady`.
+3. **Twoja decyzja.** Komentarz zaczynający się od `DECYZJA:` (opcjonalnie linia `Wynik: 62,5 -> 67,5`)
+   i jedna etykieta: `uwzglednione`, `czesciowo` albo `odrzucone`. Potem zamknij zgłoszenie.
+   Zmienioną ocenę wpisujesz jak zwykle w `dane/oceny.csv`.
+4. **Rejestr.** Przy każdym budowaniu strony `zgloszenia.py pobierz` ściąga zgłoszenia, a zakładka „Odwołania”
+   pokazuje wszystkie, także odrzucone. Otwarta wątpliwość dodaje znacznik przy fakcie.
+
+Inne etykiety do ręcznego użycia: `duplikat`, `niezgodne`, `redakcja-potwierdzona` (gdy redakcja potwierdzi się mailem).
+Terminy, limity i adres mailowy są w `ustawienia.py`. Testy: `python test_zgloszenia.py`.
+
 ## Uruchomienie na komputerze
 
 ```bash

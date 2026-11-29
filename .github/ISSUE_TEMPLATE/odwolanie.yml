@@ -1,0 +1,69 @@
+# Formularz odwołania od oceny źródła. Zasady: tresci/metodologia.html, sekcja "Odwołania i zgłoszenia".
+name: Odwołanie od oceny źródła
+description: Uważasz, że jedno z 12 kryteriów oceny źródła jest źle ocenione. Decyzja w 30 dni.
+title: "[Odwołanie] "
+labels: ["zgloszenie", "odwolanie"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Odwołanie dotyczy **jednego kryterium** i musi mieć **link do publicznego dowodu**. Bez linku zgłoszenie zamknie się samo.
+        Argumenty o poglądach lub linii politycznej medium nie wpływają na ocenę: oceniamy pracę z faktami.
+        Zgłoszenie jest publiczne, a Twój login GitHub jest widoczny w tym zgłoszeniu (w rejestrze na stronie już nie).
+  - type: input
+    id: zrodlo
+    attributes:
+      label: Źródło
+      description: Nazwa medium (albo jego numer z bazy, np. PL001).
+    validations:
+      required: true
+  - type: dropdown
+    id: kryterium
+    attributes:
+      label: Kryterium
+      description: Którego kryterium dotyczy odwołanie? Jedno odwołanie = jedno kryterium.
+      options:
+        - Właściciel ujawniony
+        - Źródła finansowania
+        - Redakcja i kontakt
+        - Autorzy podpisani
+        - Oznaczanie treści sponsorowanych
+        - Polityka korekt
+        - Oddzielanie newsów od opinii
+        - Cytowanie źródeł pierwotnych
+        - Tytuł zgodny z treścią
+        - Wyniki niezależnych fact-checków
+        - Zgodność z innymi źródłami
+        - Orzeczenia o nierzetelności
+    validations:
+      required: true
+  - type: textarea
+    id: co
+    attributes:
+      label: Co jest źle i jaka ocena byłaby właściwa
+      description: Np. „Polityka korekt ma 0, a redakcja publikuje sprostowania z datą od marca 2026, więc powinno być 1”.
+    validations:
+      required: true
+  - type: input
+    id: dowod
+    attributes:
+      label: Link do dowodu
+      description: Publiczny link (artykuł, sprostowanie, KRS, werdykt fact-checkera, orzeczenie). Zrzut ekranu tylko przez archive.org.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: dodatkowe
+    attributes:
+      label: Dodatkowe dowody (opcjonalnie)
+      description: Kolejne linki, po jednym w linii.
+  - type: dropdown
+    id: kim
+    attributes:
+      label: Kim jesteś?
+      options:
+        - Czytelnik
+        - Redakcja ocenianego medium
+        - Inna redakcja lub fact-checker
+    validations:
+      required: true
