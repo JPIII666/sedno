@@ -4,3 +4,4 @@ site/
 dane/artykuly.json
 dane/rada/*.na_sucho.json
 dane/zgloszenia.json
+dane/badania/

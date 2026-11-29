@@ -1,0 +1,21 @@
+# Formularz "Zbadaj news". Działa tylko dla właściciela repozytorium (workflow badanie.yml), bo kosztuje wywołanie AI.
+name: Zbadaj news
+description: Wklej link albo tekst newsa. Sedno rozłoży go na fakty i opinie i poszuka go w innych mediach.
+title: "[Badanie] "
+labels: ["badanie"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wynik pojawi się w komentarzu po ok. 1–2 minutach. Podaj link, tekst albo jedno i drugie
+        (tekst przydaje się, gdy strona ma paywall). Badanie uruchamia się tylko dla właściciela repozytorium.
+  - type: input
+    id: link
+    attributes:
+      label: Link do newsa
+      placeholder: https://
+  - type: textarea
+    id: tekst
+    attributes:
+      label: Tekst newsa (opcjonalnie)
+      description: Pierwsza linia to tytuł. Wklej, gdy link nie wystarczy.
