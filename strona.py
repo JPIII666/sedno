@@ -8,6 +8,7 @@ import html
 import os
 from zoneinfo import ZoneInfo
 
+import strona_politycy
 import strona_rada
 import strona_zrodlo
 import ustawienia as U
@@ -52,10 +53,11 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);
   -webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:24px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--f-head);letter-spacing:-.02em}
+.logo{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--f-head);letter-spacing:-.02em}
 .logo svg{width:28px;height:28px}
-.tabs{display:flex;gap:4px;margin-left:auto}
-.tabs a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:14px;padding:7px 12px;border-radius:999px}
+.tabs{display:flex;gap:4px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{white-space:nowrap;flex:none;text-decoration:none;color:var(--ink-2);font-weight:500;font-size:14px;padding:7px 12px;border-radius:999px}
 .tabs a:hover{background:var(--surface-2);color:var(--ink)}
 .tabs a[aria-current]{background:var(--ink);color:var(--bg)}
 
@@ -242,8 +244,8 @@ JS = """<script>
   });
   var q=document.getElementById('szukaj');
   if(q)q.addEventListener('input',function(){
-    var v=q.value.toLowerCase();
-    document.querySelectorAll('tbody tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0});
+    var v=q.value.toLowerCase(),root=q.closest('.block')||document;
+    root.querySelectorAll('tbody tr').forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0});
   });
 })();
 </script>"""
@@ -333,7 +335,7 @@ def _historia(h, zrodla, wyrozniona):
 
 def _strona(tytul, aktywna, tresc, wygenerowano):
     zakladki = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == aktywna else ""}>{n}</a>'
-                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"), ("metodologia.html", "Metodologia")))
+                       for h, n in (("index.html", "Historie"), ("zrodla.html", "Źródła"), ("rada.html", "Rada"), ("politycy.html", "Politycy"), ("metodologia.html", "Metodologia")))
     return f"""<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e(tytul)}</title>
 {FONTY}<style>{CSS}</style></head><body>
@@ -399,6 +401,10 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
 
     with open(os.path.join(U.KATALOG_STRONY, "rada.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"{NAZWA} – rada nadzorcza", "rada.html", strona_rada.tresc(), teraz))
+
+    with open(os.path.join(U.KATALOG_STRONY, "politycy.html"), "w", encoding="utf-8") as f:
+        f.write(_strona(f"{NAZWA} – politycy na X", "politycy.html",
+                        f'<style>{strona_rada.CSS}</style>' + strona_politycy.tresc(), teraz))
 
     with open(os.path.join(U.KATALOG, "tresci", "metodologia.html"), encoding="utf-8") as f:
         tresc = f.read()

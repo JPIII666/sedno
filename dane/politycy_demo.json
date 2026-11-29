@@ -1,0 +1,341 @@
+{
+ "opis": "Fikcyjni politycy i wpisy do pokazania reguł. Nie są to prawdziwe osoby ani prawdziwe werdykty.",
+ "politycy": [
+  {
+   "id": "demo-1",
+   "imie_nazwisko": "Anna Przykładowa",
+   "funkcja": "posel",
+   "klub": "Klub Alfa",
+   "okreg": "Okręg 1",
+   "konto_x": "anna_przyklad",
+   "zrodlo_konta": "https://www.sejm.gov.pl/",
+   "status_konta": "potwierdzone",
+   "data_sprawdzenia": "2026-11-29",
+   "zrodlo_danych": "",
+   "uwagi": "postać fikcyjna"
+  },
+  {
+   "id": "demo-2",
+   "imie_nazwisko": "Bartosz Wzorcowy",
+   "funkcja": "senator",
+   "klub": "Klub Beta",
+   "okreg": "Okręg 2",
+   "konto_x": "b_wzorcowy",
+   "zrodlo_konta": "https://www.senat.gov.pl/",
+   "status_konta": "wikidata",
+   "data_sprawdzenia": "2026-11-29",
+   "zrodlo_danych": "",
+   "uwagi": "postać fikcyjna"
+  },
+  {
+   "id": "demo-3",
+   "imie_nazwisko": "Celina Testowa",
+   "funkcja": "minister",
+   "klub": "Klub Gamma",
+   "okreg": "",
+   "konto_x": "celina_testowa",
+   "zrodlo_konta": "https://www.gov.pl/",
+   "status_konta": "potwierdzone",
+   "data_sprawdzenia": "2026-11-29",
+   "zrodlo_danych": "",
+   "uwagi": "postać fikcyjna"
+  },
+  {
+   "id": "demo-4",
+   "imie_nazwisko": "Dariusz Próbny",
+   "funkcja": "posel",
+   "klub": "Klub Alfa",
+   "okreg": "Okręg 3",
+   "konto_x": "",
+   "zrodlo_konta": "",
+   "status_konta": "brak",
+   "data_sprawdzenia": "2026-11-29",
+   "zrodlo_danych": "",
+   "uwagi": "postać fikcyjna"
+  },
+  {
+   "id": "demo-5",
+   "imie_nazwisko": "Ewa Modelowa",
+   "funkcja": "posel",
+   "klub": "Klub Beta",
+   "okreg": "Okręg 4",
+   "konto_x": "ewa_modelowa",
+   "zrodlo_konta": "https://www.wikidata.org/",
+   "status_konta": "wikidata_po_nazwisku",
+   "data_sprawdzenia": "2026-11-29",
+   "zrodlo_danych": "",
+   "uwagi": "postać fikcyjna"
+  }
+ ],
+ "wpisy": [
+  {
+   "url": "",
+   "polityk": "demo-1",
+   "data": "2026-11-20",
+   "tekst": "Bezrobocie spadło w tym roku do 4,8%. To zasługa naszej polityki.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Stopa bezrobocia rejestrowanego wyniosła w 2026 r. 4,8%.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "GUS",
+     "werdykt": "czesciowa_prawda",
+     "dowod_url": "https://stat.gov.pl/",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    },
+    {
+     "tresc": "Spadek bezrobocia wynika z polityki rządu.",
+     "typ": "opinia",
+     "gdzie_sprawdzic": "",
+     "werdykt": "",
+     "dowod_url": "",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-1",
+   "data": "2026-09-02",
+   "tekst": "Ustawa weszła w życie 1 września. Każda szkoła dostała 50 tys. zł.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Ustawa weszła w życie 1 września 2026 r.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "ISAP",
+     "werdykt": "prawda",
+     "dowod_url": "https://isap.sejm.gov.pl/",
+     "kto": "redakcja",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    },
+    {
+     "tresc": "Każda szkoła otrzymała 50 tys. zł.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "Demagog",
+     "werdykt": "manipulacja",
+     "dowod_url": "https://demagog.org.pl/",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-1",
+   "data": "2026-05-14",
+   "tekst": "Sejm przyjął projekt 412 głosami.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Sejm przyjął projekt 412 głosami.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "głosowania Sejmu",
+     "werdykt": "prawda",
+     "dowod_url": "https://www.sejm.gov.pl/",
+     "kto": "redakcja",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-1",
+   "data": "2025-12-01",
+   "tekst": "Inflacja jest najniższa od 10 lat. Za rok będzie jeszcze niższa.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Inflacja jest najniższa od 10 lat.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "GUS",
+     "werdykt": "prawda",
+     "dowod_url": "https://stat.gov.pl/",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    },
+    {
+     "tresc": "Za rok inflacja będzie niższa.",
+     "typ": "prognoza",
+     "gdzie_sprawdzic": "",
+     "werdykt": "",
+     "dowod_url": "",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-2",
+   "data": "2026-11-10",
+   "tekst": "Rząd wydał na reklamy 300 mln zł. Zbudujemy 100 tys. mieszkań.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Rząd wydał na kampanie informacyjne 300 mln zł w 2026 r.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "Konkret24",
+     "werdykt": "falsz",
+     "dowod_url": "https://konkret24.tvn24.pl/",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": "https://x.com/"
+    },
+    {
+     "tresc": "Zbudujemy 100 tys. mieszkań.",
+     "typ": "obietnica",
+     "gdzie_sprawdzic": "",
+     "werdykt": "",
+     "dowod_url": "",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-2",
+   "data": "2026-08-21",
+   "tekst": "Polska ma najwyższe PKB na mieszkańca w regionie.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Polska ma najwyższe PKB na mieszkańca wśród państw regionu.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "Demagog / Eurostat",
+     "werdykt": "falsz",
+     "dowod_url": "https://demagog.org.pl/",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-2",
+   "data": "2026-06-03",
+   "tekst": "Liczba urodzeń spadła o 6%. Mówiłem to od lat.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Liczba urodzeń w 2025 r. spadła o 6% rok do roku.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "GUS",
+     "werdykt": "prawda",
+     "dowod_url": "https://stat.gov.pl/",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    },
+    {
+     "tresc": "Autor ostrzegał przed tym od lat.",
+     "typ": "niesprawdzalne",
+     "gdzie_sprawdzic": "",
+     "werdykt": "",
+     "dowod_url": "",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-2",
+   "data": "2026-03-11",
+   "tekst": "Projekt czeka w Senacie od 3 miesięcy.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Projekt czeka w Senacie od trzech miesięcy.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "Senat",
+     "werdykt": "prawda",
+     "dowod_url": "https://www.senat.gov.pl/",
+     "kto": "redakcja",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-2",
+   "data": "2026-01-15",
+   "tekst": "Dług publiczny przekroczył 60% PKB.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Dług publiczny przekroczył 60% PKB.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "Eurostat",
+     "werdykt": "czesciowa_prawda",
+     "dowod_url": "https://ec.europa.eu/eurostat",
+     "kto": "redakcja",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-3",
+   "data": "2026-11-25",
+   "tekst": "Kolejki do specjalistów skróciły się o 20%. Wszyscy to widzą.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Średni czas oczekiwania na specjalistę skrócił się o 20%.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "NFZ",
+     "werdykt": "prawda",
+     "dowod_url": "https://www.portalwiadomosci.example/",
+     "kto": "redakcja",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    },
+    {
+     "tresc": "Wszyscy widzą poprawę.",
+     "typ": "opinia",
+     "gdzie_sprawdzic": "",
+     "werdykt": "",
+     "dowod_url": "",
+     "kto": "fact_checker",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  },
+  {
+   "url": "",
+   "polityk": "demo-3",
+   "data": "2026-10-30",
+   "tekst": "Wydaliśmy na obronność 4,7% PKB.",
+   "zrodlo_wpisu": "demo",
+   "twierdzenia": [
+    {
+     "tresc": "Wydatki na obronność wyniosły 4,7% PKB.",
+     "typ": "fakt",
+     "gdzie_sprawdzic": "budżet MON",
+     "werdykt": "prawda",
+     "dowod_url": "https://www.gov.pl/",
+     "kto": "ai",
+     "zatwierdzil": "",
+     "sprostowanie_url": ""
+    }
+   ]
+  }
+ ]
+}
