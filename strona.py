@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import strona_odwolania
 import strona_politycy
 import strona_rada
+import strona_zbadaj
 import strona_zrodlo
 import ustawienia as U
 import zasoby
@@ -61,8 +62,6 @@ a{color:inherit}
 .tabs a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:0.875rem;padding:7px 12px;border-radius:999px}
 .tabs a:hover{background:var(--surface-2);color:var(--ink)}
 .tabs a[aria-current]{background:var(--ink);color:var(--bg)}
-.cta{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid transparent}
-.cta:hover{opacity:.9;text-decoration:underline}
 /* Przełącznik działów: Media i Politycy to osobne części serwisu, każda z własnym menu */
 .switch{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .switch a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:0.875rem;line-height:1.2;padding:6px 14px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
@@ -524,10 +523,8 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
     with open(os.path.join(U.KATALOG_STRONY, "metodologia.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"Metodologia – {NAZWA}", "metodologia.html", tresc, teraz))
 
-    with open(os.path.join(U.KATALOG, "tresci", "zbadaj.html"), encoding="utf-8") as f:
-        tresc = f.read().replace("{FORMULARZ}", f"https://github.com/{U.REPO}/issues/new?template=badanie.yml&amp;title=%5BBadanie%5D+")
     with open(os.path.join(U.KATALOG_STRONY, "zbadaj.html"), "w", encoding="utf-8") as f:
-        f.write(_strona(f"Zbadaj news – {NAZWA}", "zbadaj.html", tresc, teraz))
+        f.write(_strona(f"Zbadaj news – {NAZWA}", "zbadaj.html", strona_zbadaj.tresc(IKONY), teraz))
 
     # Podstrona każdego źródła (ocena kryterium po kryterium)
     import csv
