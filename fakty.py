@@ -98,16 +98,16 @@ SCHEMAT = {
 MODELE_Z_FALLBACK = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-opus-5")
 
 
-def _zapytaj_ai(klient, historia, zrodla):
+def _zapytaj_ai(klient, historia, zrodla, system=SYSTEM):
     teksty = []
     for nr, a in enumerate(historia["artykuly"], 1):
         z = zrodla[a["zrodlo_id"]]
-        tresc = a.get("tresc") or a["lead"]
+        tresc = a.get("tresc") or a.get("lead") or "(tylko tytuł)"
         teksty.append(f"[Artykuł {nr}] Źródło: {z['nazwa']}\nTytuł: {a['tytul']}\nTreść: {tresc}")
     parametry = dict(
         model=U.MODEL,
         max_tokens=16000,
-        system=SYSTEM,
+        system=system,
         messages=[{"role": "user", "content": "\n\n".join(teksty)}],
         output_config={"effort": U.WYSILEK, "format": {"type": "json_schema", "schema": SCHEMAT}},
     )

@@ -1,0 +1,29 @@
+# Bada news z formularza "Zbadaj news" i odpisuje raportem w komentarzu.
+# Tylko dla właściciela repozytorium: każde badanie to jedno wywołanie AI (koszt).
+# Bez klucza ANTHROPIC_API_KEY raport pokazuje tylko źródło i podobne artykuły (za darmo).
+name: Zbadaj news
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  badaj:
+    if: contains(github.event.issue.labels.*.name, 'badanie') && github.event.issue.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Badanie i komentarz
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python badaj_issue.py

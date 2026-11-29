@@ -43,6 +43,31 @@ Protokoły obrad zapisują się w `dane/rada/` i pojawiają się na stronie po n
 Plik do porównania (`dane/oceny_reczne.csv`) ma kolumny `id,kryterium,ocena,link,uwagi`;
 klucze kryteriów są w `kryteria.py`, a ocena to `1`, `0,5`, `0` albo `brak`.
 
+## Zbadaj news (wklejasz link albo tekst)
+
+`badaj.py` bada jeden news: rozpoznaje źródło i jego ocenę, szuka tej samej historii w innych mediach
+(nasze kanały RSS z ostatnich 36 h i Google News), a AI rozkłada news na twierdzenia i opinie.
+Najpierw tani filtr (Haiku, `FILTR_MODEL`) sprawdza, czy w tekście w ogóle jest fakt do sprawdzenia.
+Gdy to sama opinia, droższy model nie jest wywoływany.
+Jak na stronie głównej, **status liczy kod, nie AI**: ✅ potwierdzone (źródło 80+ i drugie, niezależne, 60+),
+🟡 podają też inne niezależne media, 🟠 tylko ten sam właściciel albo przedruk, ⚪ tylko w tym artykule.
+
+Najprościej: **Issues → New issue → „Zbadaj news”**, wklej link albo tekst. Po 1–2 minutach raport pojawi się
+w komentarzu (workflow `badanie.yml`). Działa tylko dla właściciela repozytorium, bo każde badanie to wywołanie AI.
+Bez klucza `ANTHROPIC_API_KEY` raport pokazuje tylko źródło i podobne artykuły.
+
+Na komputerze (Mac: `python3`):
+
+```bash
+python3 badaj.py https://www.rp.pl/...         # link
+pbpaste | python3 badaj.py --tekst -           # tekst ze schowka (gdy strona ma paywall)
+python3 badaj.py https://... --bez-ai          # za darmo, bez klucza
+python3 test_badaj.py                          # testy
+```
+
+Raporty zapisują się w `dane/badania/` (Markdown i JSON). Koszt: jedno wywołanie AI na news,
+ok. 0,05–0,10 USD na Opusie (`MODEL=claude-haiku-5-5` dużo taniej).
+
 ## Politycy na X (ocena rzetelności wypowiedzi)
 
 Podstrona `politycy.html`, reguły w `politycy.py` (na górze pliku, wszystkie liczby można zmieniać).
