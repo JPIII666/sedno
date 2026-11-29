@@ -6,6 +6,9 @@ import os
 MODEL = os.environ.get("MODEL", "claude-opus-5-5")
 WYSILEK = os.environ.get("WYSILEK", "low")  # low / medium / high – im wyżej, tym drożej i dokładniej
 
+# Badanie newsa (badaj.py): najpierw tani filtr "czy jest tu fakt do sprawdzenia", potem MODEL
+FILTR_MODEL = os.environ.get("FILTR_MODEL", "claude-haiku-5-5")
+
 # --- Rada nadzorcza (rada.py) ----------------------------------------------
 # Domyślnie najtańszy model: ok. 0,01 USD za ocenę jednego źródła (10 wywołań).
 # Dokładniejsza ocena: RADA_MODEL=claude-opus-5-5 (ok. 40 razy drożej).

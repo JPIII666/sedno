@@ -221,6 +221,29 @@ def status_twierdzenia(nry, artykuly, zrodla, agencje):
     return status, n
 
 
+FILTR = """Oceń krótko, czy tekst zawiera choć jedno twierdzenie o fakcie, które da się sprawdzić w innych źródłach (kto, co, kiedy, gdzie, ile; także "X powiedział, że ..."). Sama opinia, ocena, prognoza, żart, apel czy pytanie to NIE jest weryfikowalny fakt. Nie oceniaj, czy twierdzenie jest prawdziwe, ani czyje poglądy wyraża."""
+SCHEMAT_FILTRA = {"type": "object", "additionalProperties": False, "required": ["weryfikowalne", "powod"],
+                  "properties": {"weryfikowalne": {"type": "boolean"}, "powod": {"type": "string"}}}
+
+
+def filtr_weryfikowalnosci(news_art):
+    """Tani pierwszy krok (Haiku, ok. 0,001 USD): czy w ogóle jest co sprawdzać.
+
+    Gdy tekst to sama opinia, nie wysyłamy go do droższego modelu. Przy błędzie przepuszcza dalej."""
+    import anthropic
+    tekst = f"{news_art['tytul']}\n{news_art.get('lead', '')}\n{news_art.get('tresc', '')}"[:2000]
+    try:
+        odp = anthropic.Anthropic().messages.create(
+            model=U.FILTR_MODEL, max_tokens=300, system=FILTR,
+            messages=[{"role": "user", "content": tekst}],
+            output_config={"format": {"type": "json_schema", "schema": SCHEMAT_FILTRA}})
+        w = json.loads(next(b.text for b in odp.content if b.type == "text"))
+        return bool(w["weryfikowalne"]), w["powod"]
+    except Exception as e:
+        print(f"    Filtr niedostępny ({type(e).__name__}), badam dalej")
+        return True, ""
+
+
 def zbadaj_ai(news_art, inne, zrodla):
     import anthropic
     import fakty
@@ -315,6 +338,9 @@ def markdown(r):
         if r["opinie"]:
             out += ["", "### Opinie i interpretacje (odfiltrowane)", ""]
             out += [f"- {o}" for o in r["opinie"]]
+    elif r.get("bez_faktow"):
+        out += ["**Brak weryfikowalnych faktów.** Ten tekst to opinia, ocena albo prognoza, więc nie ma czego "
+                f"potwierdzać w innych źródłach. Powód: {r['bez_faktow']}"]
     else:
         out += ["_Przebieg bez AI: pokazuję tylko źródło i podobne artykuły. "
                 "Twierdzenia i opinie pojawią się, gdy ustawisz klucz ANTHROPIC_API_KEY._"]
@@ -384,19 +410,27 @@ def badaj(link="", tekst="", bez_ai=False, google=True):
             for a, t in zip(z_tekstem, p.map(lambda a: pobierz.tresc_artykulu(a["link"]), z_tekstem)):
                 a["tresc"] = t if len(t) > len(a.get("lead", "")) else ""
 
-    wynik_ai = None
+    wynik_ai, bez_faktow = None, ""
     if bez_ai:
         print("3/4 Pomijam AI (--bez-ai)")
     elif not os.environ.get("ANTHROPIC_API_KEY"):
         print("3/4 Brak ANTHROPIC_API_KEY, pomijam AI")
     else:
-        print(f"3/4 Rozbieram news na fakty i opinie ({U.MODEL})...")
-        news_art["tresc"] = news_art["tresc"][: U.MAX_ZNAKOW_TRESCI * 2]
-        wynik_ai, uzycie = zbadaj_ai(news_art, inne, zrodla)
-        print(f"    Tokeny: wejście {uzycie.input_tokens}, wyjście {uzycie.output_tokens}")
+        print(f"3/4 Czy jest co sprawdzać? ({U.FILTR_MODEL})")
+        weryfikowalne, powod = filtr_weryfikowalnosci(news_art)
+        if not weryfikowalne:
+            print(f"    Nie: {powod}")
+            bez_faktow = powod or "AI nie znalazło twierdzeń, które da się sprawdzić."
+        else:
+            print(f"    Rozbieram news na fakty i opinie ({U.MODEL})...")
+            news_art["tresc"] = news_art["tresc"][: U.MAX_ZNAKOW_TRESCI * 2]
+            wynik_ai, uzycie = zbadaj_ai(news_art, inne, zrodla)
+            print(f"    Tokeny: wejście {uzycie.input_tokens}, wyjście {uzycie.output_tokens}")
 
     print("4/4 Raport")
     raport = zloz(news_art, inne, zrodla, wynik_ai)
+    if bez_faktow:
+        raport["bez_faktow"] = bez_faktow
     md = markdown(raport)
     return raport, md
 

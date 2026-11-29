@@ -101,6 +101,17 @@ class Raport(unittest.TestCase):
         self.assertIn("TVN24", md)
 
 
+class Filtr(unittest.TestCase):
+    def test_raport_bez_faktow(self):
+        z = Z.wczytaj()
+        news = dict(art("news", "PL027", "Felieton o rządzie"), tresc="Uważam, że rząd jest słaby.")
+        r = B.zloz(news, [], z, None)
+        r["bez_faktow"] = "Tekst to opinia autora."
+        md = B.markdown(r)
+        self.assertIn("Brak weryfikowalnych faktów", md)
+        self.assertNotIn("Przebieg bez AI", md)
+
+
 class Formularz(unittest.TestCase):
     def test_link_i_tekst(self):
         body = "### Link do newsa\n\nhttps://www.rp.pl/a/b.\n\n### Tekst newsa (opcjonalnie)\n\n_No response_"

@@ -46,6 +46,8 @@ klucze kryteriów są w `kryteria.py`, a ocena to `1`, `0,5`, `0` albo `brak`.
 
 `badaj.py` bada jeden news: rozpoznaje źródło i jego ocenę, szuka tej samej historii w innych mediach
 (nasze kanały RSS z ostatnich 36 h i Google News), a AI rozkłada news na twierdzenia i opinie.
+Najpierw tani filtr (Haiku, `FILTR_MODEL`) sprawdza, czy w tekście w ogóle jest fakt do sprawdzenia.
+Gdy to sama opinia, droższy model nie jest wywoływany.
 Jak na stronie głównej, **status liczy kod, nie AI**: ✅ potwierdzone (źródło 80+ i drugie, niezależne, 60+),
 🟡 podają też inne niezależne media, 🟠 tylko ten sam właściciel albo przedruk, ⚪ tylko w tym artykule.
 
