@@ -15,6 +15,7 @@ import grupuj
 import pobierz
 import politycy
 import strona
+import zgloszenia
 import ustawienia as U
 import zrodla as Z
 
@@ -51,6 +52,7 @@ def main():
             json.dump(gotowe, f, ensure_ascii=False, indent=1)
 
     print("4/4 Generuję stronę...")
+    zgloszenia.pobierz()  # rejestr odwołań z GitHub Issues (bez sieci: ostatni zapisany)
     strona.generuj(gotowe, zrodla, tymczasowe, demo)
     print(f"Gotowe: {os.path.join(U.KATALOG_STRONY, 'index.html')}")
 
