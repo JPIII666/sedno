@@ -24,7 +24,7 @@ _FONTY = [zasoby.LINK_ZDALNY]  # podmieniane na lokalne fonty w generuj()
 CSS = """
 /* Układ: górny pasek, wyróżniona historia na całą szerokość, reszta w siatce 2 kolumn. */
 :root{
-  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#eef1f6; --ink:#0f1729; --ink-2:#465169; --ink-3:#7a849a;
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#eef1f6; --ink:#0f1729; --ink-2:#465169; --ink-3:#636c81;
   --line:#e1e6ee; --accent:#2346d8; --accent-soft:#e6ebff;
   --ok:#0f8a5f; --ok-soft:#ddf4ea; --rep:#b7791f; --rep-soft:#fbf0dc; --dis:#c2413b; --dis-soft:#fbe5e3;
   --shadow:0 1px 2px rgba(15,23,41,.05),0 6px 24px rgba(15,23,41,.06);
@@ -33,13 +33,13 @@ CSS = """
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0b0f17; --surface:#131925; --surface-2:#1a2231; --ink:#eef1f7; --ink-2:#aab3c5; --ink-3:#7d879b;
+  --bg:#0b0f17; --surface:#131925; --surface-2:#1a2231; --ink:#eef1f7; --ink-2:#aab3c5; --ink-3:#8a93a6;
   --line:#242d3d; --accent:#7f9bff; --accent-soft:#1c2647;
   --ok:#3ccf91; --ok-soft:#10301f; --rep:#e9b45a; --rep-soft:#342812; --dis:#f07a72; --dis-soft:#3a1a18;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{
-  --bg:#0b0f17; --surface:#131925; --surface-2:#1a2231; --ink:#eef1f7; --ink-2:#aab3c5; --ink-3:#7d879b;
+  --bg:#0b0f17; --surface:#131925; --surface-2:#1a2231; --ink:#eef1f7; --ink-2:#aab3c5; --ink-3:#8a93a6;
   --line:#242d3d; --accent:#7f9bff; --accent-soft:#1c2647;
   --ok:#3ccf91; --ok-soft:#10301f; --rep:#e9b45a; --rep-soft:#342812; --dis:#f07a72; --dis-soft:#3a1a18;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35); color-scheme:dark}
@@ -160,7 +160,7 @@ details.more[open] summary::after{transform:rotate(225deg) translateY(-2px)}
 .tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow-x:auto;box-shadow:var(--shadow);margin-bottom:56px}
 table{width:100%;border-collapse:collapse;font-size:0.875rem;min-width:640px}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:last-child td{border-bottom:0}
+tr:last-child :is(td,th){border-bottom:0}
 th{font:600 0.6875rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);background:var(--surface-2)}
 :is(td,th) .src{display:flex;gap:10px;align-items:center}
 
