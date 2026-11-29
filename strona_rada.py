@@ -19,7 +19,7 @@ CSS = """
 .council .card h3{font-size:0.9375rem}.council .card small{display:block;font:600 0.6875rem/1.4 var(--f-mono);color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
 .tags{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle;margin:2px 0 8px}
 .voice .tags,.dissent .tags{margin:0 4px 0 2px}
-.tag{font:600 10.5px/1 var(--f-mono);padding:3px 6px;border-radius:5px;background:var(--surface);color:var(--ink-3);border:1px solid var(--line);white-space:nowrap}
+.tag{font:600 0.6875rem/1 var(--f-mono);padding:3px 6px;border-radius:5px;background:var(--surface);color:var(--ink-3);border:1px solid var(--line);white-space:nowrap}
 .verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:4px 0 18px}
 .verdict .num{font:800 2.75rem/1 var(--f-head);letter-spacing:-.02em}
 .verdict .num.hi{color:var(--ok)}.verdict .num.mid{color:var(--rep)}.verdict .num.lo{color:var(--dis)}
