@@ -27,6 +27,11 @@ def main():
         if not link and not tekst:
             raise SystemExit("Brak linku i tekstu.")
         raport, md = badaj.badaj(link, tekst)
+        if raport.get("juz_zbadany"):
+            md = (f"**Ta historia była już zbadana ({raport['data']}), więc nie badam jej ponownie.** "
+                  "Poniżej zapisany wynik.\n\n" + md)
+        if raport.get("z_ai") and not raport.get("juz_zbadany"):
+            badaj.zapisz(raport, md)  # workflow zapisuje go w repozytorium, strona pokaże go w „Zbadanych newsach”
         etykieta = "zbadane"
     except SystemExit as e:
         md, etykieta = f"**Nie udało się zbadać newsa.** {e}\n\nPodaj link albo wklej tekst.", "blad-badania"

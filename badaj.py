@@ -380,9 +380,100 @@ def zapisz(r, md):
     return baza + ".md"
 
 
+# --- Pamięć zbadanych newsów ---------------------------------------------------
+# Ten sam news (ten sam link, tekst albo tytuł) nie jest badany drugi raz: wracamy do zapisanego wyniku.
+# Te same reguły ma formularz na stronie (strona_zbadaj.py, JS), żeby od razu odsyłać do gotowego raportu.
+
+def norm_tekst(t, ile=200):
+    return re.sub(r"[\W_]+", " ", (t or "").lower()).strip()[:ile]
+
+
+def klucz_linku(link):
+    """https://www.Onet.pl/a/b/?utm=1#x -> onet.pl/a/b (bez www, parametrów i końcowego /)."""
+    link = (link or "").strip()
+    if link and "://" not in link:
+        link = "https://" + link
+    u = urllib.parse.urlparse(link)
+    if not u.netloc:
+        return ""
+    return domena(link) + urllib.parse.unquote(u.path).rstrip("/")
+
+
+def klucze(link="", tekst="", tytul=""):
+    k = []
+    if klucz_linku(link):
+        k.append("l:" + klucz_linku(link))
+    if len(norm_tekst(tekst)) >= 40:
+        k.append("t:" + norm_tekst(tekst))
+    if len(norm_tekst(tytul)) >= 20:
+        k.append("h:" + norm_tekst(tytul))
+    return k
+
+
+def wczytaj_zbadane(katalog=None):
+    katalog = katalog or KATALOG_BADAN
+    out = []
+    if os.path.isdir(katalog):
+        for n in sorted(os.listdir(katalog), reverse=True):
+            if n.endswith(".json"):
+                with open(os.path.join(katalog, n), encoding="utf-8") as f:
+                    out.append(dict(json.load(f), id=n[:-5]))
+    return out
+
+
+PROG_TEJ_SAMEJ_HISTORII = 0.5   # część słów krótszego tytułu, która musi się powtórzyć
+MIN_WSPOLNYCH_TEMATU = 3        # ...i co najmniej tyle wspólnych słów
+DNI_HISTORII = 3                # po tylu dniach podobny tytuł to raczej nowy rozwój wydarzeń: badamy od nowa
+
+
+def rdzenie(tekst):
+    """Rdzenie ważnych słów (jak w grupuj.py: bez krótkich i pospolitych, 6 pierwszych liter)."""
+    return set(grupuj._slowa(tekst or ""))
+
+
+def tytuly_historii(r):
+    """Tytuły, po których rozpoznajemy tę samą historię: tytuł raportu i artykuły innych mediów."""
+    return [r.get("tytul", "")] + [a["tytul"] for a in r.get("artykuly", []) if a.get("dotyczy") is not False]
+
+
+def ta_sama_historia(tytul, r):
+    """Czy news o tym tytule opisuje tę samą historię co zbadany raport (z dowolnego medium)."""
+    moje = rdzenie(tytul)
+    for t in tytuly_historii(r):
+        inne = rdzenie(t)
+        wspolne = len(moje & inne)
+        if wspolne >= MIN_WSPOLNYCH_TEMATU and wspolne >= PROG_TEJ_SAMEJ_HISTORII * min(len(moje), len(inne)):
+            return True
+    return False
+
+
+def juz_zbadany(link="", tekst="", katalog=None, tytul=""):
+    """Zapisany raport tego samego newsa albo tej samej historii z innego medium, albo None."""
+    zbadane = [r for r in wczytaj_zbadane(katalog) if r.get("z_ai")]
+    r = _ten_sam_news(link, tekst, zbadane)
+    if r is None and (tytul or tekst):
+        granica = (dt.date.today() - dt.timedelta(days=DNI_HISTORII)).isoformat()
+        r = next((x for x in zbadane if x.get("data", "") >= granica
+                  and ta_sama_historia(tytul or tekst.strip().split("\n", 1)[0], x)), None)
+    return r
+
+
+def _ten_sam_news(link, tekst, zbadane):
+    """Zapisany raport tego samego newsa albo None."""
+    pierwsza = (tekst or "").strip().split("\n", 1)[0]
+    szukane = set(klucze(link, tekst, pierwsza))
+    if not szukane:
+        return None
+    return next((r for r in zbadane if szukane & set(r.get("klucze", []))), None)
+
+
 # --- Całość -------------------------------------------------------------------
 
 def badaj(link="", tekst="", bez_ai=False, google=True):
+    stary = juz_zbadany(link, tekst)
+    if stary:
+        print(f"Ten news był już zbadany ({stary['data']}): {stary['id']}. Nie badam ponownie.")
+        return dict(stary, juz_zbadany=True), markdown(stary)
     zrodla = Z.wczytaj()
     print("1/4 Czytam news...")
     news = pobierz_artykul(link) if link and not tekst else artykul_z_tekstu(tekst, link)
@@ -390,6 +481,10 @@ def badaj(link="", tekst="", bez_ai=False, google=True):
         news["tytul"] = tekst[:120]
     if not (news["tresc"] or news["lead"] or news["tytul"]):
         sys.exit("Nie mam treści newsa. Wklej tekst (--tekst plik.txt albo pbpaste | python3 badaj.py --tekst -).")
+    stary = juz_zbadany(tytul=news["tytul"]) if news["tytul"] else None
+    if stary:
+        print(f"Ta historia była już zbadana ({stary['data']}, z innego medium): {stary['id']}. Nie badam ponownie.")
+        return dict(stary, juz_zbadany=True), markdown(stary)
     z = znajdz_zrodlo(link, zrodla) if link else None
     if z is None:
         z = zrodlo_spoza_bazy(link or "wklejony tekst")
@@ -429,6 +524,10 @@ def badaj(link="", tekst="", bez_ai=False, google=True):
 
     print("4/4 Raport")
     raport = zloz(news_art, inne, zrodla, wynik_ai)
+    raport["klucze"] = klucze(link, tekst or news["tresc"], news["tytul"])
+    for a in raport["artykuly"]:  # link innego medium o tej samej historii też prowadzi do tego raportu
+        if a["dotyczy"] and not a["link"].startswith("https://news.google."):
+            raport["klucze"] += klucze(a["link"], "", a["tytul"])
     if bez_faktow:
         raport["bez_faktow"] = bez_faktow
     md = markdown(raport)
@@ -449,7 +548,7 @@ def main():
     if not a.link and not tekst:
         sys.exit(__doc__)
     raport, md = badaj(a.link, tekst, a.bez_ai, not a.bez_google)
-    plik = zapisz(raport, md)
+    plik = os.path.join(KATALOG_BADAN, raport["id"] + ".md") if raport.get("juz_zbadany") else zapisz(raport, md)
     if a.wynik:
         with open(a.wynik, "w", encoding="utf-8") as f:
             f.write(md + "\n")

@@ -484,7 +484,7 @@ def generuj(historie, zrodla, tymczasowe, demo=False):
     karty = [_historia(h, zrodla, i == 0, watpliwosci) for i, h in enumerate(posortowane)]
     if not karty:
         karty = ['<div class="notice">Brak historii opisanych przez kilka niezależnych źródeł w tym przebiegu.</div>']
-    tresc = intro + _uwagi(tymczasowe, demo) + f'<div class="grid">{"".join(karty)}</div>'
+    tresc = intro + _uwagi(tymczasowe, demo) + f'<div class="grid">{"".join(karty)}</div>' + strona_zbadaj.sekcja_glowna(IKONY)
     with open(os.path.join(U.KATALOG_STRONY, "index.html"), "w", encoding="utf-8") as f:
         f.write(_strona(f"Fakty dnia – {NAZWA}", "index.html", tresc, teraz))
 
