@@ -13,6 +13,7 @@ import sys
 import fakty
 import grupuj
 import pobierz
+import politycy
 import strona
 import zgloszenia
 import ustawienia as U
@@ -31,6 +32,7 @@ def main():
         print("1/4 Pobieram RSS...")
         artykuly = pobierz.pobierz_kanaly(zrodla)
         print(f"    {len(artykuly)} artykułów z ostatnich {U.GODZIN_WSTECZ} h")
+        politycy.dopisz_do_archiwum(artykuly)  # do sprawdzania wypowiedzi polityków
 
         print("2/4 Grupuję w historie...")
         historie = grupuj.grupuj(artykuly, zrodla)

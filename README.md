@@ -12,6 +12,7 @@ które podają niezależne, rzetelne źródła. Opinie i oceny są odfiltrowane,
 | 3 | `fakty.py` | Claude rozbiera artykuły na twierdzenia i opinie. **Status liczy kod, nie AI**: „potwierdzone” = jedno źródło 80+ i drugie, niezależne, 60+ |
 | 4 | `strona.py` | Generuje statyczną stronę w folderze `site/` |
 | – | `rada.py` | Osobno, na żądanie: rada agentów ocenia źródła (patrz niżej) |
+| – | `politycy_zbierz.py` | Osobno: konta X polityków i ocena ich wypowiedzi (patrz niżej) |
 
 Wszystkie progi i ustawienia są w `ustawienia.py`. Oceny źródeł wpisujesz w `dane/oceny.csv`
 (kolumna `wynik`, 0–100; `ocena_tymczasowa` = `nie`, gdy ocena jest zatwierdzona).
@@ -41,6 +42,39 @@ python test_rada.py                           # testy reguł rady
 Protokoły obrad zapisują się w `dane/rada/` i pojawiają się na stronie po następnym zbudowaniu.
 Plik do porównania (`dane/oceny_reczne.csv`) ma kolumny `id,kryterium,ocena,link,uwagi`;
 klucze kryteriów są w `kryteria.py`, a ocena to `1`, `0,5`, `0` albo `brak`.
+
+## Politycy na X (ocena rzetelności wypowiedzi)
+
+Podstrona `politycy.html`, reguły w `politycy.py` (na górze pliku, wszystkie liczby można zmieniać).
+Większość wpisów to opinie, więc działa lejek, w którym drogie kroki dostają tylko to, co przeszło tanie:
+
+1. **Filtr bez AI** (`bramka`): odpada podanie dalej, kilka słów i wpis bez liczb, dat, instytucji, ustaw, głosowań itp. Koszt 0.
+2. **Czy jest fakt**: najtańszy model (Haiku) czyta po 20 wpisów naraz, bez nazwisk i partii, i wypisuje tylko sprawdzalne fakty.
+3. **Szukanie źródeł bez AI**: podobne artykuły z archiwum mediów z bazy (`dane/politycy/archiwum_artykulow.json`,
+   dopisywane przy każdym `buduj.py`), po jednym na właściciela. Dokumenty pierwotne (GUS, ISAP, Sejm) dopisujesz ręcznie
+   w polu `dowody` z `"kto": "redakcja"`. Brak kandydatów = brak zapytania do AI.
+4. **Za czy przeciw**: AI mówi, czy źródło potwierdza, przeczy czy nie dotyczy, z dosłownym cytatem. Kod sprawdza, że cytat jest w źródle.
+5. **Werdykt liczy kod**: prawda = dokument pierwotny albo źródło 80+ i niezależne 60+, a nikt 60+ nie przeczy; fałsz symetrycznie;
+   rzetelne źródła po obu stronach = sporne; za mało źródeł = niezweryfikowane (nie liczy się do wyniku).
+   Werdykt fact-checkera (`werdykt_reczny`) liczy się jak dokument. Kto sam sprostuje fałsz, dostaje 0,5.
+
+Wynik polityka: średnia z 24 miesięcy, wpis sprzed roku waży połowę, ściągnięta do 50, pokazywana od 5 faktów.
+Wyników partii nie liczymy; raport symetrii pokazuje, czy któryś klub nie ma wyraźnie więcej ocenionych faktów na konto.
+
+Bez płatnego API X. Uruchamiaj na swoim komputerze (sieć w chmurze Claude blokuje API Sejmu i Wikidata):
+
+```bash
+python3 politycy_zbierz.py konta                 # posłowie, senatorowie, ministrowie i konta X -> dane/politycy/politycy.csv
+python3 politycy_zbierz.py dodaj-wpisy wpisy.csv # wiele wpisów naraz (url,login,data,tekst), np. zebranych w przeglądarce
+python3 politycy_zbierz.py wpis https://x.com/login/status/123   # jeden wpis przez darmowy oEmbed X
+python3 politycy_zbierz.py analizuj --na-sucho   # cały lejek bez kosztów (udawane AI); bez --na-sucho potrzebny klucz
+python3 politycy_zbierz.py fakt-checki           # artykuły fact-checkerów o politykach z bazy -> kandydaci.csv
+python3 politycy_zbierz.py raport                # wyniki i raport symetrii
+python3 test_politycy.py                         # testy reguł
+```
+
+Sprawdzone ręcznie konta wpisz do `dane/politycy/konta_recznie.csv` (`id,imie_nazwisko,konto_x,zrodlo_konta,status_konta,uwagi`).
+Dopóki nie ma prawdziwych wpisów, podstrona pokazuje fikcyjny przykład z `dane/politycy_demo.json`.
 
 ## Odwołania i wątpliwości (GitHub Issues, za darmo)
 

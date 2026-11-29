@@ -32,7 +32,9 @@ jobs:
       # Pamięć podręczna wyników AI: ta sama historia nie jest wysyłana do AI drugi raz
       - uses: actions/cache@v4
         with:
-          path: dane/cache_fakty.json
+          path: |
+            dane/cache_fakty.json
+            dane/politycy/archiwum_artykulow.json
           key: fakty-${{ github.run_id }}
           restore-keys: fakty-
 
